@@ -1,12 +1,19 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { FaRegCalendarAlt, FaRegClock, FaGithub, FaLinkedin, FaMedium, FaDev, FaCoffee } from "react-icons/fa";
+import { FaRegCalendarAlt, FaRegClock, FaGithub, FaMedium, FaDev, FaCoffee } from "react-icons/fa";
+import { FiArrowLeft, FiGlobe } from "react-icons/fi";
 import Link from "next/link";
-import { getPostBySlug, getRelatedPosts, getAllPostSlugs, getAdjacentPosts, extractFaqsFromMarkdown, generateFaqSchema } from "@/lib/blog";
+import {
+  getPostBySlug,
+  getRelatedPosts,
+  getAllPostSlugs,
+  getAdjacentPosts,
+  extractFaqsFromMarkdown,
+  generateFaqSchema,
+} from "@/lib/blog";
 import ArticleContent from "@/components/blog/ArticleContent";
 import ArticleCTA from "@/components/blog/ArticleCTA";
 import RelatedPosts from "@/components/blog/RelatedPosts";
-import ShareButtons from "@/components/blog/ShareButtons";
 import BlogInteractions from "@/components/blog/BlogInteractions";
 import TableOfContents from "@/components/blog/TableOfContents";
 import ReadingProgressBar from "@/components/blog/ReadingProgressBar";
@@ -17,7 +24,7 @@ import AuthorMiniCard from "@/components/blog/AuthorMiniCard";
 import SidebarRelatedPosts from "@/components/blog/SidebarRelatedPosts";
 import { BlogReaderProvider } from "@/components/blog/BlogReaderContext";
 
-export const revalidate = 60; // ISR — 60 seconds
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
@@ -92,33 +99,16 @@ export default async function BlogPostPage({
 
   const wordCount = post.content_en ? post.content_en.trim().split(/\s+/).length : 0;
 
-  // JSON-LD BreadcrumbList schema for rich Google search breadcrumbs
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://zahidhasantonmoy.vercel.app",
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://zahidhasantonmoy.vercel.app/blog",
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": post.title_en,
-        "item": `https://zahidhasantonmoy.vercel.app/blog/${slug}`,
-      },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://zahidhasantonmoy.vercel.app" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://zahidhasantonmoy.vercel.app/blog" },
+      { "@type": "ListItem", position: 3, name: post.title_en, item: `https://zahidhasantonmoy.vercel.app/blog/${slug}` },
     ],
   };
 
-  // JSON-LD Article schema (E-E-A-T linked with Author #person entity)
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -144,7 +134,7 @@ export default async function BlogPostPage({
         },
     datePublished: post.published_at || new Date().toISOString(),
     dateModified: post.updated_at || post.published_at || new Date().toISOString(),
-    wordCount: wordCount,
+    wordCount,
     timeRequired: `PT${post.read_time_min || Math.max(1, Math.ceil(wordCount / 200))}M`,
     inLanguage: "en",
     author: {
@@ -184,26 +174,89 @@ export default async function BlogPostPage({
   return (
     <>
       <ReadingProgressBar />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       {faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
 
-      <main className="min-h-screen bg-gray-50 dark:bg-[#0a0a0a]">
-        {/* Premium Hero Section */}
-        <div className="relative w-full h-[60vh] min-h-[400px] flex items-end justify-center overflow-hidden">
-          {post.cover_image_url ? (
-            <>
+      <main
+        className="min-h-screen pt-24 pb-16"
+        style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+      >
+        {/* Clean Editorial Header */}
+        <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+            >
+              <FiArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>All Articles</span>
+            </Link>
+
+            <div className="flex items-center gap-2">
+              {post.title_bn && (
+                <Link
+                  href={`/bn/blog/${slug}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                >
+                  <FiGlobe className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>বাংলায় পড়ুন</span>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {post.categories && (
+            <Link
+              href={`/blog?category=${post.categories.slug}`}
+              className="inline-block text-xs px-3 py-1 rounded-full text-white font-semibold mb-4"
+              style={{ backgroundColor: post.categories.color || "var(--accent-primary)" }}
+            >
+              {post.categories.name_en}
+            </Link>
+          )}
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.15] mb-5">
+            {post.title_en}
+          </h1>
+
+          {post.excerpt_en && (
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-6">
+              {post.excerpt_en}
+            </p>
+          )}
+
+          {/* Meta Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-[var(--border)] text-xs sm:text-sm text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2">
+                <span
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold"
+                  style={{ background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))" }}
+                >
+                  Z
+                </span>
+                <span className="font-semibold text-[var(--text-primary)]">Zahid Hasan Tonmoy</span>
+              </div>
+              {publishDate && (
+                <span className="inline-flex items-center gap-1.5">
+                  <FaRegCalendarAlt className="opacity-75" aria-hidden="true" />
+                  {publishDate}
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1.5">
+                <FaRegClock className="opacity-75" aria-hidden="true" />
+                {post.read_time_min} min read
+              </span>
+            </div>
+            <BlogInteractions slug={slug} />
+          </div>
+
+          {/* Cover Image */}
+          {post.cover_image_url && (
+            <div className="mt-7 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-surface)] shadow-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.cover_image_url}
@@ -215,102 +268,33 @@ export default async function BlogPostPage({
                 decoding="async"
                 fetchPriority="high"
                 itemProp="image"
-                className="absolute inset-0 w-full h-full object-cover"
+                className="w-full max-h-[480px] object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
-            </>
-          ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-900 to-purple-900"></div>
-          )}
-          
-          <div className="relative z-10 max-w-4xl w-full px-6 pb-16 mx-auto text-center">
-            {/* Category */}
-            {post.categories && (
-              <Link
-                href={`/blog?category=${post.categories.slug}`}
-                className="inline-block text-xs px-4 py-1.5 rounded-full text-white font-semibold mb-6 shadow-lg backdrop-blur-md bg-white/20 border border-white/30 transition-transform hover:scale-105"
-                style={{ backgroundColor: post.categories.color ? `${post.categories.color}cc` : undefined }}
-              >
-                {post.categories.name_en}
-              </Link>
-            )}
-
-            {/* Title */}
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight drop-shadow-md">
-              {post.title_en}
-            </h1>
-
-            {/* Meta Info */}
-            <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-sm text-gray-200 font-medium">
-              <div className="flex items-center gap-2 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
-                <div className="w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center text-white text-xs font-bold shadow-inner">
-                  Z
-                </div>
-                <span>Zahid Hasan Tonmoy</span>
-              </div>
-              
-              {publishDate && (
-                <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
-                  <FaRegCalendarAlt className="opacity-80" />
-                  <span>{publishDate}</span>
-                </div>
-              )}
-              
-              <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
-                <FaRegClock className="opacity-80" />
-                <span>{post.read_time_min} min read</span>
-              </div>
-
-              {post.title_bn && (
-                <Link
-                  href={`/bn/blog/${slug}`}
-                  className="flex items-center gap-1.5 bg-indigo-600/80 hover:bg-indigo-500 px-4 py-1.5 rounded-full backdrop-blur-sm border border-indigo-400/30 text-white transition-colors shadow-lg"
-                >
-                  🇧🇩 বাংলায় পড়ুন
-                </Link>
-              )}
             </div>
-          </div>
-        </div>
+          )}
+        </header>
 
-        {/* Content Section with 3-Column Layout */}
+        {/* 3-Column Reading Experience */}
         <BlogReaderProvider>
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row gap-6 xl:gap-10 relative justify-center items-start">
-            
-            {/* Left Interactive Floating Bar (Sticky on desktop, Bottom Bar on mobile) */}
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-6 xl:gap-10 justify-center items-start">
             <ArticleFloatingBar slug={slug} title={post.title_en} lang="en" />
 
-            {/* Main Article Content */}
-            <article className="flex-1 max-w-4xl min-w-0 w-full bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 sm:p-8 md:p-12 -mt-20 sm:-mt-24 relative z-20">
-              {/* Prominent Back to Articles Button */}
-              <div className="mb-6">
-                <Link
-                  href="/blog"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 py-2 px-4 rounded-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 hover:border-indigo-300 dark:hover:border-indigo-500 hover:bg-white dark:hover:bg-gray-800 transition-all shadow-sm group"
-                >
-                  <span className="group-hover:-translate-x-1.5 transition-transform duration-200 text-indigo-500 font-bold">←</span>
-                  <span>Back to all articles</span>
-                </Link>
+            <article className="flex-1 max-w-3xl min-w-0 w-full surface-card rounded-3xl p-6 sm:p-8 md:p-11">
+              {/* Breadcrumb */}
+              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--text-muted)] mb-6">
+                <Link href="/" className="hover:text-[var(--accent-primary)] transition-colors">Home</Link>
+                <span>/</span>
+                <Link href="/blog" className="hover:text-[var(--accent-primary)] transition-colors">Blog</Link>
+                <span>/</span>
+                <span className="text-[var(--text-secondary)] truncate max-w-[240px]">{post.title_en}</span>
+              </nav>
+
+              {/* Mobile TOC */}
+              <div className="lg:hidden mb-7">
+                <TableOfContents content={post.content_en ?? ""} lang="en" />
               </div>
 
-              {/* Desktop & Mobile Breadcrumb with Live Blog Interactions */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-gray-100 dark:border-gray-800">
-                <nav className="flex items-center gap-2 text-sm text-gray-500">
-                  <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</Link>
-                  <span className="text-gray-300 dark:text-gray-700">/</span>
-                  <Link href="/blog" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Blog</Link>
-                  <span className="text-gray-300 dark:text-gray-700">/</span>
-                  <span className="text-gray-800 dark:text-gray-200 truncate max-w-[240px]">{post.title_en}</span>
-                </nav>
-                <BlogInteractions slug={slug} />
-              </div>
-
-              {/* Mobile Table of Contents */}
-              <div className="lg:hidden mb-8">
-                <TableOfContents content={post.content_en ?? ""} />
-              </div>
-
-              {/* Listen to Article Audio Reader */}
+              {/* Audio Player */}
               <ArticleAudioPlayer
                 title={post.title_en}
                 content={post.content_en ?? ""}
@@ -319,32 +303,36 @@ export default async function BlogPostPage({
                 lang="en"
               />
 
+              {/* Markdown Body */}
               <div className="w-full my-6">
                 <ArticleContent content={post.content_en ?? ""} />
               </div>
 
-              {/* End-of-post High-Converting Freelance & AI Client CTA */}
               <ArticleCTA lang="en" />
 
-              {/* Bottom Claps & Feedback Bar */}
-              <div className="mt-10 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+              {/* Bottom Feedback Bar */}
+              <div className="mt-10 p-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-base)] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <p className="font-bold text-gray-900 dark:text-white text-sm">Found this article helpful?</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Give some claps to support more in-depth engineering logs!</p>
+                  <p className="font-bold text-[var(--text-primary)] text-sm">Found this article helpful?</p>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Give some claps to support more in-depth engineering logs.
+                  </p>
                 </div>
                 <BlogInteractions slug={slug} />
               </div>
 
               {/* Tags */}
               {post.post_tags && post.post_tags.length > 0 && (
-                <div className="mt-12 pt-8 border-t border-gray-100 dark:border-gray-800">
-                  <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">Tags</h3>
+                <div className="mt-10 pt-7 border-t border-[var(--border)]">
+                  <h2 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">
+                    Tags
+                  </h2>
                   <div className="flex flex-wrap gap-2">
                     {post.post_tags.map(({ tags: tag }) => (
                       <Link
                         key={tag.id}
                         href={`/blog?search=${encodeURIComponent(tag.name_en)}`}
-                        className="px-4 py-2 rounded-xl text-sm font-medium bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 dark:hover:bg-indigo-900/30 dark:hover:text-indigo-400 transition-all shadow-sm"
+                        className="px-3.5 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--bg-base)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
                       >
                         #{tag.name_en}
                       </Link>
@@ -353,82 +341,52 @@ export default async function BlogPostPage({
                 </div>
               )}
 
-              {/* Next / Previous Article Navigation */}
               <PostNavigation prev={adjacent.prev} next={adjacent.next} lang="en" />
-              
-              {/* Premium Author Card */}
-              <div className="mt-12 p-8 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 rounded-2xl border border-indigo-100 dark:border-indigo-900/50 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl"></div>
-                
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-3xl shadow-lg ring-4 ring-white dark:ring-gray-900 flex-shrink-0">
-                    Z
-                  </div>
-                  <div className="text-center sm:text-left">
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">Zahid Hasan Tonmoy</p>
-                    <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-1 mb-3 uppercase tracking-wide">Author & Developer</p>
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                      MERN Full Stack Developer &amp; AI Agent Developer based in Dhaka, Bangladesh.
-                      Writing about web development, React, PostgreSQL and my learning journey.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-3 mt-4">
-                      <Link
-                        href="/"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-indigo-300 transition-all shadow-sm group"
-                      >
-                        View Portfolio 
-                        <span className="group-hover:translate-x-1 transition-transform">→</span>
-                      </Link>
+
+              {/* Author Card */}
+              <div className="mt-10 p-6 sm:p-7 rounded-2xl border border-[var(--border)] bg-[var(--bg-base)] flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <div
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-bold text-2xl flex-shrink-0"
+                  style={{ background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))" }}
+                >
+                  Z
+                </div>
+                <div className="text-center sm:text-left">
+                  <p className="text-lg font-bold text-[var(--text-primary)]">Zahid Hasan Tonmoy</p>
+                  <p className="text-xs font-semibold text-[var(--accent-primary)] uppercase tracking-wider mt-0.5 mb-2.5">
+                    MERN Full Stack &amp; AI Agent Developer
+                  </p>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
+                    Based in Dhaka, Bangladesh — writing practical engineering notes on MERN Stack, Next.js, PostgreSQL, and AI agents.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <Link href="/" className="btn-ghost px-3.5 py-1.5 text-xs rounded-lg">
+                      View Portfolio &rarr;
+                    </Link>
+                    {[
+                      { href: "https://github.com/zahidhasantonmoy", label: "GitHub", icon: FaGithub },
+                      { href: "https://medium.com/@zahidhasantonmoy", label: "Medium", icon: FaMedium },
+                      { href: "https://dev.to/zahidhasantonmoy", label: "DEV.to", icon: FaDev },
+                      { href: "https://buymeacoffee.com/zahidhasantonmoy", label: "Buy Me a Coffee", icon: FaCoffee },
+                    ].map(({ href, label, icon: Icon }) => (
                       <a
-                        href="https://medium.com/@zahidhasantonmoy"
+                        key={href}
+                        href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Medium profile"
-                        title="Follow on Medium"
-                        className="p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-green-500 hover:border-green-400 transition-all shadow-sm"
+                        aria-label={label}
+                        className="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
                       >
-                        <FaMedium size={16} />
+                        <Icon size={14} aria-hidden="true" />
                       </a>
-                      <a
-                        href="https://dev.to/zahidhasantonmoy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Dev.to profile"
-                        title="Articles on DEV.to"
-                        className="p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-indigo-400 hover:border-indigo-400 transition-all shadow-sm"
-                      >
-                        <FaDev size={16} />
-                      </a>
-                      <a
-                        href="https://github.com/zahidhasantonmoy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub profile"
-                        title="GitHub Profile"
-                        className="p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white hover:border-gray-400 transition-all shadow-sm"
-                      >
-                        <FaGithub size={16} />
-                      </a>
-                      <a
-                        href="https://buymeacoffee.com/zahidhasantonmoy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Buy Me a Coffee"
-                        title="Support on Buy Me a Coffee"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-700/40 text-xs font-semibold hover:shadow-md hover:scale-105 transition-all shadow-sm"
-                      >
-                        <FaCoffee size={14} />
-                        <span>Buy Me a Coffee</span>
-                      </a>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
             </article>
 
-            {/* Right Multi-Widget Desktop Sidebar */}
-            <aside className="hidden lg:block w-72 xl:w-80 flex-shrink-0 sticky top-28 self-start space-y-6">
+            {/* Right Sticky Sidebar */}
+            <aside className="hidden lg:block w-72 xl:w-80 flex-shrink-0 sticky top-24 self-start space-y-5">
               <TableOfContents content={post.content_en ?? ""} lang="en" />
               <AuthorMiniCard lang="en" />
               {related.length > 0 && <SidebarRelatedPosts posts={related} lang="en" />}
@@ -436,9 +394,8 @@ export default async function BlogPostPage({
           </div>
         </BlogReaderProvider>
 
-        {/* Related Posts Bottom Section */}
         {related.length > 0 && (
-          <section className="max-w-6xl mx-auto px-4 pb-20">
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
             <RelatedPosts posts={related} />
           </section>
         )}

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedPosts, getCategories } from "@/lib/blog";
 import LiveBlogList from "@/components/blog/LiveBlogList";
+import { FiBookOpen, FiGlobe, FiArrowRight } from "react-icons/fi";
 
-export const revalidate = 60; // ISR — 60 seconds for fast scheduled post publication
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Blog | Zahid Hasan Tonmoy - MERN, AI & Web Engineering",
@@ -19,11 +20,12 @@ export const metadata: Metadata = {
     "Python Machine Learning",
     "Zahid Hasan Tonmoy",
     "Software Engineering Blog",
-    "Web Development Bangladesh"
+    "Web Development Bangladesh",
   ],
   openGraph: {
     title: "Blog | Zahid Hasan Tonmoy - MERN, AI & Web Engineering",
-    description: "Technical blog on MERN Stack, Next.js, AI Agents, Machine Learning, and Modern Web Architecture.",
+    description:
+      "Technical blog on MERN Stack, Next.js, AI Agents, Machine Learning, and Modern Web Architecture.",
     url: "https://zahidhasantonmoy.vercel.app/blog",
     type: "website",
     images: [
@@ -38,7 +40,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Blog | Zahid Hasan Tonmoy - MERN, AI & Web Engineering",
-    description: "Technical blog on MERN Stack, Next.js, AI Agents, Machine Learning, and Modern Web Architecture.",
+    description:
+      "Technical blog on MERN Stack, Next.js, AI Agents, Machine Learning, and Modern Web Architecture.",
     images: ["https://zahidhasantonmoy.vercel.app/images/og-image.jpg"],
   },
   alternates: {
@@ -63,7 +66,10 @@ export default async function BlogPage({
   ]);
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main
+      className="min-h-screen pt-24 pb-20"
+      style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -71,41 +77,52 @@ export default async function BlogPage({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             name: "Zahid Hasan Tonmoy's Technical Blog",
-            description: "Technical articles on MERN Stack, Next.js, TypeScript, AI Agents, and Machine Learning.",
+            description:
+              "Technical articles on MERN Stack, Next.js, TypeScript, AI Agents, and Machine Learning.",
             url: "https://zahidhasantonmoy.vercel.app/blog",
             isPartOf: {
               "@type": "WebSite",
               name: "Zahid Hasan Tonmoy's Portfolio",
-              url: "https://zahidhasantonmoy.vercel.app"
-            }
-          })
+              url: "https://zahidhasantonmoy.vercel.app",
+            },
+          }),
         }}
       />
-      {/* Hero Header */}
-      <section className="bg-gradient-to-br from-gray-900 via-indigo-950 to-gray-900 py-14 sm:py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm mb-6">
-            <span>✍️</span>
-            <span>Engineering & AI Blog</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Thoughts, Tutorials &amp;{" "}
-            <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-              Dev Notes
+
+      {/* Editorial Hero Header */}
+      <section className="relative py-12 sm:py-16 px-4 border-b border-[var(--border)] overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-[120px] opacity-15"
+          style={{ background: "radial-gradient(ellipse, var(--accent-primary), transparent 70%)" }}
+        />
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+            <span className="section-eyebrow">
+              <FiBookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              Engineering &amp; AI Blog
             </span>
-          </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Practical insights on MERN Stack, Next.js, AI Agents, Python ML, and scalable web architecture — everything I&apos;m building and learning as an engineer. Also available in{" "}
-            <Link href="/bn/blog" className="text-indigo-400 hover:text-indigo-300 underline underline-offset-4">
-              বাংলা
+            <Link
+              href="/bn/blog"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+            >
+              <FiGlobe className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>বাংলায় পড়ুন</span>
             </Link>
-            .
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
+            Thoughts, Tutorials &amp; <span className="gradient-text">Dev Notes</span>
+          </h1>
+          <p className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed">
+            Practical guides on MERN Stack, Next.js, AI Agents, Python ML, and scalable web architecture — written from real engineering builds.
           </p>
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
-        {/* Real-time Search, Category Pills & Filtered Posts Grid */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <LiveBlogList
           initialPosts={posts}
           categories={categories}
@@ -114,16 +131,19 @@ export default async function BlogPage({
           initialSearch={search}
         />
 
-        {/* Journal CTA */}
-        <div className="mt-16 p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
-          <p className="text-gray-600 dark:text-gray-400 mb-3">
-            Looking for daily learning notes? Check my Development Journal.
-          </p>
-          <Link
-            href="/journal"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
-          >
-            📓 View Dev Journal →
+        {/* Dev Journal Banner */}
+        <div className="mt-16 surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left">
+            <p className="text-base font-bold text-[var(--text-primary)]">
+              Looking for bite-sized daily engineering logs?
+            </p>
+            <p className="text-sm text-[var(--text-secondary)] mt-0.5">
+              Explore my Development Journal for daily experiments, debugging notes, and breakthroughs.
+            </p>
+          </div>
+          <Link href="/journal" className="btn-ghost whitespace-nowrap text-sm">
+            <span>View Dev Journal</span>
+            <FiArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -12,10 +12,16 @@ export default function ReadingProgressBar() {
   });
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-1 z-[100] bg-transparent pointer-events-none">
+    <div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[3px] z-[100] bg-transparent pointer-events-none"
+    >
       <motion.div
-        className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 origin-left shadow-sm shadow-indigo-500/50"
-        style={{ scaleX }}
+        className="h-full origin-left"
+        style={{
+          scaleX,
+          background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))',
+        }}
       />
     </div>
   );
