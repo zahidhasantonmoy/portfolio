@@ -2,7 +2,10 @@
 
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
+import { FiLock, FiArrowLeft, FiAlertCircle } from "react-icons/fi";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -23,7 +26,7 @@ export default function AdminLoginPage() {
     });
 
     if (result?.error) {
-      setError("Invalid email or password. Try again.");
+      setError("Invalid email or password. Please try again.");
     } else {
       router.push("/admin");
       router.refresh();
@@ -32,77 +35,89 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        {/* Header */}
+    <main
+      className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden"
+      style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+    >
+      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" aria-hidden="true" />
+      <div className="fixed top-4 right-4 z-20 flex items-center gap-2">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          <FiArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          Site
+        </Link>
+        <ThemeSwitcher />
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-600 mb-4">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
+          <div
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl text-white mb-4 shadow-glow-sm"
+            style={{ background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))" }}
+          >
+            <FiLock className="w-6 h-6" aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Admin Login</h1>
-          <p className="text-gray-400 mt-1 text-sm">Zahid&apos;s Portfolio CMS</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            Admin Workspace
+          </h1>
+          <p className="text-[var(--text-secondary)] mt-1 text-sm">
+            Sign in to manage Zahid&apos;s Portfolio &amp; Blog CMS
+          </p>
         </div>
 
-        {/* Card */}
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-2xl">
+        <div className="surface-card rounded-3xl p-7 sm:p-8">
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              <label htmlFor="email" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+                Email Address
+              </label>
               <input
                 id="email"
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                placeholder="admin@domain.com"
+                className="input-field"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">Password</label>
+              <label htmlFor="password" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+                Password
+              </label>
               <input
                 id="password"
                 type="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                className="input-field"
               />
             </div>
 
             {error && (
-              <div className="bg-red-900/30 border border-red-800 rounded-lg px-4 py-3 text-red-400 text-sm">
-                {error}
+              <div className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm border border-[var(--danger)]/30 bg-[var(--danger)]/10 text-[var(--danger)]">
+                <FiAlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                <span>{error}</span>
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition duration-200"
-            >
-              {loading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                  </svg>
-                  Logging in...
-                </span>
-              ) : "Login"}
+            <button type="submit" disabled={loading} className="btn-primary w-full py-3">
+              {loading ? "Signing in..." : "Sign In"}
             </button>
           </form>
         </div>
 
-        <p className="text-center text-gray-600 text-xs mt-6">
-          Private admin area — portfolio owner only
+        <p className="text-center text-[var(--text-muted)] text-xs mt-6">
+          Protected area &middot; Portfolio owner access only
         </p>
       </div>
-    </div>
+    </main>
   );
 }

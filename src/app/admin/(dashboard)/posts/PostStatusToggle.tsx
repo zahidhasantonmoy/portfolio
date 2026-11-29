@@ -18,7 +18,6 @@ export default function PostStatusToggle({
   const toggleStatus = async () => {
     if (loading) return;
 
-    // If currently scheduled, clicking publishes it immediately. If published -> draft. If draft -> published.
     const nextStatus = status === 'published' ? 'draft' : 'published';
     const previousStatus = status;
 
@@ -41,7 +40,9 @@ export default function PostStatusToggle({
 
       toast.success(
         nextStatus === 'published'
-          ? (previousStatus === 'scheduled' ? 'Scheduled post published live now! 🚀' : 'Post published live! 🚀')
+          ? previousStatus === 'scheduled'
+            ? 'Scheduled post published live!'
+            : 'Post published live!'
           : 'Post moved to draft.'
       );
     } catch (err: any) {
@@ -57,6 +58,7 @@ export default function PostStatusToggle({
 
   return (
     <button
+      type="button"
       onClick={toggleStatus}
       disabled={loading}
       title={
@@ -64,27 +66,26 @@ export default function PostStatusToggle({
           ? 'Currently scheduled — click to publish live immediately'
           : `Click to switch to ${isPublished ? 'draft' : 'published'}`
       }
-      className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium transition shadow-sm ${
-        loading ? 'opacity-60 cursor-wait' : 'cursor-pointer hover:scale-105'
+      className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-semibold border transition ${
+        loading ? 'opacity-60 cursor-wait' : 'cursor-pointer hover:brightness-110'
       } ${
         isPublished
-          ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-900/60'
+          ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
           : isScheduled
-          ? 'bg-blue-950/60 text-blue-300 border border-blue-500/40 hover:bg-blue-900/60'
-          : 'bg-yellow-950/60 text-yellow-300 border border-yellow-500/40 hover:bg-yellow-900/60'
+            ? 'bg-blue-500/10 text-blue-500 border-blue-500/30'
+            : 'bg-amber-500/10 text-amber-500 border-amber-500/30'
       }`}
     >
       <span
         className={`w-1.5 h-1.5 rounded-full ${
           isPublished
-            ? 'bg-emerald-400'
+            ? 'bg-emerald-500'
             : isScheduled
-            ? 'bg-blue-400 animate-pulse'
-            : 'bg-yellow-400'
+              ? 'bg-blue-500 animate-pulse'
+              : 'bg-amber-500'
         }`}
       />
-      <span className="capitalize">{isScheduled ? '⏰ Scheduled' : status}</span>
+      <span className="capitalize">{status}</span>
     </button>
   );
-
 }

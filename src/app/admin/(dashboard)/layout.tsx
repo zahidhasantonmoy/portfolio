@@ -2,7 +2,6 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import AdminNav from "./AdminNav";
-import { Toaster } from "react-hot-toast";
 import { sql } from "@/lib/db";
 
 export default async function AdminLayout({
@@ -19,10 +18,14 @@ export default async function AdminLayout({
   const unreadMessagesCount = Number(unreadRes[0]?.count ?? 0);
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white flex flex-col lg:flex-row">
-      <Toaster position="top-right" toastOptions={{ style: { background: '#1f2937', color: '#fff' } }} />
+    <div
+      className="min-h-screen flex flex-col lg:flex-row"
+      style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+    >
       <AdminNav userEmail={session.user?.email ?? ""} initialUnreadCount={unreadMessagesCount} />
-      <main className="flex-1 min-w-0 lg:ml-64 pt-20 lg:pt-8 p-4 sm:p-6 lg:p-8 overflow-x-hidden">{children}</main>
+      <main className="admin-theme-scope flex-1 min-w-0 lg:ml-64 pt-20 lg:pt-8 px-4 pb-10 sm:px-6 lg:px-8 overflow-x-hidden">
+        {children}
+      </main>
     </div>
   );
 }

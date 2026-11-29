@@ -9,7 +9,7 @@ const MOODS: { value: LogMood; emoji: string; label: string }[] = [
   { value: "productive", emoji: "🚀", label: "Productive" },
   { value: "learning", emoji: "📚", label: "Learning" },
   { value: "breakthrough", emoji: "💡", label: "Breakthrough" },
-  { value: "stuck", emoji: "😤", label: "Stuck" },
+  { value: "stuck", emoji: "⚡", label: "Debugging" },
 ];
 
 export default function NewJournalPage() {
@@ -28,7 +28,8 @@ export default function NewJournalPage() {
     is_public: true,
   });
 
-  async function handleSave() {
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
     setSaving(true);
 
     if (!form.title.trim() || !form.content_en.trim()) {
@@ -66,37 +67,45 @@ export default function NewJournalPage() {
   }
 
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-3xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white">New Journal Entry</h1>
-        <p className="text-gray-400 text-sm mt-1">Log today&apos;s learning journey 📓</p>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+          New Journal Entry
+        </h1>
+        <p className="text-[var(--text-secondary)] text-sm mt-1">
+          Log today&apos;s engineering notes, experiments, and takeaways.
+        </p>
       </div>
 
-      <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 space-y-5">
-        {/* Date + Title */}
-        <div className="grid grid-cols-2 gap-4">
+      <form onSubmit={handleSave} className="surface-card rounded-2xl p-6 sm:p-7 space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Date</label>
+            <label htmlFor="journal-date" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+              Date
+            </label>
             <input
+              id="journal-date"
               type="date"
               value={form.log_date}
               onChange={(e) => setForm({ ...form, log_date: e.target.value })}
-              className="w-full px-3 py-2.5 bg-gray-800 border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:border-indigo-500"
+              className="input-field"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Mood</label>
-            <div className="flex gap-2">
+            <span className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+              Mood
+            </span>
+            <div className="grid grid-cols-4 gap-2">
               {MOODS.map((m) => (
                 <button
                   key={m.value}
                   type="button"
                   onClick={() => setForm({ ...form, mood: m.value })}
                   title={m.label}
-                  className={`flex-1 py-2.5 rounded-lg text-lg transition ${
+                  className={`py-2 rounded-xl text-base border transition ${
                     form.mood === m.value
-                      ? "bg-indigo-600 ring-2 ring-indigo-400"
-                      : "bg-gray-800 hover:bg-gray-700"
+                      ? "bg-[var(--accent-soft)] border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)]"
+                      : "bg-[var(--bg-base)] border-[var(--border)] hover:border-[var(--border-strong)]"
                   }`}
                 >
                   {m.emoji}
@@ -107,83 +116,79 @@ export default function NewJournalPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">Title</label>
+          <label htmlFor="journal-title" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+            Title
+          </label>
           <input
+            id="journal-title"
             type="text"
+            required
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-indigo-500"
+            className="input-field"
+            placeholder="What did you work on today?"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
-            Tech Stack (comma-separated)
+          <label htmlFor="journal-tech" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+            Tech Stack (comma separated)
           </label>
           <input
+            id="journal-tech"
             type="text"
             value={form.tech_stack}
             onChange={(e) => setForm({ ...form, tech_stack: e.target.value })}
-            placeholder="Laravel, PHP, PostgreSQL, React"
-            className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 text-sm focus:outline-none focus:border-indigo-500"
+            className="input-field"
+            placeholder="Next.js, TypeScript, PostgreSQL, AI Agents"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
-            What did I learn? (English) <span className="text-red-400">*</span>
+          <label htmlFor="journal-en" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+            Content (English — Markdown)
           </label>
           <textarea
+            id="journal-en"
+            required
+            rows={7}
             value={form.content_en}
             onChange={(e) => setForm({ ...form, content_en: e.target.value })}
-            placeholder="Today I learned about Laravel middleware. I discovered that..."
-            rows={8}
-            className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 text-sm focus:outline-none focus:border-indigo-500 resize-y font-mono"
+            className="input-field font-mono text-sm"
+            placeholder="Write what you built, debugged, or learned today..."
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
-            আজ কী শিখলাম? (বাংলা)
+          <label htmlFor="journal-bn" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
+            Content (বাংলা — Optional)
           </label>
           <textarea
+            id="journal-bn"
+            rows={4}
             value={form.content_bn}
             onChange={(e) => setForm({ ...form, content_bn: e.target.value })}
-            placeholder="আজ আমি Laravel middleware সম্পর্কে শিখলাম..."
-            rows={5}
-            className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 text-sm focus:outline-none focus:border-indigo-500 resize-y"
+            className="input-field text-sm"
+            placeholder="বাংলায় সংক্ষিপ্ত নোট (ঐচ্ছিক)..."
           />
         </div>
 
-        <div className="flex items-center gap-3">
-          <input
-            type="checkbox"
-            id="is_public"
-            checked={form.is_public}
-            onChange={(e) => setForm({ ...form, is_public: e.target.checked })}
-            className="w-4 h-4 accent-indigo-600"
-          />
-          <label htmlFor="is_public" className="text-sm text-gray-300">
-            Make this entry public (visible on /journal)
+        <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+          <label className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={form.is_public}
+              onChange={(e) => setForm({ ...form, is_public: e.target.checked })}
+              className="rounded border-[var(--border-strong)]"
+            />
+            <span>Publicly visible on /journal</span>
           </label>
-        </div>
 
-        <div className="flex justify-end gap-3 pt-2 border-t border-gray-800">
-          <button
-            onClick={() => router.back()}
-            className="px-4 py-2 text-sm text-gray-500 hover:text-gray-300 transition"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="px-6 py-2 text-sm bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-medium transition disabled:opacity-50"
-          >
-            {saving ? "Saving..." : "Save Entry"}
+          <button type="submit" disabled={saving} className="btn-primary text-sm">
+            {saving ? "Saving..." : "Save Journal Entry"}
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }
