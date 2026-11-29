@@ -37,7 +37,7 @@ const navGroups = [
     title: "Publishing",
     items: [
       { href: "/admin/posts", label: "Blog Posts", icon: FiFileText },
-      { href: "/admin/calendar", label: "Content Calendar", icon: FiCalendar },
+      { href: "/admin/calendar", label: "Calendar", icon: FiCalendar },
       { href: "/admin/journal/new", label: "Dev Journal", icon: FiBook },
       { href: "/admin/media", label: "Media Library", icon: FiImage },
       { href: "/admin/social", label: "Social Posts", icon: FiShare2 },
@@ -91,7 +91,7 @@ export default function AdminNav({
           }
         }
       } catch {
-        // silent polling catch
+        // silent polling
       }
     }
 
@@ -110,16 +110,13 @@ export default function AdminNav({
     <>
       {/* Mobile Top Bar */}
       <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[var(--glass-bg)] backdrop-blur-xl border-b border-[var(--border)] flex items-center justify-between px-4 z-40">
-        <div className="flex items-center gap-2.5">
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white"
-            style={{ background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))" }}
-          >
-            ZT
-          </div>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)] flex-shrink-0" />
           <div className="min-w-0">
-            <p className="font-bold text-sm text-[var(--text-primary)] leading-tight">Admin CMS</p>
-            <p className="text-[11px] text-[var(--text-muted)] truncate max-w-[140px] sm:max-w-[220px]">
+            <p className="font-display font-bold text-sm text-[var(--text-primary)] leading-tight">
+              Studio CMS
+            </p>
+            <p className="font-mono text-[10px] text-[var(--text-muted)] truncate max-w-[140px]">
               {userEmail}
             </p>
           </div>
@@ -129,9 +126,9 @@ export default function AdminNav({
           {unreadCount > 0 && (
             <Link
               href="/admin/messages"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-500 border border-rose-500/30"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-mono font-semibold bg-rose-500/15 text-rose-500"
             >
-              <FiMessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+              <FiMessageSquare className="w-3.5 h-3.5" />
               <span>{unreadCount}</span>
             </Link>
           )}
@@ -139,15 +136,14 @@ export default function AdminNav({
           <button
             onClick={() => setIsMobileOpen(!isMobileOpen)}
             type="button"
-            aria-label="Toggle admin navigation menu"
-            className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center justify-center transition"
+            aria-label="Toggle admin navigation"
+            className="w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center justify-center"
           >
             {isMobileOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Backdrop */}
       {isMobileOpen && (
         <div
           onClick={() => setIsMobileOpen(false)}
@@ -155,25 +151,21 @@ export default function AdminNav({
         />
       )}
 
-      {/* Sidebar */}
+      {/* Architectural Hairline Sidebar */}
       <aside
         className={`fixed left-0 top-0 h-full w-64 border-r border-[var(--border)] flex flex-col z-50 transition-transform duration-200 ease-out ${
           isMobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full lg:translate-x-0"
         }`}
         style={{ background: "var(--bg-surface)" }}
       >
-        {/* Brand Header */}
         <div className="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
           <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-              style={{ background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))" }}
-            >
-              ZT
-            </div>
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)] flex-shrink-0" />
             <div className="min-w-0">
-              <p className="font-bold text-sm text-[var(--text-primary)] leading-tight">Admin CMS</p>
-              <p className="text-[11px] text-[var(--text-muted)] truncate">{userEmail}</p>
+              <p className="font-display font-bold text-sm text-[var(--text-primary)] leading-tight">
+                Studio CMS
+              </p>
+              <p className="font-mono text-[10px] text-[var(--text-muted)] truncate">{userEmail}</p>
             </div>
           </Link>
           <div className="hidden lg:block">
@@ -181,14 +173,13 @@ export default function AdminNav({
           </div>
           <button
             onClick={() => setIsMobileOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="lg:hidden p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             aria-label="Close menu"
           >
             <FiX className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Quick Create CTA */}
         <div className="px-4 pt-4 pb-2">
           <Link
             href="/admin/posts/new"
@@ -196,15 +187,14 @@ export default function AdminNav({
             className="btn-primary w-full py-2.5 text-xs"
           >
             <FiPlus className="w-4 h-4" aria-hidden="true" />
-            <span>New Blog Post</span>
+            <span>New Article</span>
           </Link>
         </div>
 
-        {/* Grouped Navigation */}
         <nav className="flex-1 px-3 py-3 space-y-5 overflow-y-auto">
           {navGroups.map((group) => (
             <div key={group.title}>
-              <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              <p className="px-3 mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                 {group.title}
               </p>
               <div className="space-y-0.5">
@@ -221,16 +211,19 @@ export default function AdminNav({
                       key={item.href}
                       href={item.href}
                       onClick={() => setIsMobileOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                      className={`relative flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-medium transition-colors ${
                         isActive
-                          ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
-                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/60"
+                          ? "text-[var(--accent-primary)] bg-[var(--accent-soft)] font-semibold"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]"
                       }`}
                     >
+                      {isActive && (
+                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-full bg-[var(--accent-primary)]" />
+                      )}
                       <Icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                       <span className="truncate">{item.label}</span>
                       {isMessages && unreadCount > 0 && (
-                        <span className="ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500 text-white">
+                        <span className="ml-auto font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500 text-white">
                           {unreadCount}
                         </span>
                       )}
@@ -242,23 +235,22 @@ export default function AdminNav({
           ))}
         </nav>
 
-        {/* Footer Actions */}
-        <div className="px-3 py-3 border-t border-[var(--border)] space-y-1">
+        <div className="px-3 py-3 border-t border-[var(--border)] space-y-0.5">
           <Link
             href="/"
             target="_blank"
             onClick={() => setIsMobileOpen(false)}
-            className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/60 transition-colors"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors"
           >
-            <FiExternalLink className="w-4 h-4" aria-hidden="true" />
-            <span>View Live Site</span>
+            <FiExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Open Live Site</span>
           </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger)]/10 transition-colors w-full"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger)]/10 transition-colors w-full"
           >
-            <FiLogOut className="w-4 h-4" aria-hidden="true" />
+            <FiLogOut className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Sign Out</span>
           </button>
         </div>
