@@ -113,13 +113,7 @@ const About = ({ aboutMe }: AboutProps) => {
         {/* Asymmetrical 5 / 7 Editorial Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* LEFT 5 COLS — Interactive Dual-Portrait Frame + Facts Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5 space-y-5"
-          >
+          <div className="lg:col-span-5 space-y-5">
             <div className="relative aspect-[4/4.85] w-full rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-card group">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -194,16 +188,10 @@ const About = ({ aboutMe }: AboutProps) => {
                 </div>
               ))}
             </dl>
-          </motion.div>
+          </div>
 
           {/* RIGHT 7 COLS — Human Narrative + 2×2 Engineering Craft Matrix */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            viewport={{ once: true }}
-            className="lg:col-span-7 space-y-8"
-          >
+          <div className="lg:col-span-7 space-y-8">
             {/* Editorial Bio Copy */}
             <div className="space-y-4">
               {bioLines.map((line, idx) => (
@@ -277,7 +265,7 @@ const About = ({ aboutMe }: AboutProps) => {
                 <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -158,12 +158,7 @@ const Hero = ({ name }: HeroProps) => {
           {/* LEFT 7 COLUMNS — Identity, Value Proposition & Clear Actions */}
           <div className="lg:col-span-7 space-y-6 sm:space-y-7">
             {/* Live Dhaka Signal Pill */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-xs font-mono text-slate-200"
-            >
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-xs font-mono text-slate-200">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -171,40 +166,25 @@ const Hero = ({ name }: HeroProps) => {
               <span className="text-emerald-300 font-semibold">Available for Work</span>
               <span className="text-white/25">&middot;</span>
               <span className="text-slate-300">Dhaka, BD / Remote</span>
-            </motion.div>
+            </div>
 
             {/* Monumental Display Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06 }}
-              className="space-y-2.5"
-            >
+            <div className="space-y-2.5">
               <h1 className="font-display text-4xl sm:text-6xl xl:text-[66px] font-bold tracking-[-0.035em] leading-[1.03] text-white">
                 {name}
               </h1>
               <p className="font-display text-2xl sm:text-3xl xl:text-[38px] font-semibold tracking-[-0.025em] leading-[1.12] bg-gradient-to-r from-emerald-300 via-cyan-300 to-amber-200 bg-clip-text text-transparent">
                 Full-Stack &amp; AI Agent Engineer
               </p>
-            </motion.div>
+            </div>
 
             {/* Crisp Value Statement */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14 }}
-              className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed"
-            >
+            <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
               Building production-grade MERN &amp; Next.js applications, autonomous AI agent workflows, and data-driven software from Dhaka for teams worldwide.
-            </motion.p>
+            </p>
 
             {/* Clear Action Hierarchy */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex flex-wrap items-center gap-3 pt-1"
-            >
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-emerald-400 hover:bg-emerald-300 text-[#05231a] transition-all duration-200 hover:-translate-y-0.5 shadow-[0_10px_30px_-10px_rgba(52,211,153,0.55)]"
@@ -231,15 +211,10 @@ const Hero = ({ name }: HeroProps) => {
                 <span>Engineering Blog</span>
                 <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-            </motion.div>
+            </div>
 
             {/* Bottom Proof Metrics + Social Rail */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.28 }}
-              className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
-            >
+            <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div className="flex items-center gap-6">
                 <div>
                   <p className="font-display text-xl font-bold text-white leading-none">9+</p>
@@ -272,16 +247,11 @@ const Hero = ({ name }: HeroProps) => {
                   </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* RIGHT 5 COLUMNS — Interactive Desk Video / Portrait Cinema Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.14 }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0c111d]/75 backdrop-blur-2xl shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
               {/* Card Top HUD Bar */}
               <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
@@ -398,7 +368,7 @@ const Hero = ({ name }: HeroProps) => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bottom Subtle Ambient Background Control */}
