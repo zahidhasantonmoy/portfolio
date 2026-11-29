@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { FiMail, FiCheckCircle, FiArrowRight } from "react-icons/fi";
 
 export default function NewsletterPage() {
   const [email, setEmail] = useState("");
@@ -22,7 +24,7 @@ export default function NewsletterPage() {
       const data = await res.json();
 
       if (res.ok) {
-        setResult({ type: "success", message: data.message });
+        setResult({ type: "success", message: data.message || "You're subscribed!" });
         setEmail("");
         setName("");
       } else {
@@ -36,83 +38,90 @@ export default function NewsletterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center px-4 py-20">
-      <div className="max-w-lg w-full text-center">
-        {/* Icon */}
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-3xl mb-6">
-          📬
-        </div>
+    <main
+      className="min-h-screen pt-28 pb-20 px-4 flex items-center justify-center relative overflow-hidden"
+      style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+    >
+      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" aria-hidden="true" />
 
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
-          Stay in the Loop
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400 mb-8 text-lg">
-          Get notified when I publish new articles about Laravel, React, PostgreSQL,
-          and my development journey.
-        </p>
-
-        {/* What you&apos;ll get */}
-        <ul className="text-left space-y-3 mb-8 bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-          {[
-            "📝 New technical blog posts (English & বাংলা)",
-            "📓 Weekly dev journal highlights",
-            "🔧 Laravel, React & PostgreSQL tutorials",
-            "🚫 No spam, unsubscribe anytime",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-              <span className="mt-0.5">{item.split(" ")[0]}</span>
-              <span>{item.slice(item.indexOf(" ") + 1)}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* Form */}
-        {result?.type === "success" ? (
-          <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-8">
-            <div className="text-4xl mb-3">🎉</div>
-            <p className="text-emerald-700 dark:text-emerald-400 font-semibold text-lg">
-              {result.message}
-            </p>
-            <p className="text-emerald-600 dark:text-emerald-500 text-sm mt-2">
-              I&apos;ll notify you when the next article drops!
-            </p>
+      <div className="max-w-xl w-full relative z-10">
+        <div className="surface-card rounded-3xl p-7 sm:p-10 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-primary)] inline-flex items-center justify-center mb-6">
+            <FiMail className="w-6 h-6" aria-hidden="true" />
           </div>
-        ) : (
-          <form onSubmit={handleSubscribe} className="space-y-4">
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name (optional)"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-600 transition text-sm"
-            />
-            <div className="flex gap-3">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="flex-1 px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-600 transition text-sm"
-              />
-              <button
-                type="submit"
-                disabled={loading}
-                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white font-medium rounded-xl transition text-sm whitespace-nowrap"
-              >
-                {loading ? "..." : "Subscribe"}
-              </button>
+
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] mb-3">
+            Stay in the <span className="gradient-text">Loop</span>
+          </h1>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] mb-8 leading-relaxed">
+            Get notified when I publish deep-dive engineering articles on MERN Stack, Next.js, AI Agents, PostgreSQL, and lessons from real builds.
+          </p>
+
+          <ul className="text-left space-y-2.5 mb-8 rounded-2xl p-5 border border-[var(--border)] bg-[var(--bg-base)]">
+            {[
+              "New technical blog posts (English & বাংলা)",
+              "Weekly development journal highlights",
+              "Full-stack, AI Agent & PostgreSQL walkthroughs",
+              "Zero spam — unsubscribe with one click anytime",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+                <FiCheckCircle className="w-4 h-4 text-[var(--accent-primary)] mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          {result?.type === "success" ? (
+            <div className="rounded-2xl p-7 border border-[var(--success)]/30 bg-[var(--success)]/10 text-center">
+              <FiCheckCircle className="w-10 h-10 text-[var(--success)] mx-auto mb-3" aria-hidden="true" />
+              <p className="text-[var(--success)] font-semibold text-lg">{result.message}</p>
+              <p className="text-sm text-[var(--text-secondary)] mt-2 mb-5">
+                I&apos;ll notify you as soon as the next article drops.
+              </p>
+              <Link href="/blog" className="btn-ghost text-sm">
+                Browse Articles
+              </Link>
             </div>
+          ) : (
+            <form onSubmit={handleSubscribe} className="space-y-3.5 text-left">
+              <div>
+                <label htmlFor="newsletter-name" className="sr-only">Your name (optional)</label>
+                <input
+                  id="newsletter-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name (optional)"
+                  className="input-field"
+                />
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@domain.com"
+                  className="input-field flex-1"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary whitespace-nowrap"
+                >
+                  <span>{loading ? "Joining..." : "Subscribe"}</span>
+                  <FiArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
 
-            {result?.type === "error" && (
-              <p className="text-red-500 text-sm">{result.message}</p>
-            )}
-
-            <p className="text-xs text-gray-400">
-              No spam, ever. Unsubscribe with one click anytime.
-            </p>
-          </form>
-        )}
+              {result?.type === "error" && (
+                <p className="text-sm text-[var(--danger)]">{result.message}</p>
+              )}
+            </form>
+          )}
+        </div>
       </div>
     </main>
   );

@@ -1,89 +1,52 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { FiArrowLeft, FiBookOpen, FiHome } from 'react-icons/fi';
 
 export default function NotFound() {
-    const router = useRouter();
-    const [text, setText] = useState('');
-    const [showRedirect, setShowRedirect] = useState(false);
-
-    const fullText = `> DETECTING UNAUTHORIZED ACCESS...\n> ANALYZING USER AGENT...\n> TRACING IP ADDRESS...\n> SECURITY BREACH CONFIRMED.\n> INITIATING CONTAINMENT PROTOCOL...\n> GRANTING AMNESTY...\n> REDIRECTING TO SAFE ZONE...`;
-
-    useEffect(() => {
-        let currentIndex = 0;
-        const interval = setInterval(() => {
-            if (currentIndex < fullText.length) {
-                setText(prev => prev + fullText[currentIndex]);
-                currentIndex++;
-            } else {
-                clearInterval(interval);
-                setShowRedirect(true);
-                setTimeout(() => {
-                    router.push('/');
-                }, 1500);
-            }
-        }, 40); // Typewriter speed
-
-        return () => clearInterval(interval);
-    }, [fullText, router]);
-
-    return (
-        <div className="min-h-screen bg-black text-red-600 font-mono flex flex-col items-center justify-center p-4 relative overflow-hidden selection:bg-red-900 selection:text-white">
-            {/* Background Matrix/Static Effect */}
-            <div className="absolute inset-0 bg-[url('https://media.giphy.com/media/oEI9uBYSzLpBK/giphy.gif')] opacity-5 pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black pointer-events-none" />
-
-            {/* Main Terminal Overlay */}
-            <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                className="z-10 w-full max-w-2xl bg-black/90 border border-red-600/50 p-6 rounded-lg shadow-[0_0_50px_rgba(220,38,38,0.3)]"
-            >
-                <div className="flex items-center justify-between border-b border-red-900/50 pb-2 mb-4">
-                    <span className="text-xs tracking-widest uppercase">⚠️ Security Alert</span>
-                    <div className="flex gap-2">
-                        <div className="w-3 h-3 rounded-full bg-red-600 animate-pulse" />
-                        <div className="w-3 h-3 rounded-full bg-red-900/50" />
-                        <div className="w-3 h-3 rounded-full bg-red-900/50" />
-                    </div>
-                </div>
-
-                <div className="h-64 overflow-y-auto font-mono text-sm md:text-base leading-relaxed whitespace-pre-wrap">
-                    {text}
-                    <span className="animate-pulse">_</span>
-                </div>
-
-                {showRedirect && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="mt-6 border-t border-red-900/50 pt-4 flex flex-col items-center"
-                    >
-                        <p className="text-white mb-4 text-sm animate-pulse">Establishing secure connection to Homepage...</p>
-                        <div className="w-full bg-red-900/20 h-1 rounded-full overflow-hidden">
-                            <motion.div
-                                initial={{ width: "0%" }}
-                                animate={{ width: "100%" }}
-                                transition={{ duration: 1.5 }}
-                                className="h-full bg-red-600"
-                            />
-                        </div>
-                    </motion.div>
-                )}
-            </motion.div>
-
-            {/* Emergency Button */}
-            <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => router.push('/')}
-                className="mt-12 z-10 px-6 py-2 border border-red-600 text-red-600 hover:bg-red-600 hover:text-black transition-colors rounded uppercase text-xs tracking-widest"
-            >
-                [ Emergency Exit ]
-            </motion.button>
+  return (
+    <main
+      className="min-h-screen pt-24 pb-16 px-4 flex items-center justify-center relative overflow-hidden"
+      style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }}
+    >
+      <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" aria-hidden="true" />
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="relative z-10 max-w-lg w-full surface-card rounded-3xl p-8 sm:p-12 text-center"
+      >
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-primary)] mb-3">
+          Error 404
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
+          Page not found
+        </h1>
+        <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-8">
+          The route you&apos;re looking for doesn&apos;t exist or may have moved. Head back to the portfolio or explore the latest engineering articles.
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link href="/" className="btn-primary w-full sm:w-auto">
+            <FiHome className="w-4 h-4" aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
+          <Link href="/blog" className="btn-ghost w-full sm:w-auto">
+            <FiBookOpen className="w-4 h-4" aria-hidden="true" />
+            <span>Read Blog</span>
+          </Link>
         </div>
-    );
+        <div className="mt-6 pt-5 border-t border-[var(--border)]">
+          <button
+            type="button"
+            onClick={() => window.history.back()}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
+          >
+            <FiArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Go back to previous page</span>
+          </button>
+        </div>
+      </motion.div>
+    </main>
+  );
 }
