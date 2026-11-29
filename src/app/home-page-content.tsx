@@ -76,13 +76,16 @@ export default function HomePageContent({
     <FilterProvider>
       <ScrollProgress />
       <main className="min-h-screen" style={{ background: 'var(--bg-base)' }}>
-        {/* 00 — Asymmetrical Editorial Hero */}
+        {/* 00 — Cinematic Dhaka-Night Video Hero */}
         <Hero name={data.name} title={data.title} />
 
-        {/* 01 — Proof First: Selected Projects Showcase */}
+        {/* 01 — Editorial About, Dual Portraits & Core Engineering Craft */}
+        <About aboutMe={data.aboutMe} />
+
+        {/* 02 — Selected Projects Showcase */}
         <Projects projects={mappedProjects} />
 
-        {/* 02 — Capabilities & Tech Stack Ledger */}
+        {/* 03 — Capabilities & Tech Stack Ledger */}
         <section
           id="skills"
           className="py-20 sm:py-28 border-t border-[var(--border)]"
@@ -92,9 +95,6 @@ export default function HomePageContent({
             <SkillSection skills={mappedSkills} />
           </div>
         </section>
-
-        {/* 03 — Editorial About & Identity Spec */}
-        <About aboutMe={data.aboutMe} />
 
         {/* 04 — Live Engineering Activity */}
         <GitHubSection />

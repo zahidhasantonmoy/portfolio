@@ -10,9 +10,9 @@ import ThemeSwitcher from './ThemeSwitcher';
 import { useAudio } from '@/hooks/useAudio';
 
 const navigation = [
+  { name: 'About', href: '/#about' },
   { name: 'Projects', href: '/#projects' },
   { name: 'Stack', href: '/#skills' },
-  { name: 'About', href: '/#about' },
   { name: 'Work', href: '/work' },
   { name: 'Services', href: '/services' },
   { name: 'Blog', href: '/blog' },

@@ -55,7 +55,7 @@ const Projects = ({ projects }: ProjectsProps) => {
         {/* Editorial Section Header + Inline Category Filter Rail */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border)] mb-12">
           <div className="max-w-xl">
-            <span className="section-eyebrow mb-3">01 / Selected Work</span>
+            <span className="section-eyebrow mb-3">02 / Selected Work</span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
               Shipped systems &amp; products
             </h2>

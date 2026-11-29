@@ -23,7 +23,7 @@ const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
       {/* Left Sticky Architectural Column */}
       <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-        <span className="section-eyebrow">02 / Technical Stack</span>
+        <span className="section-eyebrow">03 / Technical Stack</span>
         <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
           Tools I engineer with daily
         </h2>
