@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
 import { getJournalEntries } from "@/lib/blog";
 import type { LogMood } from "@/types/blog";
 
@@ -36,18 +37,21 @@ export const metadata: Metadata = {
   },
 };
 
-const MOOD_CONFIG: Record<LogMood, { emoji: string; label: string; color: string }> = {
-  productive: { emoji: "🚀", label: "Productive", color: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20" },
-  learning: { emoji: "📚", label: "Learning", color: "bg-blue-500/10 text-blue-500 border-blue-500/20" },
-  breakthrough: { emoji: "💡", label: "Breakthrough!", color: "bg-amber-500/10 text-amber-500 border-amber-500/20" },
-  stuck: { emoji: "⚡", label: "Debugging", color: "bg-rose-500/10 text-rose-500 border-rose-500/20" },
+const MOOD_LABELS: Record<LogMood, { label: string; dot: string }> = {
+  productive: { label: "Productive", dot: "bg-emerald-500" },
+  learning: { label: "Learning", dot: "bg-violet-500" },
+  breakthrough: { label: "Breakthrough", dot: "bg-amber-500" },
+  stuck: { label: "Debugging", dot: "bg-rose-500" },
 };
 
 export default async function JournalPage() {
   const entries = await getJournalEntries(30);
 
   return (
-    <main className="min-h-screen pt-24 pb-20" style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}>
+    <main
+      className="min-h-screen pt-28 pb-24 px-4 sm:px-6 lg:px-8"
+      style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -66,34 +70,34 @@ export default async function JournalPage() {
         }}
       />
 
-      {/* Header */}
-      <section className="relative py-12 sm:py-16 px-4 border-b border-[var(--border)] overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" aria-hidden="true" />
-        <div className="max-w-3xl mx-auto text-center relative z-10">
-          <span className="section-eyebrow mb-4">Development Journal</span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
-            Daily Learning <span className="gradient-text">Journal</span>
+      <div className="max-w-4xl mx-auto">
+        {/* Editorial Masthead */}
+        <header className="pb-10 border-b border-[var(--border)] mb-10">
+          <span className="section-eyebrow mb-3">Field Notes</span>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-4">
+            Development Journal
           </h1>
-          <p className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed">
-            Raw, honest notes from my daily coding journey — what I learned, what broke, and what clicked.
+          <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+            Raw, honest engineering logs — what I shipped, what broke in production, and the architectural lessons learned along the way.
           </p>
-        </div>
-      </section>
+        </header>
 
-      <div className="max-w-3xl mx-auto px-4 py-12">
         {entries.length === 0 ? (
-          <div className="surface-card rounded-2xl text-center py-16 px-6">
-            <p className="text-lg font-semibold text-[var(--text-primary)] mb-2">No journal entries yet</p>
-            <p className="text-sm text-[var(--text-secondary)]">Check back soon for new engineering logs.</p>
+          <div className="py-16 text-center border-b border-[var(--border)]">
+            <p className="font-display text-lg font-semibold text-[var(--text-primary)] mb-1">
+              No journal entries yet
+            </p>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Check back soon for new daily engineering logs.
+            </p>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
             {entries.map((entry) => {
-              const mood = MOOD_CONFIG[entry.mood] ?? MOOD_CONFIG.learning;
+              const mood = MOOD_LABELS[entry.mood] ?? MOOD_LABELS.learning;
               const date = new Date(entry.log_date).toLocaleDateString("en-BD", {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
+                day: "2-digit",
+                month: "short",
                 year: "numeric",
               });
 
@@ -101,33 +105,29 @@ export default async function JournalPage() {
                 <Link
                   key={entry.id}
                   href={`/journal/${entry.log_date}`}
-                  className="group block p-6 surface-card rounded-2xl hover:border-[var(--accent-primary)]/50 hover:-translate-y-0.5 transition-all"
+                  className="group py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[var(--bg-surface)]/70 transition-colors px-3 -mx-3 rounded-xl"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-mono text-[var(--text-muted)] mb-2">{date}</p>
-                      <h2 className="font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition mb-3 text-lg">
-                        {entry.title}
-                      </h2>
+                  <span className="md:col-span-3 font-mono text-xs text-[var(--text-muted)]">
+                    {date}
+                  </span>
 
-                      {entry.tech_stack && entry.tech_stack.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {entry.tech_stack.map((tech: string) => (
-                            <span
-                              key={tech}
-                              className="px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-[var(--accent-soft)] text-[var(--accent-primary)]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                  <div className="md:col-span-7 space-y-2">
+                    <h2 className="font-display text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                      {entry.title}
+                    </h2>
+                    {entry.tech_stack && entry.tech_stack.length > 0 && (
+                      <div className="flex flex-wrap gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+                        {entry.tech_stack.map((tech: string) => (
+                          <span key={tech}>#{tech}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
 
-                    <span className={`self-start inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border ${mood.color}`}>
-                      <span>{mood.emoji}</span>
-                      <span>{mood.label}</span>
-                    </span>
+                  <div className="md:col-span-2 flex items-center md:justify-end gap-2 font-mono text-xs text-[var(--text-secondary)]">
+                    <span className={`w-2 h-2 rounded-full ${mood.dot}`} />
+                    <span>{mood.label}</span>
+                    <FiArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]" />
                   </div>
                 </Link>
               );
