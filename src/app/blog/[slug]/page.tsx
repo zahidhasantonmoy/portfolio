@@ -185,78 +185,75 @@ export default async function BlogPostPage({
         style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
       >
         {/* Clean Editorial Header */}
-        <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
             >
-              <FiArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <FiArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>All Articles</span>
             </Link>
 
-            <div className="flex items-center gap-2">
-              {post.title_bn && (
-                <Link
-                  href={`/bn/blog/${slug}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
-                >
-                  <FiGlobe className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>বাংলায় পড়ুন</span>
-                </Link>
-              )}
-            </div>
+            {post.title_bn && (
+              <Link
+                href={`/bn/blog/${slug}`}
+                className="btn-ghost px-3 py-1.5 text-xs font-mono"
+              >
+                <FiGlobe className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>বাংলায় পড়ুন</span>
+              </Link>
+            )}
           </div>
 
-          {post.categories && (
-            <Link
-              href={`/blog?category=${post.categories.slug}`}
-              className="inline-block text-xs px-3 py-1 rounded-full text-white font-semibold mb-4"
-              style={{ backgroundColor: post.categories.color || "var(--accent-primary)" }}
-            >
-              {post.categories.name_en}
-            </Link>
-          )}
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--text-muted)] mb-4">
+            {post.categories && (
+              <Link
+                href={`/blog?category=${post.categories.slug}`}
+                className="inline-flex items-center gap-1.5 text-[var(--accent-primary)] font-semibold hover:underline"
+              >
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ backgroundColor: post.categories.color || "var(--accent-primary)" }}
+                />
+                {post.categories.name_en}
+              </Link>
+            )}
+            {publishDate && (
+              <>
+                <span>&middot;</span>
+                <span>{publishDate}</span>
+              </>
+            )}
+            <span>&middot;</span>
+            <span>{post.read_time_min} min read</span>
+          </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.15] mb-5">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-[1.12] mb-5">
             {post.title_en}
           </h1>
 
           {post.excerpt_en && (
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-6">
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-7">
               {post.excerpt_en}
             </p>
           )}
 
-          {/* Meta Strip */}
+          {/* Author & Live Claps Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-[var(--border)] text-xs sm:text-sm text-[var(--text-secondary)]">
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2">
-                <span
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                  style={{ background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))" }}
-                >
-                  Z
-                </span>
-                <span className="font-semibold text-[var(--text-primary)]">Zahid Hasan Tonmoy</span>
-              </div>
-              {publishDate && (
-                <span className="inline-flex items-center gap-1.5">
-                  <FaRegCalendarAlt className="opacity-75" aria-hidden="true" />
-                  {publishDate}
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1.5">
-                <FaRegClock className="opacity-75" aria-hidden="true" />
-                {post.read_time_min} min read
-              </span>
+            <div className="flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)]" />
+              <span className="font-semibold text-[var(--text-primary)]">Zahid Hasan Tonmoy</span>
+              <span className="text-[var(--text-muted)] hidden sm:inline">&middot; MERN &amp; AI Engineer</span>
             </div>
             <BlogInteractions slug={slug} />
           </div>
+        </header>
 
-          {/* Cover Image */}
-          {post.cover_image_url && (
-            <div className="mt-7 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-surface)] shadow-card">
+        {/* Wide Cinematic Cover Media */}
+        {post.cover_image_url && (
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-10">
+            <div className="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-surface)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.cover_image_url}
@@ -268,29 +265,20 @@ export default async function BlogPostPage({
                 decoding="async"
                 fetchPriority="high"
                 itemProp="image"
-                className="w-full max-h-[480px] object-cover"
+                className="w-full max-h-[520px] object-cover"
               />
             </div>
-          )}
-        </header>
+          </div>
+        )}
 
-        {/* 3-Column Reading Experience */}
+        {/* Canvas-Level Distraction-Free 3-Column Reading Room */}
         <BlogReaderProvider>
-          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-6 xl:gap-10 justify-center items-start">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-8 xl:gap-12 justify-center items-start">
             <ArticleFloatingBar slug={slug} title={post.title_en} lang="en" />
 
-            <article className="flex-1 max-w-3xl min-w-0 w-full surface-card rounded-3xl p-6 sm:p-8 md:p-11">
-              {/* Breadcrumb */}
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--text-muted)] mb-6">
-                <Link href="/" className="hover:text-[var(--accent-primary)] transition-colors">Home</Link>
-                <span>/</span>
-                <Link href="/blog" className="hover:text-[var(--accent-primary)] transition-colors">Blog</Link>
-                <span>/</span>
-                <span className="text-[var(--text-secondary)] truncate max-w-[240px]">{post.title_en}</span>
-              </nav>
-
+            <article className="flex-1 max-w-3xl min-w-0 w-full">
               {/* Mobile TOC */}
-              <div className="lg:hidden mb-7">
+              <div className="lg:hidden mb-8 pb-6 border-b border-[var(--border)]">
                 <TableOfContents content={post.content_en ?? ""} lang="en" />
               </div>
 

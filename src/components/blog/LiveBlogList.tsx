@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useEffect, useTransition } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { FiSearch, FiX } from "react-icons/fi";
 import type { Post, Category } from "@/types/blog";
 import BlogCard from "@/components/blog/BlogCard";
@@ -59,11 +58,6 @@ export default function LiveBlogList({
     updateUrl(selectedCategory, val);
   };
 
-  const handleClearSearch = () => {
-    setSearchQuery("");
-    updateUrl(selectedCategory, "");
-  };
-
   const handleResetAll = () => {
     setSearchQuery("");
     setSelectedCategory("");
@@ -71,9 +65,7 @@ export default function LiveBlogList({
   };
 
   const basePosts = useMemo(() => {
-    if (lang === "bn") {
-      return initialPosts.filter((p) => p.title_bn || p.content_bn);
-    }
+    if (lang === "bn") return initialPosts.filter((p) => p.title_bn || p.content_bn);
     return initialPosts;
   }, [initialPosts, lang]);
 
@@ -93,7 +85,7 @@ export default function LiveBlogList({
     return basePosts.filter((post) => {
       if (selectedCategory && post.categories?.slug !== selectedCategory) return false;
       if (q) {
-        const fields = [
+        const hay = [
           post.title_en,
           post.title_bn,
           post.excerpt_en,
@@ -104,7 +96,7 @@ export default function LiveBlogList({
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
-        return fields.includes(q);
+        return hay.includes(q);
       }
       return true;
     });
@@ -115,143 +107,93 @@ export default function LiveBlogList({
   const gridPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts;
 
   return (
-    <div className="space-y-8">
-      {/* Search + Filter Controls */}
-      <div className="space-y-4">
-        <div className="relative max-w-xl mx-auto">
+    <div className="space-y-10">
+      {/* Inline Editorial Filter & Search Toolbar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => handleCategoryClick("")}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
+              !selectedCategory
+                ? "bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+            }`}
+          >
+            {lang === "bn" ? "সবগুলো" : "All"} ({basePosts.length})
+          </button>
+
+          {categories.map((cat) => {
+            const count = categoryCounts[cat.slug] ?? 0;
+            if (count === 0) return null;
+            const isSelected = selectedCategory === cat.slug;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => handleCategoryClick(cat.slug)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
+                  isSelected
+                    ? "bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+                }`}
+              >
+                {lang === "bn" && cat.name_bn ? cat.name_bn : cat.name_en} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative w-full lg:w-72">
           <FiSearch
-            className="w-4 h-4 text-[var(--text-muted)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder={
-              lang === "bn"
-                ? "আর্টিকেল, টপিক বা ক্যাটাগরি খুঁজুন..."
-                : "Search articles, topics, or keywords..."
-            }
+            placeholder={lang === "bn" ? "আর্টিকেল খুঁজুন..." : "Search articles..."}
             aria-label={lang === "bn" ? "আর্টিকেল খুঁজুন" : "Search articles"}
-            className="input-field pl-11 pr-10 py-3 rounded-2xl"
+            className="input-field pl-10 pr-9 py-2 text-xs"
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={handleClearSearch}
+              onClick={() => handleSearchChange("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               <FiX className="w-4 h-4" />
             </button>
           )}
         </div>
-
-        {/* Category Pills */}
-        {categories.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => handleCategoryClick("")}
-              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-colors ${
-                !selectedCategory
-                  ? "text-white border-transparent"
-                  : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-              }`}
-              style={
-                !selectedCategory
-                  ? { background: "linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover))" }
-                  : undefined
-              }
-            >
-              {lang === "bn" ? "সবগুলো" : "All"}{" "}
-              <span className="opacity-75 ml-1 font-mono text-[11px]">{basePosts.length}</span>
-            </button>
-
-            {categories.map((cat) => {
-              const count = categoryCounts[cat.slug] ?? 0;
-              if (count === 0) return null;
-              const isSelected = selectedCategory === cat.slug;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleCategoryClick(cat.slug)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-colors ${
-                    isSelected
-                      ? "text-white border-transparent"
-                      : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                  }`}
-                  style={
-                    isSelected
-                      ? { backgroundColor: cat.color || "var(--accent-primary)" }
-                      : undefined
-                  }
-                >
-                  {lang === "bn" && cat.name_bn ? cat.name_bn : cat.name_en}
-                  <span className="opacity-75 ml-1.5 font-mono text-[11px]">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
       </div>
 
-      {/* Results Summary when filtering */}
-      {(selectedCategory || searchQuery.trim()) && (
-        <div className="flex items-center justify-between text-xs sm:text-sm text-[var(--text-secondary)] pb-2 border-b border-[var(--border)]">
-          <span>
-            {lang === "bn"
-              ? `${filteredPosts.length}টি আর্টিকেল পাওয়া গেছে`
-              : `Showing ${filteredPosts.length} article${filteredPosts.length === 1 ? "" : "s"}`}
-          </span>
-          <button
-            type="button"
-            onClick={handleResetAll}
-            className="text-[var(--accent-primary)] hover:underline font-medium"
-          >
-            {lang === "bn" ? "ফিল্টার মুছুন" : "Reset filters"}
-          </button>
-        </div>
-      )}
-
-      {/* Content */}
       {filteredPosts.length === 0 ? (
-        <div className="surface-card rounded-2xl text-center py-16 px-6">
-          <p className="text-lg font-semibold text-[var(--text-primary)] mb-2">
-            {lang === "bn" ? "কোনো আর্টিকেল পাওয়া যায়নি" : "No articles matched your search"}
+        <div className="py-16 text-center border-b border-[var(--border)]">
+          <p className="font-display text-lg font-semibold text-[var(--text-primary)] mb-2">
+            {lang === "bn" ? "কোনো আর্টিকেল পাওয়া যায়নি" : "No articles match your filter"}
           </p>
-          <p className="text-sm text-[var(--text-secondary)] mb-6">
+          <p className="text-sm text-[var(--text-secondary)] mb-5">
             {lang === "bn"
-              ? "অন্য কোনো কীওয়ার্ড বা ক্যাটাগরি দিয়ে চেষ্টা করুন।"
-              : "Try another keyword or clear the active category filter."}
+              ? "অন্য কোনো কীওয়ার্ড বা ক্যাটাগরি চেষ্টা করুন।"
+              : "Try another search query or reset filters."}
           </p>
-          <button type="button" onClick={handleResetAll} className="btn-ghost text-sm">
-            {lang === "bn" ? "সব আর্টিকেল দেখুন" : "View all articles"}
+          <button type="button" onClick={handleResetAll} className="btn-ghost text-xs">
+            {lang === "bn" ? "সব আর্টিকেল দেখুন" : "Reset filters"}
           </button>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-12">
           {featuredPost && <BlogCard post={featuredPost} lang={lang} featured />}
 
           {gridPosts.length > 0 && (
-            <AnimatePresence mode="popLayout">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {gridPosts.map((post) => (
-                  <motion.div
-                    key={post.id}
-                    layout
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.22 }}
-                    className="h-full"
-                  >
-                    <BlogCard post={post} lang={lang} />
-                  </motion.div>
-                ))}
-              </div>
-            </AnimatePresence>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {gridPosts.map((post) => (
+                <BlogCard key={post.id} post={post} lang={lang} />
+              ))}
+            </div>
           )}
         </div>
       )}

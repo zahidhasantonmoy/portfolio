@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FiGlobe } from "react-icons/fi";
 import { getPublishedPosts, getCategories } from "@/lib/blog";
 import LiveBlogList from "@/components/blog/LiveBlogList";
-import { FiBookOpen, FiGlobe } from "react-icons/fi";
 
 export const revalidate = 60;
 
@@ -60,42 +60,29 @@ export default async function BnBlogPage() {
 
   return (
     <main
-      className="min-h-screen pt-24 pb-20"
+      className="min-h-screen pt-28 pb-24"
       style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
     >
-      <section className="relative py-12 sm:py-16 px-4 border-b border-[var(--border)] overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none" aria-hidden="true" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-[120px] opacity-15"
-          style={{ background: "radial-gradient(ellipse, var(--accent-primary), transparent 70%)" }}
-        />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header className="pb-10 border-b border-[var(--border)] mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="section-eyebrow mb-3">বাংলা প্রকাশনা / ইঞ্জিনিয়ারিং ও AI</span>
+              <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15] mb-4">
+                প্রযুক্তি, আর্কিটেকচার ও ইঞ্জিনিয়ারিং নোটস
+              </h1>
+              <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+                MERN স্ট্যাক, Next.js, AI এজেন্টস, পাইথন মেশিন লার্নিং ও স্কেলেবল ওয়েব সিস্টেম — বাস্তব প্রজেক্টের অভিজ্ঞতা বাংলায়।
+              </p>
+            </div>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-5">
-            <span className="section-eyebrow">
-              <FiBookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-              বাংলা ইঞ্জিনিয়ারিং ব্লগ
-            </span>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
-            >
+            <Link href="/blog" className="btn-ghost px-4 py-2 text-xs font-mono self-start md:self-end">
               <FiGlobe className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Read in English</span>
             </Link>
           </div>
+        </header>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
-            প্রযুক্তি ও ইঞ্জিনিয়ারিং <span className="gradient-text">নোটস</span>
-          </h1>
-          <p className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed">
-            MERN স্ট্যাক, Next.js, AI এজেন্টস, পাইথন মেশিন লার্নিং ও স্কেলেবল ওয়েব আর্কিটেকচার — বাস্তব প্রজেক্টের অভিজ্ঞতা বাংলায়।
-          </p>
-        </div>
-      </section>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <LiveBlogList initialPosts={posts} categories={categories} lang="bn" />
       </div>
     </main>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FiArrowUpRight, FiGlobe } from "react-icons/fi";
 import { getPublishedPosts, getCategories } from "@/lib/blog";
 import LiveBlogList from "@/components/blog/LiveBlogList";
-import { FiBookOpen, FiGlobe, FiArrowRight } from "react-icons/fi";
 
 export const revalidate = 60;
 
@@ -67,7 +67,7 @@ export default async function BlogPage({
 
   return (
     <main
-      className="min-h-screen pt-24 pb-20"
+      className="min-h-screen pt-28 pb-24"
       style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
     >
       <script
@@ -89,40 +89,39 @@ export default async function BlogPage({
         }}
       />
 
-      {/* Editorial Hero Header */}
-      <section className="relative py-12 sm:py-16 px-4 border-b border-[var(--border)] overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none" aria-hidden="true" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-[120px] opacity-15"
-          style={{ background: "radial-gradient(ellipse, var(--accent-primary), transparent 70%)" }}
-        />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Editorial Publication Masthead */}
+        <header className="pb-10 border-b border-[var(--border)] mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="section-eyebrow mb-3">Publication / Engineering &amp; AI</span>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-[1.06] mb-4">
+                Writing on software, architecture &amp; AI systems.
+              </h1>
+              <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+                Deep dives on MERN Stack, Next.js, AI Agents, Python ML, and production web engineering.
+              </p>
+            </div>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-5">
-            <span className="section-eyebrow">
-              <FiBookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-              Engineering &amp; AI Blog
-            </span>
-            <Link
-              href="/bn/blog"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
-            >
-              <FiGlobe className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>বাংলায় পড়ুন</span>
-            </Link>
+            <div className="flex items-center gap-3 self-start md:self-end">
+              <Link
+                href="/bn/blog"
+                className="btn-ghost px-4 py-2 text-xs font-mono"
+              >
+                <FiGlobe className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>বাংলা সংস্করণ</span>
+              </Link>
+              <Link
+                href="/journal"
+                className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors px-2 py-2"
+              >
+                <span>Dev Journal</span>
+                <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
+        </header>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
-            Thoughts, Tutorials &amp; <span className="gradient-text">Dev Notes</span>
-          </h1>
-          <p className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed">
-            Practical guides on MERN Stack, Next.js, AI Agents, Python ML, and scalable web architecture — written from real engineering builds.
-          </p>
-        </div>
-      </section>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <LiveBlogList
           initialPosts={posts}
           categories={categories}
@@ -130,22 +129,6 @@ export default async function BlogPage({
           initialCategory={category}
           initialSearch={search}
         />
-
-        {/* Dev Journal Banner */}
-        <div className="mt-16 surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left">
-            <p className="text-base font-bold text-[var(--text-primary)]">
-              Looking for bite-sized daily engineering logs?
-            </p>
-            <p className="text-sm text-[var(--text-secondary)] mt-0.5">
-              Explore my Development Journal for daily experiments, debugging notes, and breakthroughs.
-            </p>
-          </div>
-          <Link href="/journal" className="btn-ghost whitespace-nowrap text-sm">
-            <span>View Dev Journal</span>
-            <FiArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </main>
   );

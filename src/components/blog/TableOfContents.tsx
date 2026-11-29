@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { FaListUl } from 'react-icons/fa';
 
 interface TocItem {
   id: string;
@@ -27,7 +26,6 @@ export default function TableOfContents({ content, lang = 'en' }: TableOfContent
   const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
-    // Parse ## and ### headings from markdown
     const lines = content.split('\n');
     const items: TocItem[] = [];
 
@@ -36,7 +34,6 @@ export default function TableOfContents({ content, lang = 'en' }: TableOfContent
       if (match) {
         const level = match[1].length;
         const rawText = match[2].trim();
-        // Remove markdown formatting like bold, links, code
         const cleanText = rawText
           .replace(/\*\*(.*?)\*\*/g, '$1')
           .replace(/\[(.*?)\]\(.*?\)/g, '$1')
@@ -79,35 +76,16 @@ export default function TableOfContents({ content, lang = 'en' }: TableOfContent
   if (headings.length < 2) return null;
 
   return (
-    <nav
-      aria-label="Table of contents"
-      className="p-5 rounded-2xl backdrop-blur-sm shadow-sm border"
-      style={{
-        background: 'var(--bg-surface)',
-        borderColor: 'var(--border)',
-      }}
-    >
-      <div
-        className="flex items-center gap-2 pb-3 mb-3 border-b text-xs font-bold uppercase tracking-wider"
-        style={{
-          borderColor: 'var(--border)',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        <FaListUl className="text-blue-500" />
-        <span style={{ color: 'var(--text-primary)' }}>
-          {lang === 'bn' ? 'সূচিপত্র' : 'Table of Contents'}
-        </span>
-      </div>
+    <nav aria-label="Table of contents" className="py-1">
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--text-muted)] mb-3">
+        {lang === 'bn' ? 'সূচিপত্র' : 'On This Page'}
+      </p>
 
-      <ul className="space-y-1 text-xs">
+      <ul className="border-l border-[var(--border)] space-y-1.5 text-xs">
         {headings.map((item) => {
           const isActive = activeId === item.id;
           return (
-            <li
-              key={item.id}
-              style={{ paddingLeft: item.level === 3 ? '14px' : '0px' }}
-            >
+            <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 onClick={(e) => {
@@ -119,16 +97,12 @@ export default function TableOfContents({ content, lang = 'en' }: TableOfContent
                     history.pushState(null, '', `#${item.id}`);
                   }
                 }}
-                className={`block py-1.5 px-2 rounded-lg leading-snug transition-all line-clamp-2 ${
+                style={{ paddingLeft: item.level === 3 ? '22px' : '12px' }}
+                className={`block py-1 -ml-px border-l-2 transition-colors leading-snug ${
                   isActive
-                    ? 'font-bold'
-                    : 'hover:opacity-100 opacity-80 hover:bg-white/5'
+                    ? 'border-[var(--accent-primary)] text-[var(--accent-primary)] font-semibold'
+                    : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                 }`}
-                style={{
-                  color: isActive ? 'var(--accent-primary)' : 'var(--text-primary)',
-                  borderLeft: isActive ? '2px solid var(--accent-primary)' : '2px solid transparent',
-                  background: isActive ? 'var(--glow-primary)' : 'transparent',
-                }}
               >
                 {item.text}
               </a>
