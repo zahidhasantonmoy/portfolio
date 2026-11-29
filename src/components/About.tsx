@@ -2,33 +2,39 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiCode, FiCpu, FiBarChart2, FiTrendingUp } from 'react-icons/fi';
 
 interface AboutProps {
   aboutMe: string;
 }
 
-const pillars = [
+const disciplines = [
   {
-    icon: FiCode,
-    title: 'MERN & Next.js Engineering',
-    description: 'End-to-end full-stack web apps with React, Next.js, Node.js, Express, MongoDB, PostgreSQL & TypeScript.',
+    index: '01',
+    title: 'Full-Stack Web Systems',
+    detail: 'MERN, Next.js, TypeScript, REST APIs, PostgreSQL & production deployment.',
   },
   {
-    icon: FiCpu,
-    title: 'AI Agents & Machine Learning',
-    description: 'Building practical AI workflows, LLM integrations, and predictive models using Python & Scikit-learn.',
+    index: '02',
+    title: 'AI Agents & Applied ML',
+    detail: 'LLM tool-use workflows, autonomous agents, Python & predictive regression models.',
   },
   {
-    icon: FiBarChart2,
+    index: '03',
     title: 'Data Analysis',
-    description: 'Turning raw datasets into clear insights and measurable product decisions with Pandas, NumPy & SQL.',
+    detail: 'Structured exploration, visualization & quantitative insights with Pandas and SQL.',
   },
   {
-    icon: FiTrendingUp,
+    index: '04',
     title: 'SEO & Digital Growth',
-    description: 'Technical SEO, structured data, performance tuning, and data-backed digital marketing strategies.',
+    detail: 'Technical SEO, structured data, Core Web Vitals & measurable growth strategies.',
   },
+];
+
+const identitySpecs = [
+  { label: 'Based In', value: 'Dhaka, Bangladesh (GMT+6)' },
+  { label: 'Education', value: 'B.Sc in CSE — BUBT (Ongoing)' },
+  { label: 'Languages', value: 'English & Bengali (Native)' },
+  { label: 'Work Mode', value: 'Remote Worldwide · Freelance & Full-Time' },
 ];
 
 const About = ({ aboutMe }: AboutProps) => {
@@ -37,118 +43,73 @@ const About = ({ aboutMe }: AboutProps) => {
   return (
     <section
       id="about"
-      className="py-20 sm:py-24 border-t border-[var(--border)]"
+      className="py-20 sm:py-28 border-t border-[var(--border)]"
       style={{ background: 'var(--bg-surface)' }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-14"
-        >
-          <span className="section-eyebrow mb-4">About Me</span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
-            Engineering with <span className="gradient-text">clarity &amp; purpose</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Bridging full-stack software engineering, applied AI, and analytical thinking.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Readable Narrative & Core Pillars */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 5 Cols — Editorial Manifesto & Disciplines */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 space-y-6"
+            className="lg:col-span-5 space-y-6"
           >
-            <div className="space-y-4 text-[var(--text-secondary)] text-base leading-relaxed">
-              {bioLines.map((line, idx) => (
-                <p key={idx}>{line}</p>
-              ))}
-            </div>
+            <span className="section-eyebrow">03 / About</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.12]">
+              Bridging engineering rigor with real-world product clarity.
+            </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              {pillars.map(({ icon: Icon, title, description }) => (
-                <div
-                  key={title}
-                  className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-base)] hover:border-[var(--accent-primary)]/50 transition-colors"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-3">
-                    <Icon className="w-4 h-4" aria-hidden="true" />
+            {/* Clean numbered discipline rows — no repetitive card wrappers */}
+            <div className="pt-4 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+              {disciplines.map((d) => (
+                <div key={d.index} className="py-4 flex items-start gap-4">
+                  <span className="font-mono text-xs text-[var(--accent-primary)] font-semibold pt-0.5">
+                    {d.index}
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-0.5">
+                      {d.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                      {d.detail}
+                    </p>
                   </div>
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1">{title}</h3>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{description}</p>
                 </div>
               ))}
             </div>
           </motion.div>
 
-          {/* Right: Clean Developer Spec Card */}
+          {/* Right 7 Cols — Narrative + Identity Spec Ledger */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
             viewport={{ once: true }}
-            className="lg:col-span-5 rounded-2xl overflow-hidden border border-[var(--border)] shadow-card"
-            style={{ background: 'var(--bg-base)' }}
+            className="lg:col-span-7 space-y-8 lg:pt-8"
           >
-            <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-surface-elevated)]">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-              </div>
-              <span className="font-mono text-xs text-[var(--text-muted)]">developer.profile.ts</span>
-              <span className="w-10" />
+            <div className="space-y-5 text-base sm:text-lg text-[var(--text-secondary)] leading-[1.8]">
+              {bioLines.map((line, idx) => (
+                <p key={idx} className={idx === 0 ? 'text-[var(--text-primary)] font-medium' : ''}>
+                  {line}
+                </p>
+              ))}
             </div>
 
-            <div className="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-7 overflow-x-auto text-[var(--text-secondary)]">
-              <div>
-                <span className="text-purple-500 dark:text-purple-400">export const</span>{' '}
-                <span className="text-[var(--accent-primary)] font-semibold">developer</span> = {'{'}
-              </div>
-              <div className="pl-4">
-                <span className="text-[var(--accent-secondary)]">name</span>:{' '}
-                <span className="text-emerald-600 dark:text-emerald-400">&quot;Zahid Hasan Tonmoy&quot;</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-[var(--accent-secondary)]">role</span>:{' '}
-                <span className="text-emerald-600 dark:text-emerald-400">&quot;MERN &amp; AI Developer&quot;</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-[var(--accent-secondary)]">location</span>:{' '}
-                <span className="text-emerald-600 dark:text-emerald-400">&quot;Dhaka, Bangladesh&quot;</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-[var(--accent-secondary)]">education</span>:{' '}
-                <span className="text-emerald-600 dark:text-emerald-400">&quot;B.Sc in CSE, BUBT&quot;</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-[var(--accent-secondary)]">coreStack</span>: [
-              </div>
-              <div className="pl-8 text-amber-600 dark:text-amber-300">
-                &quot;React&quot;, &quot;Next.js&quot;, &quot;Node.js&quot;, &quot;TypeScript&quot;,
-                <br />
-                &quot;MongoDB&quot;, &quot;PostgreSQL&quot;, &quot;Python&quot;, &quot;AI Agents&quot;
-              </div>
-              <div className="pl-4">],</div>
-              <div className="pl-4">
-                <span className="text-[var(--accent-secondary)]">languages</span>: [
-                <span className="text-emerald-600 dark:text-emerald-400">&quot;English&quot;</span>,{' '}
-                <span className="text-emerald-600 dark:text-emerald-400">&quot;Bengali&quot;</span>],
-              </div>
-              <div className="pl-4">
-                <span className="text-[var(--accent-secondary)]">openToWork</span>:{' '}
-                <span className="text-[var(--success)] font-semibold">true</span>,
-              </div>
-              <div>{'};'}</div>
-            </div>
+            {/* Clean Typographic Fact Ledger */}
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-8 border-t border-[var(--border)]">
+              {identitySpecs.map((spec) => (
+                <div key={spec.label} className="space-y-1">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    {spec.label}
+                  </dt>
+                  <dd className="text-sm font-medium text-[var(--text-primary)]">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
         </div>
       </div>

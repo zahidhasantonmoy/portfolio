@@ -2,14 +2,28 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane, FaCheck, FaGithub, FaLinkedin, FaMedium, FaDev, FaCoffee } from 'react-icons/fa';
+import { FiArrowRight, FiCheck, FiCopy, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { useAudio } from '@/hooks/useAudio';
+
+const EMAIL = 'zahidhasantonmoy.dev@gmail.com';
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [copied, setCopied] = useState(false);
   const { playSwoosh, playSuccess } = useAudio();
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      toast.success('Email copied to clipboard');
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error('Unable to copy email');
+    }
+  };
 
   const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,7 +56,7 @@ const Contact = () => {
 
       setIsSuccess(true);
       playSuccess();
-      toast.success('Message sent successfully!');
+      toast.success('Message sent!');
       formElement.reset();
     } catch (error) {
       console.error(error);
@@ -55,210 +69,140 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 border-t border-[var(--border)] relative overflow-hidden"
-      style={{ background: 'var(--bg-base)' }}
+      className="py-20 sm:py-28 border-t border-[var(--border)]"
+      style={{ background: 'var(--bg-surface)' }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-14"
-        >
-          <span className="section-eyebrow mb-4">Contact</span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
-            Let&apos;s build something <span className="gradient-text">together</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Have a project in mind, a freelance inquiry, or a full-time opportunity? Send a message and I&apos;ll reply promptly.
-          </p>
-        </motion.div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 5 Cols — Direct Invitation & Copyable Contact */}
+          <div className="lg:col-span-5 space-y-6">
+            <span className="section-eyebrow">07 / Inquiry Studio</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.08]">
+              Have a project or role in mind?
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              Available for full-stack MERN/Next.js builds, custom AI agent integrations, freelance contracts, and full-time engineering roles.
+            </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Contact Details */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-8 space-y-6"
-          >
-            <div>
-              <h3 className="text-lg font-bold text-[var(--text-primary)] mb-1">
-                Direct Contact
-              </h3>
-              <p className="text-xs text-[var(--text-muted)]">
-                Available for remote collaboration worldwide &amp; on-site in Dhaka.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <a
-                href="mailto:zahidhasantonmoy.dev@gmail.com"
-                className="flex items-center gap-3.5 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg-base)] hover:border-[var(--accent-primary)] transition-colors"
-              >
-                <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
-                  <FaEnvelope size={16} aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[11px] text-[var(--text-muted)] uppercase tracking-wider">Email</p>
-                  <p className="text-sm font-medium text-[var(--text-primary)] truncate">
-                    zahidhasantonmoy.dev@gmail.com
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href="tel:+8801850077786"
-                className="flex items-center gap-3.5 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg-base)] hover:border-[var(--success)] transition-colors"
-              >
-                <span className="w-10 h-10 rounded-xl bg-[var(--success)]/10 text-[var(--success)] flex items-center justify-center flex-shrink-0">
-                  <FaPhone size={16} aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-[11px] text-[var(--text-muted)] uppercase tracking-wider">Phone</p>
-                  <p className="text-sm font-medium text-[var(--text-primary)]">+880 1850 077786</p>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg-base)]">
-                <span className="w-10 h-10 rounded-xl bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] flex items-center justify-center flex-shrink-0">
-                  <FaMapMarkerAlt size={16} aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-[11px] text-[var(--text-muted)] uppercase tracking-wider">Location</p>
-                  <p className="text-sm font-medium text-[var(--text-primary)]">Dhaka, Bangladesh</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-5 border-t border-[var(--border)]">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-3">
-                Profiles
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { href: 'https://github.com/zahidhasantonmoy', label: 'GitHub', icon: FaGithub },
-                  { href: 'https://www.linkedin.com/in/zahidhasantonmoy/', label: 'LinkedIn', icon: FaLinkedin },
-                  { href: 'https://medium.com/@zahidhasantonmoy', label: 'Medium', icon: FaMedium },
-                  { href: 'https://dev.to/zahidhasantonmoy', label: 'DEV.to', icon: FaDev },
-                  { href: 'https://buymeacoffee.com/zahidhasantonmoy', label: 'Coffee', icon: FaCoffee },
-                ].map(({ href, label, icon: Icon }) => (
+            {/* Hairline Direct Contact List */}
+            <div className="pt-4 border-t border-[var(--border)] divide-y divide-[var(--border)]">
+              <div className="py-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <FiMail className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0" aria-hidden="true" />
                   <a
-                    key={href}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--bg-base)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                    href={`mailto:${EMAIL}`}
+                    className="text-sm font-mono text-[var(--text-primary)] hover:text-[var(--accent-primary)] truncate transition-colors"
                   >
-                    <Icon size={13} aria-hidden="true" />
-                    <span>{label}</span>
+                    {EMAIL}
                   </a>
-                ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono border border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors flex-shrink-0"
+                >
+                  {copied ? <FiCheck className="w-3.5 h-3.5" /> : <FiCopy className="w-3.5 h-3.5" />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              <div className="py-4 flex items-center gap-3">
+                <FiPhone className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0" aria-hidden="true" />
+                <a
+                  href="tel:+8801850077786"
+                  className="text-sm font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                >
+                  +880 1850 077786
+                </a>
+              </div>
+
+              <div className="py-4 flex items-center gap-3">
+                <FiMapPin className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0" aria-hidden="true" />
+                <span className="text-sm text-[var(--text-secondary)]">Dhaka, Bangladesh &middot; Remote Worldwide</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right: Contact Form */}
+          {/* Right 7 Cols — Clean Form Surface */}
           <div className="lg:col-span-7">
             <AnimatePresence mode="wait">
               {!isSuccess ? (
-                <motion.div
+                <motion.form
                   key="form"
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35 }}
+                  exit={{ opacity: 0 }}
                   viewport={{ once: true }}
-                  className="surface-card rounded-2xl p-6 sm:p-8"
+                  onSubmit={sendEmail}
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg-base)] p-6 sm:p-9 space-y-5"
                 >
-                  <h3 className="text-lg font-bold text-[var(--text-primary)] mb-5">
-                    Send a Message
-                  </h3>
-                  <form onSubmit={sendEmail} className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="user_name" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
-                          Name
-                        </label>
-                        <input
-                          type="text"
-                          id="user_name"
-                          name="user_name"
-                          required
-                          className="input-field"
-                          placeholder="Your name"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="user_email" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
-                          Email
-                        </label>
-                        <input
-                          type="email"
-                          id="user_email"
-                          name="user_email"
-                          required
-                          className="input-field"
-                          placeholder="you@example.com"
-                        />
-                      </div>
-                    </div>
-
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
-                        Message
+                      <label htmlFor="user_name" className="block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                        Your Name
                       </label>
-                      <textarea
-                        id="message"
-                        name="message"
+                      <input
+                        type="text"
+                        id="user_name"
+                        name="user_name"
                         required
-                        rows={5}
-                        className="input-field resize-none"
-                        placeholder="Tell me about your project, timeline, or idea..."
+                        className="input-field"
+                        placeholder="Jane Doe"
                       />
                     </div>
+                    <div>
+                      <label htmlFor="user_email" className="block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        id="user_email"
+                        name="user_email"
+                        required
+                        className="input-field"
+                        placeholder="jane@company.com"
+                      />
+                    </div>
+                  </div>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="btn-primary w-full py-3.5 text-sm"
-                    >
-                      {isSubmitting ? (
-                        <span>Sending...</span>
-                      ) : (
-                        <>
-                          <span>Send Message</span>
-                          <FaPaperPlane className="w-3.5 h-3.5" aria-hidden="true" />
-                        </>
-                      )}
-                    </button>
-                  </form>
-                </motion.div>
+                  <div>
+                    <label htmlFor="message" className="block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                      Project Brief or Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={5}
+                      className="input-field resize-none"
+                      placeholder="Share your scope, timeline, or how we can collaborate..."
+                    />
+                  </div>
+
+                  <button type="submit" disabled={isSubmitting} className="btn-primary w-full py-3.5">
+                    <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                    <FiArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </motion.form>
               ) : (
                 <motion.div
                   key="success"
-                  initial={{ opacity: 0, scale: 0.96 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="surface-card rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center min-h-[360px]"
-                  style={{ borderColor: 'rgba(34, 197, 94, 0.35)' }}
+                  className="rounded-2xl border border-[var(--accent-primary)]/40 bg-[var(--bg-base)] p-10 text-center space-y-4"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-[var(--success)]/10 text-[var(--success)] flex items-center justify-center mb-5">
-                    <FaCheck className="text-2xl" aria-hidden="true" />
+                  <div className="w-12 h-12 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] inline-flex items-center justify-center">
+                    <FiCheck className="w-6 h-6" aria-hidden="true" />
                   </div>
-                  <h3 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
-                    Message Sent!
+                  <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                    Message received
                   </h3>
-                  <p className="text-sm text-[var(--text-secondary)] max-w-md mb-7">
-                    Thanks for reaching out. I&apos;ve received your message and will get back to you as soon as possible.
+                  <p className="text-sm text-[var(--text-secondary)] max-w-md mx-auto">
+                    Thank you for reaching out. I&apos;ll review your note and get back to you promptly.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setIsSuccess(false)}
-                    className="btn-ghost text-sm"
-                  >
-                    Send another message
+                  <button type="button" onClick={() => setIsSuccess(false)} className="btn-ghost text-xs mt-2">
+                    Send another note
                   </button>
                 </motion.div>
               )}

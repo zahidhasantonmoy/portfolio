@@ -12,11 +12,7 @@ interface SkillSectionProps {
 }
 
 const SkillSection = ({ skills }: SkillSectionProps) => {
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SkillsInteractive skills={skills} />
-    </div>
-  );
+  return <SkillsInteractive skills={skills} />;
 };
 
 export default SkillSection;

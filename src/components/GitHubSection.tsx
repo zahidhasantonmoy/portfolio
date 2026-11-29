@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
-import { FiActivity, FiCalendar, FiZap, FiTrendingUp } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 
 interface DayContribution {
   date: string;
@@ -23,10 +22,10 @@ interface GitHubStats {
 
 const levelColors = [
   "bg-[var(--bg-surface-elevated)]",
-  "bg-blue-500/25",
-  "bg-blue-500/50",
-  "bg-cyan-500/75",
-  "bg-cyan-400",
+  "bg-emerald-500/20",
+  "bg-emerald-500/45",
+  "bg-emerald-500/75",
+  "bg-emerald-400",
 ];
 
 const GitHubSection = () => {
@@ -61,91 +60,70 @@ const GitHubSection = () => {
           level: i % 4 === 0 ? 2 : i % 3 === 0 ? 1 : 0,
         }));
 
-  const metricCards = [
-    {
-      label: "Total Contributions",
-      value: stats ? stats.totalContributions.toLocaleString() : "924+",
-      icon: FiActivity,
-    },
-    {
-      label: "Active Days",
-      value: stats ? String(stats.activeDays) : "218",
-      icon: FiCalendar,
-    },
-    {
-      label: "Longest Streak",
-      value: stats ? `${stats.longestStreak} Days` : "18 Days",
-      icon: FiTrendingUp,
-    },
-    {
-      label: "Current Streak",
-      value: stats ? `${stats.currentStreak} Days` : "4 Days",
-      icon: FiZap,
-    },
+  const metrics = [
+    { label: "Total Contributions", value: stats ? stats.totalContributions.toLocaleString() : "924+" },
+    { label: "Active Days", value: stats ? String(stats.activeDays) : "218" },
+    { label: "Longest Streak", value: stats ? `${stats.longestStreak}d` : "18d" },
+    { label: "Current Streak", value: stats ? `${stats.currentStreak}d` : "4d" },
   ];
 
   return (
     <section
       id="github"
       className="py-20 sm:py-24 border-t border-[var(--border)]"
-      style={{ background: 'var(--bg-surface)' }}
+      style={{ background: "var(--bg-base)" }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-12"
-        >
-          <span className="section-eyebrow mb-4">
-            <FaGithub className="w-3.5 h-3.5" aria-hidden="true" />
-            Live GitHub Sync
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
-            Coding <span className="gradient-text">Activity</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Real-time contribution frequency and commit consistency from{" "}
-            <a
-              href="https://github.com/zahidhasantonmoy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--accent-primary)] hover:underline font-medium"
-            >
-              @zahidhasantonmoy
-            </a>
-            .
-          </p>
-        </motion.div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span className="section-eyebrow mb-3">04 / Engineering Activity</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+              Open-source &amp; commit cadence
+            </h2>
+          </div>
+          <a
+            href="https://github.com/zahidhasantonmoy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+          >
+            <FaGithub className="w-4 h-4" aria-hidden="true" />
+            <span>@zahidhasantonmoy</span>
+            <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        </div>
 
-        {/* Stats Row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          {metricCards.map(({ label, value, icon: Icon }) => (
-            <div key={label} className="surface-card rounded-2xl p-5 bg-[var(--bg-base)]">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-[var(--text-muted)]">{label}</span>
-                <Icon className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
-              </div>
-              <p className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-                {value}
+        {/* Hairline-Divided Telemetry Strip (Zero Card Boxes!) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-[var(--border)] mb-8">
+          {metrics.map((m, idx) => (
+            <div
+              key={m.label}
+              className={`py-5 sm:py-6 ${idx % 2 === 1 ? "pl-6 border-l border-[var(--border)]" : "pr-6"} ${
+                idx >= 2 ? "border-t lg:border-t-0 lg:border-l border-[var(--border)] lg:pl-6" : ""
+              }`}
+            >
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1">
+                {m.label}
+              </p>
+              <p className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+                {m.value}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Contribution Matrix */}
-        <div className="surface-card rounded-2xl p-5 sm:p-7 bg-[var(--bg-base)]">
+        {/* Framed Contribution Matrix */}
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span className="text-xs font-mono text-[var(--text-muted)]">
+            <span className="text-xs font-mono text-[var(--text-secondary)]">
               {hoveredDay && hoveredDay.date
-                ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? "" : "s"} on ${new Date(hoveredDay.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`
-                : "Hover a cell to inspect daily commits"}
+                ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? "" : "s"} · ${new Date(hoveredDay.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`
+                : "Hover any cell to inspect daily activity"}
             </span>
-            <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+            <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
               <span>Less</span>
               {levelColors.map((cls, i) => (
-                <span key={i} className={`w-3 h-3 rounded-sm ${cls}`} />
+                <span key={i} className={`w-3 h-3 rounded-[3px] ${cls}`} />
               ))}
               <span>More</span>
             </div>
@@ -162,7 +140,7 @@ const GitHubSection = () => {
                     onMouseEnter={() => setHoveredDay(day)}
                     onMouseLeave={() => setHoveredDay(null)}
                     aria-label={day.date ? `${day.count} contributions on ${day.date}` : `Day ${i + 1}`}
-                    className={`w-4 h-4 sm:w-5 sm:h-5 rounded-[4px] transition-transform duration-150 hover:scale-125 ${levelColors[lvl]}`}
+                    className={`w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[3px] transition-transform duration-150 hover:scale-125 ${levelColors[lvl]}`}
                   />
                 );
               })}

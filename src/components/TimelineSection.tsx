@@ -2,55 +2,55 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaAward, FaLightbulb } from 'react-icons/fa';
 
 const timelineEvents = [
   {
     date: 'Ongoing',
-    title: 'BSc in Computer Science and Engineering',
+    title: 'B.Sc in Computer Science & Engineering',
     institution: 'Bangladesh University of Business and Technology (BUBT)',
-    description: 'Pursuing my undergraduate degree with a focus on AI, Machine Learning, and Software Development. Actively involved in project creation.',
-    icon: FaGraduationCap,
+    description:
+      'Undergraduate studies focused on AI, Machine Learning, and Software Engineering — actively building and shipping real-world projects.',
     type: 'Education',
+    active: true,
   },
   {
     date: '2025',
     title: 'Digital Marketing — Top Performer',
     institution: 'BUBT - TAFE',
-    description: 'Recognized as Top Performer in the comprehensive Digital Marketing certification program.',
-    icon: FaLightbulb,
+    description:
+      'Recognized as Top Performer in the comprehensive Digital Marketing professional certification program.',
     type: 'Certification',
   },
   {
     date: '2024',
     title: '2nd Position in Project Showcase',
-    institution: 'Brainstorming Week, BUBT CSE Dept',
-    description: 'Awarded 2nd position for an outstanding project showcase, demonstrating creative problem-solving and technical innovation.',
-    icon: FaAward,
-    type: 'Achievement',
+    institution: 'Brainstorming Week · BUBT CSE Dept',
+    description:
+      'Awarded 2nd place for technical innovation and real-world problem solving in software engineering.',
+    type: 'Award',
   },
   {
     date: '2019',
-    title: 'Higher Secondary Certificate (HSC) — GPA: 5.00',
+    title: 'Higher Secondary Certificate (HSC) — GPA 5.00',
     institution: 'Dhaka Udyan Government College',
-    description: 'Completed higher secondary education with a focus on science and mathematics, laying a strong foundation for engineering studies.',
-    icon: FaGraduationCap,
+    description:
+      'Graduated in Science with a perfect GPA 5.00, establishing strong foundations in mathematics and physics.',
     type: 'Education',
   },
   {
     date: '2019',
     title: 'Best Talent of the Year',
-    institution: 'Creative Talent Search, Govt. of Bangladesh',
-    description: 'Honored with the Best Talent of the Year award recognizing well-rounded capabilities and creativity.',
-    icon: FaAward,
-    type: 'Achievement',
+    institution: 'Creative Talent Search · Govt. of Bangladesh',
+    description:
+      'Honored nationally for creativity, science acumen, and analytical problem-solving.',
+    type: 'Award',
   },
   {
     date: '2017',
-    title: 'Secondary School Certificate (SSC) — GPA: 4.78',
+    title: 'Secondary School Certificate (SSC) — GPA 4.78',
     institution: 'Moharkaya High School',
-    description: 'Completed secondary education, where I first discovered my passion for technology and problem-solving.',
-    icon: FaGraduationCap,
+    description:
+      'Completed secondary education where my interest in software, programming, and systems first took root.',
     type: 'Education',
   },
 ];
@@ -59,68 +59,61 @@ const TimelineSection = () => {
   return (
     <section
       id="timeline"
-      className="py-20 sm:py-24 border-t border-[var(--border)]"
+      className="py-20 sm:py-28 border-t border-[var(--border)]"
       style={{ background: 'var(--bg-base)' }}
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-14"
-        >
-          <span className="section-eyebrow mb-4">Experience &amp; Education</span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
-            My <span className="gradient-text">Journey</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Academic foundations, milestones, and recognition along the way.
-          </p>
-        </motion.div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Sticky Header */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <span className="section-eyebrow">06 / Timeline</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+              Education &amp; milestones
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              Academic foundations and key moments shaping my path as a full-stack &amp; AI developer.
+            </p>
+          </div>
 
-        <div className="relative pl-7 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-px before:bg-[var(--border-strong)]">
-          {timelineEvents.map((event, index) => {
-            const Icon = event.icon;
-            return (
+          {/* Right Chronological Rail */}
+          <div className="lg:col-span-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+            {timelineEvents.map((event, index) => (
               <motion.div
                 key={`${event.title}-${index}`}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.25) }}
+                transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2) }}
                 viewport={{ once: true }}
-                className="relative"
+                className="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start"
               >
-                {/* Node dot */}
-                <span
-                  className="absolute -left-7 sm:-left-10 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white text-xs shadow-sm ring-4 ring-[var(--bg-base)]"
-                  style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' }}
-                >
-                  <Icon aria-hidden="true" />
-                </span>
+                <div className="sm:col-span-3 flex items-center gap-2 font-mono text-xs pt-1">
+                  {event.active && (
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)] flex-shrink-0" />
+                  )}
+                  <span className={event.active ? 'text-[var(--accent-primary)] font-semibold' : 'text-[var(--text-muted)]'}>
+                    {event.date}
+                  </span>
+                </div>
 
-                <div className="surface-card rounded-2xl p-5 sm:p-6 hover:border-[var(--accent-primary)]/45 transition-colors">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-mono font-semibold text-[var(--accent-primary)]">
-                      {event.date}
-                    </span>
-                    <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[var(--bg-surface-elevated)] text-[var(--text-muted)] border border-[var(--border)]">
+                <div className="sm:col-span-9 space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                      {event.title}
+                    </h3>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                       {event.type}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mb-1">
-                    {event.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm font-medium text-[var(--accent-secondary)] mb-2.5">
+                  <p className="text-sm font-medium text-[var(--accent-secondary)]">
                     {event.institution}
                   </p>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed pt-1">
                     {event.description}
                   </p>
                 </div>
               </motion.div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
