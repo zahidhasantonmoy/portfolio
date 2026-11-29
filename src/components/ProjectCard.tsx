@@ -11,7 +11,6 @@ const CASE_STUDY_MAP: Record<string, string> = {
 
 interface ProjectCardProps {
   index?: number;
-  featured?: boolean;
   category?: string;
   title: string;
   description: string;
@@ -24,7 +23,6 @@ interface ProjectCardProps {
 
 const ProjectCard = ({
   index = 0,
-  featured = false,
   category,
   title,
   description,
@@ -38,104 +36,6 @@ const ProjectCard = ({
   const caseStudySlug = CASE_STUDY_MAP[normalizedKey];
   const indexLabel = String(index + 1).padStart(2, '0');
 
-  if (featured) {
-    return (
-      <article
-        onClick={onClick}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onClick();
-          }
-        }}
-        className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center cursor-pointer focus-ring rounded-2xl"
-      >
-        {/* Visual Showcase */}
-        <div className="lg:col-span-7 relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-base)]">
-          {images?.[0] ? (
-            <Image
-              src={images[0]}
-              alt={title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center font-mono text-sm text-[var(--text-muted)]">
-              {title}
-            </div>
-          )}
-        </div>
-
-        {/* Editorial Details */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="flex items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
-            <span className="text-[var(--accent-primary)] font-semibold">{indexLabel} / FEATURED</span>
-            {category && (
-              <>
-                <span>&middot;</span>
-                <span className="uppercase">{category}</span>
-              </>
-            )}
-          </div>
-
-          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-            {title}
-          </h3>
-
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed line-clamp-4">
-            {description}
-          </p>
-
-          <div className="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-xs text-[var(--text-muted)]">
-            {technologies.slice(0, 6).map((tech) => (
-              <span key={tech}>#{tech}</span>
-            ))}
-          </div>
-
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            {liveUrl && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="btn-primary px-4 py-2.5 text-xs"
-              >
-                <span>Live Preview</span>
-                <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            )}
-            {caseStudySlug && (
-              <Link
-                href={`/work/${caseStudySlug}`}
-                onClick={(e) => e.stopPropagation()}
-                className="btn-ghost px-4 py-2.5 text-xs"
-              >
-                <FiFileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Case Study</span>
-              </Link>
-            )}
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-2 py-2 transition-colors"
-              >
-                <FiGithub className="w-4 h-4" aria-hidden="true" />
-                <span>Source</span>
-              </a>
-            )}
-          </div>
-        </div>
-      </article>
-    );
-  }
-
   return (
     <article
       onClick={onClick}
@@ -147,71 +47,50 @@ const ProjectCard = ({
           onClick();
         }
       }}
-      className="group flex flex-col cursor-pointer focus-ring rounded-xl"
+      className="group h-full flex flex-col rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-base)] hover:border-[var(--accent-primary)]/55 transition-all duration-300 shadow-card cursor-pointer focus-ring"
     >
-      {/* Borderless Editorial Media Frame */}
-      <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--bg-base)] mb-4">
+      {/* Visual Preview Frame */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-surface-elevated)]">
         {images?.[0] ? (
           <Image
             src={images[0]}
             alt={title}
             fill
-            sizes="(max-width: 768px) 100vw, 48vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-600 ease-out group-hover:scale-[1.05]"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center font-mono text-xs text-[var(--text-muted)]">
             {title}
           </div>
         )}
-      </div>
 
-      {/* Meta Index Line */}
-      <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)] mb-2">
-        <span>
-          {indexLabel} {category ? `/ ${category.toUpperCase()}` : ''}
-        </span>
-        <span className="text-[var(--accent-primary)] opacity-0 group-hover:opacity-100 transition-opacity">
-          Inspect &rarr;
-        </span>
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
 
-      {/* Title & Copy */}
-      <h3 className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors mb-2">
-        {title}
-      </h3>
-      <p className="text-sm text-[var(--text-secondary)] line-clamp-2 leading-relaxed mb-4">
-        {description}
-      </p>
-
-      {/* Bottom Hairline Stack + Links */}
-      <div className="mt-auto pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2 text-[11px] font-mono text-[var(--text-muted)]">
-          {technologies.slice(0, 3).map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
-          {technologies.length > 3 && <span>+{technologies.length - 3}</span>}
+        {/* Top-left index + category pill */}
+        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+          <span className="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold bg-black/60 backdrop-blur-md text-emerald-300 border border-white/15">
+            {indexLabel}
+          </span>
+          {category && (
+            <span className="px-2 py-0.5 rounded-md font-mono text-[10px] uppercase tracking-wider bg-black/50 backdrop-blur-md text-white/90 border border-white/15">
+              {category}
+            </span>
+          )}
         </div>
 
-        <div className="flex items-center gap-3 text-xs font-medium">
-          {caseStudySlug && (
-            <Link
-              href={`/work/${caseStudySlug}`}
-              onClick={(e) => e.stopPropagation()}
-              className="text-[var(--accent-secondary)] hover:underline"
-            >
-              Case Study
-            </Link>
-          )}
+        {/* Floating Quick Actions on Top-Right */}
+        <div className="absolute top-3 right-3 flex items-center gap-1.5">
           {githubUrl && (
             <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              aria-label={`${title} GitHub`}
+              className="w-8 h-8 rounded-lg bg-black/55 hover:bg-black/85 backdrop-blur-md border border-white/15 text-white inline-flex items-center justify-center transition-colors"
             >
-              Code
+              <FiGithub className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           )}
           {liveUrl && (
@@ -220,11 +99,63 @@ const ProjectCard = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-0.5 text-[var(--accent-primary)] font-semibold hover:underline"
+              aria-label={`${title} Live Demo`}
+              className="w-8 h-8 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-[#05231a] inline-flex items-center justify-center transition-colors shadow-sm"
             >
-              <span>Live</span>
-              <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
+          )}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-5 flex flex-col flex-1">
+        <h3 className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors mb-2 line-clamp-1">
+          {title}
+        </h3>
+
+        <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] line-clamp-2 leading-relaxed mb-4">
+          {description}
+        </p>
+
+        {/* Tech Strip */}
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {technologies.slice(0, 3).map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-0.5 rounded font-mono text-[10.5px] bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border)]"
+            >
+              {tech}
+            </span>
+          ))}
+          {technologies.length > 3 && (
+            <span className="px-2 py-0.5 rounded font-mono text-[10.5px] text-[var(--text-muted)]">
+              +{technologies.length - 3}
+            </span>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="mt-auto pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+          {caseStudySlug ? (
+            <Link
+              href={`/work/${caseStudySlug}`}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 font-mono font-semibold text-[var(--accent-secondary)] hover:underline"
+            >
+              <FiFileText className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Case Study</span>
+            </Link>
+          ) : (
+            <span className="font-mono text-[11px] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">
+              Open Specs &rarr;
+            </span>
+          )}
+
+          {images?.length > 1 && (
+            <span className="font-mono text-[10px] text-[var(--text-muted)]">
+              {images.length} shots
+            </span>
           )}
         </div>
       </div>

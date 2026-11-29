@@ -1,148 +1,237 @@
 'use client';
 
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaTimes } from 'react-icons/fa';
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { FiX, FiGithub, FiArrowUpRight, FiFileText, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+
+const CASE_STUDY_MAP: Record<string, string> = {
+  jerseyvault: 'jerseyvault',
+};
 
 interface Project {
-    id: string;
-    title: string;
-    description: string;
-    images: string[];
-    githubUrl: string;
-    liveUrl: string;
-    category: string;
-    technologies?: string[];
+  id: string;
+  title: string;
+  description: string;
+  images: string[];
+  githubUrl: string;
+  liveUrl: string;
+  category: string;
+  technologies?: string[];
 }
 
 interface ProjectModalProps {
-    project: Project | null;
-    isOpen: boolean;
-    onClose: () => void;
+  project: Project | null;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
 const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
-    if (!project || !isOpen) return null;
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
 
-    return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-            onClick={onClose}
+  useEffect(() => {
+    setActiveImageIdx(0);
+  }, [project?.id]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, onClose]);
+
+  if (!project || !isOpen) return null;
+
+  const images = project.images?.length ? project.images : [];
+  const activeImg = images[activeImageIdx] || images[0];
+  const caseStudySlug = CASE_STUDY_MAP[project.title.toLowerCase().replace(/[^a-z0-9]/g, '')];
+
+  const prevImage = () => {
+    if (images.length < 2) return;
+    setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const nextImage = () => {
+    if (images.length < 2) return;
+    setActiveImageIdx((prev) => (prev + 1) % images.length);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.96, opacity: 0, y: 12 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.96, opacity: 0 }}
+        transition={{ duration: 0.22 }}
+        className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[var(--border-strong)] shadow-2xl relative"
+        style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Sticky Top Bar */}
+        <div
+          className="sticky top-0 z-20 px-5 sm:px-7 py-4 border-b border-[var(--border)] flex items-center justify-between gap-4 backdrop-blur-xl"
+          style={{ background: 'var(--glass-bg)' }}
         >
-            <motion.div
-                layoutId={`project-${project.id}`}
-                className="bg-white dark:bg-gray-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl relative scrollbar-hide"
-                onClick={(e) => e.stopPropagation()}
-            >
-                {/* Close Button */}
-                <button
-                    onClick={onClose}
-                    className="absolute top-4 right-4 z-20 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors"
-                >
-                    <FaTimes size={20} />
-                </button>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold">
+              {project.category}
+            </span>
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)] truncate">
+              {project.title}
+            </h2>
+          </div>
 
-                {/* Image Header */}
-                <div className="relative w-full h-52 sm:h-64 md:h-96">
-                    <Image
-                        src={project.images[0]}
-                        alt={project.title}
-                        fill
-                        className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-85" />
-                    <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-8 md:left-8 text-white pr-4">
-                        <motion.span
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-block px-3 py-1 bg-blue-600 rounded-full text-xs font-semibold mb-2 sm:mb-3 border border-blue-400/30 shadow-sm"
-                        >
-                            {project.category}
-                        </motion.span>
-                        <motion.h2
-                            layoutId={`title-${project.id}`}
-                            className="text-2xl sm:text-3xl md:text-5xl font-bold break-words leading-tight"
-                        >
-                            {project.title}
-                        </motion.h2>
-                    </div>
-                </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close project details"
+            className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--bg-base)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] inline-flex items-center justify-center transition-colors flex-shrink-0"
+          >
+            <FiX className="w-4 h-4" />
+          </button>
+        </div>
 
-                {/* Content */}
-                <div className="p-4 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
+        {/* Interactive Cinema Gallery */}
+        {activeImg && (
+          <div className="p-5 sm:p-7 pb-0 space-y-3">
+            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-base)]">
+              <Image
+                src={activeImg}
+                alt={`${project.title} screenshot ${activeImageIdx + 1}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 860px"
+                className="object-contain bg-black/90"
+              />
 
-                    {/* Description */}
-                    <div>
-                        <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">About the Project</h3>
-                        <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed whitespace-pre-wrap break-words">
-                            {project.description}
-                        </p>
-                    </div>
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={prevImage}
+                    aria-label="Previous screenshot"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/15 inline-flex items-center justify-center transition-colors"
+                  >
+                    <FiChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextImage}
+                    aria-label="Next screenshot"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/15 inline-flex items-center justify-center transition-colors"
+                  >
+                    <FiChevronRight className="w-5 h-5" />
+                  </button>
+                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md font-mono text-[11px] bg-black/65 text-white border border-white/15">
+                    {activeImageIdx + 1} / {images.length}
+                  </span>
+                </>
+              )}
+            </div>
 
-                    {/* Tech Stack */}
-                    {project.technologies && (
-                        <div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Technologies Used</h3>
-                            <div className="flex flex-wrap gap-2">
-                                {project.technologies.map((tech) => (
-                                    <span key={tech} className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium border border-gray-200 dark:border-gray-700">
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+            {/* Thumbnail Strip for multi-image projects */}
+            {images.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {images.slice(0, 10).map((img, i) => (
+                  <button
+                    key={`${img}-${i}`}
+                    type="button"
+                    onClick={() => setActiveImageIdx(i)}
+                    className={`relative w-16 h-11 rounded-lg overflow-hidden border flex-shrink-0 transition-all ${
+                      i === activeImageIdx
+                        ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40'
+                        : 'border-[var(--border)] opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    <Image src={img} alt="" fill sizes="64px" className="object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
-                    {/* Gallery (Simple Grid for now, could be slider) */}
-                    {project.images.length > 1 && (
-                        <div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Gallery</h3>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                {project.images.slice(1).map((img, idx) => (
-                                    <div key={idx} className="relative h-48 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-                                        <Image
-                                            src={img}
-                                            alt={`${project.title} screenshot ${idx + 2}`}
-                                            fill
-                                            className="object-cover hover:scale-105 transition-transform duration-500"
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+        {/* Body */}
+        <div className="p-5 sm:p-7 space-y-6">
+          {/* Action Links Bar */}
+          <div className="flex flex-wrap items-center gap-3 pb-6 border-b border-[var(--border)]">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary px-5 py-2.5 text-xs"
+              >
+                <span>Open Live Demo</span>
+                <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost px-4 py-2.5 text-xs"
+              >
+                <FiGithub className="w-4 h-4" aria-hidden="true" />
+                <span>View Source Code</span>
+              </a>
+            )}
+            {caseStudySlug && (
+              <Link
+                href={`/work/${caseStudySlug}`}
+                className="btn-ghost px-4 py-2.5 text-xs"
+              >
+                <FiFileText className="w-4 h-4" aria-hidden="true" />
+                <span>Read Full Case Study</span>
+              </Link>
+            )}
+          </div>
 
-                    {/* Actions */}
-                    <div className="flex flex-col sm:flex-row gap-4 pt-6 md:pt-8 border-t border-gray-200 dark:border-gray-800">
-                        {project.liveUrl && (
-                            <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
-                            >
-                                <FaExternalLinkAlt /> Live Demo
-                            </a>
-                        )}
-                        {project.githubUrl && (
-                            <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-2 border border-gray-200 dark:border-gray-700"
-                            >
-                                <FaGithub size={20} /> View Source
-                            </a>
-                        )}
-                    </div>
-                </div>
-            </motion.div>
-        </motion.div>
-    );
+          {/* Tech Stack */}
+          {project.technologies && project.technologies.length > 0 && (
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-widest text-[var(--text-muted)] mb-3">
+                Tech Stack
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1 rounded-lg font-mono text-xs bg-[var(--bg-base)] text-[var(--text-primary)] border border-[var(--border)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Description */}
+          <div>
+            <h3 className="font-mono text-[11px] uppercase tracking-widest text-[var(--text-muted)] mb-3">
+              Architecture &amp; Overview
+            </h3>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap break-words">
+              {project.description}
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
 };
 
 export default ProjectModal;
