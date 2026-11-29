@@ -67,3 +67,26 @@
   - `npx tsc --noEmit`: PASS (0 errors)
   - `npm run build`: PASS (exit code 0, 52/52 pages built cleanly including `/work/jerseyvault` & `/bn/work/jerseyvault`, shared first-load JS 89.1 kB)
 - **Branch status:** Dedicated branch `portfolio_complete_redesign` ready and pushed to `origin` (NOT merged into `main`).
+
+---
+
+## Entry 7 — V2 Complete Experience Re-Architecture ("Obsidian Signal & Editorial Paper")
+- **Date/Time:** 2026-11-29 16:14 (+06:00)
+- **Phase:** Milestones 1–7 (Ground-Up Visual Identity, Structural Layout, Editorial Blog & Admin Studio)
+- **What was re-architected from scratch:**
+  - **Visual Identity & Typography (`2e68d6c`):** Replaced generic dark-blue/Inter template with **Obsidian Studio (`#090A0D`)** for Dark Mode and **Warm Editorial Paper (`#F5F4F0`)** for Light Mode, paired with **Signal Emerald (`#34D399` / `#059669`)** + **AI Violet (`#A78BFA` / `#6D28D9`)**, and loaded `Space Grotesk` (display) + `Plus Jakarta Sans` (body) + `JetBrains Mono` (indices/code). Replaced pill-wrapped nav with a clean hairline top bar and minimal multi-column editorial footer.
+  - **Homepage Structural Overhaul (`6955f0c`):**
+    - Asymmetrical 7/5 Editorial Hero with framed `aspect-[4/4.6]` portrait + hairline telemetry strip (replacing centered circle avatar & 3 competing buttons).
+    - Reordered funnel so **Selected Projects** appears immediately after Hero with a full-width 12-column Featured Spread (`01 / FEATURED`) + borderless 2-column magazine grid (`02`, `03`...).
+    - Replaced boxed skills + TagCloud with a 2-column hairline **Discipline Ledger** (`01–05`) connected to live project filtering.
+    - Replaced fake VS Code About window with an editorial manifesto, 4 numbered disciplines, and a clean typographic fact ledger.
+    - Replaced 4 boxed GitHub stat cards with a hairline telemetry strip + Emerald contribution heatmap.
+    - Replaced 9 repetitive trophy cards with a scannable **Recognition Ledger** table.
+    - Rebuilt Journey as a sticky-left / chronological-right year rail, Contact as an asymmetrical Inquiry Studio with 1-click email copy, and Review as a clean collapsible feedback bar.
+  - **Secondary Pages (`7523e15`):** Rebuilt `/links` as an editorial 3-section directory and `/journal` as a chronological hairline engineering log ledger.
+  - **Editorial Blog & Canvas Reading Room (`1bd72d1`):** Replaced dark hero banners with a left-aligned Publication Masthead, inline search/category bar, 12-col Lead Story spread, borderless editorial grid, minimalist left-border `TableOfContents`, and canvas-level distraction-free reading pages (`/blog/[slug]` & `/bn/blog/[slug]`).
+  - **Admin Studio (`1f6e15f`):** Upgraded `AdminNav` with hairline active rail and rebuilt `AnalyticsClient` with a horizontal hairline KPI strip + 8/4 analytical workspace while preserving 100% of existing APIs, auth, and `PostEditor` functionality.
+- **Verification Results:**
+  - `npx tsc --noEmit`: PASS (0 errors)
+  - `npm run build`: PASS (exit code 0, 52/52 pages built; `/blog` First Load JS reduced from 146 kB → 104 kB)
+- **Branch & Push:** Pushed to `origin/portfolio_complete_redesign` (`main` untouched, NOT merged).

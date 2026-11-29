@@ -54,9 +54,9 @@
 ## 3. Execution Checklist
 
 - [x] **Milestone 1:** Architectural design direction & updated `REDESIGN_PLAN.md`
-- [ ] **Milestone 2:** New typography (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`) & Obsidian/Paper + Emerald/Violet design system (`layout.tsx`, `globals.css`, `tailwind.config.js`, `Navbar.tsx`, `Footer.tsx`, `NewsletterSection.tsx`, `ThemeSwitcher.tsx`, `ScrollProgress.tsx`)
-- [ ] **Milestone 3:** Ground-up Homepage re-architecture (`home-page-content.tsx`, `Hero.tsx`, `Projects.tsx`, `ProjectCard.tsx`, `SkillsInteractive.tsx`, `About.tsx`, `GitHubSection.tsx`, `Achievements.tsx`, `TimelineSection.tsx`, `Contact.tsx`, `ReviewForm.tsx`)
-- [ ] **Milestone 4:** Secondary public pages redesign (`/links`, `/services`, `/work`, `/journal`, `/newsletter`, `not-found.tsx`)
-- [ ] **Milestone 5:** Editorial Blog Publication & Distraction-Free Reading Room (`/blog`, `/bn/blog`, `/blog/[slug]`, `/bn/blog/[slug]`, `BlogCard.tsx`, `LiveBlogList.tsx`, `TableOfContents.tsx`, `ReadingProgressBar.tsx`)
-- [ ] **Milestone 6:** Admin Studio Experience redesign (`login`, `layout`, `AdminNav`, `AnalyticsClient`, `posts`, `subscribers`, `journal/new`, plus unified studio styling across all admin screens)
-- [ ] **Milestone 7:** Full QA (`npx tsc --noEmit`, `npm run build`, SEO/GEO check), `WORK_LOG.md` update, and push to `origin/portfolio_complete_redesign`
+- [x] **Milestone 2:** New typography (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`) & Obsidian/Paper + Emerald/Violet design system (`layout.tsx`, `globals.css`, `tailwind.config.js`, `Navbar.tsx`, `Footer.tsx`, `NewsletterSection.tsx`, `ThemeSwitcher.tsx`, `ScrollProgress.tsx`)
+- [x] **Milestone 3:** Ground-up Homepage re-architecture (`home-page-content.tsx`, `Hero.tsx`, `Projects.tsx`, `ProjectCard.tsx`, `SkillsInteractive.tsx`, `About.tsx`, `GitHubSection.tsx`, `Achievements.tsx`, `TimelineSection.tsx`, `Contact.tsx`, `ReviewForm.tsx`)
+- [x] **Milestone 4:** Secondary public pages redesign (`/links`, `/journal`, `/newsletter`, `not-found.tsx`, plus dual-theme token parity for `/services` & `/work`)
+- [x] **Milestone 5:** Editorial Blog Publication & Distraction-Free Reading Room (`/blog`, `/bn/blog`, `/blog/[slug]`, `/bn/blog/[slug]`, `BlogCard.tsx`, `LiveBlogList.tsx`, `TableOfContents.tsx`, `ReadingProgressBar.tsx`)
+- [x] **Milestone 6:** Admin Studio Experience redesign (`login`, `layout`, `AdminNav`, `AnalyticsClient`, `posts`, `subscribers`, `journal/new`, plus unified studio styling across all admin screens)
+- [x] **Milestone 7:** Full QA (`npx tsc --noEmit`, `npm run build`, SEO/GEO check), `WORK_LOG.md` update, and push to `origin/portfolio_complete_redesign`
