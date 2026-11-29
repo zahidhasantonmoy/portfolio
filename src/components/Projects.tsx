@@ -1,4 +1,5 @@
 "use client";
+
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProjectCard from './ProjectCard';
@@ -24,10 +25,9 @@ interface ProjectsProps {
 const Projects = ({ projects }: ProjectsProps) => {
   const [selectedCategory, setSelectedCategory] = React.useState('All');
   const [selectedProject, setSelectedProject] = React.useState<Project | null>(null);
-  const { selectedSkill } = useFilter();
+  const { selectedSkill, setSelectedSkill } = useFilter();
   const { playClick } = useAudio();
 
-  // Extract unique categories and add 'All'
   const rawCategories = Array.from(new Set(projects.map((project) => project.category || 'General')));
   const categories = ['All', ...rawCategories];
 
@@ -36,61 +36,65 @@ const Projects = ({ projects }: ProjectsProps) => {
     return projects.filter((p) => (p.category || 'General') === cat).length;
   };
 
-  // Logic: 
-  // 1. Filter by Category first (existing behavior)
-  // 2. Then visually highlight/dim based on selectedSkill
   const filteredProjects = selectedCategory === 'All'
     ? projects
     : projects.filter((project) => (project.category || 'General') === selectedCategory);
 
   return (
-    <section id="projects" className="py-16 sm:py-20 transition-colors duration-300" style={{ background: 'var(--bg-base)' }}>
-      <div className="container mx-auto px-4 sm:px-6">
-        <motion.h2
-          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 gradient-text"
-          initial={{ opacity: 0, y: -50 }}
+    <section
+      id="projects"
+      className="py-20 sm:py-24 border-t border-[var(--border)]"
+      style={{ background: 'var(--bg-surface)' }}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.45 }}
           viewport={{ once: true }}
+          className="text-center max-w-2xl mx-auto mb-10"
         >
-          My Projects
-        </motion.h2>
+          <span className="section-eyebrow mb-4">Portfolio</span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
+            Selected <span className="gradient-text">Projects</span>
+          </h2>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+            Full-stack web apps, mobile platforms, machine learning tools, and security utilities built from concept to production.
+          </p>
+        </motion.div>
 
-        {/* Category Filter Buttons */}
-        <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mb-12">
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap justify-center items-center gap-2 mb-10">
           {categories.map((category) => {
             const count = getCategoryCount(category);
             const isSelected = selectedCategory === category;
             return (
               <button
                 key={category}
+                type="button"
                 onClick={() => {
                   playClick();
                   setSelectedCategory(category);
                 }}
-                className={`relative px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 inline-flex items-center gap-2 border focus-ring ${
                   isSelected
-                    ? 'text-white shadow-lg shadow-[var(--glow-primary)] scale-105'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent-primary)]'
+                    ? 'text-white border-transparent shadow-sm'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-[var(--border)] bg-[var(--bg-base)] hover:border-[var(--border-strong)]'
                 }`}
-                style={!isSelected ? { background: 'var(--bg-surface)' } : undefined}
+                style={
+                  isSelected
+                    ? { background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover))' }
+                    : undefined
+                }
               >
-                {isSelected && (
-                  <motion.div
-                    layoutId="activeProjectCategory"
-                    className="absolute inset-0 rounded-full -z-10"
-                    style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' }}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
                 <span>{category}</span>
                 <span
-                  className={`text-[11px] px-1.5 py-0.5 rounded-full font-mono transition-colors ${
+                  className={`text-[11px] px-1.5 py-0.5 rounded-full font-mono ${
                     isSelected
                       ? 'bg-white/20 text-white'
-                      : 'text-[var(--text-secondary)]'
+                      : 'bg-[var(--bg-surface-elevated)] text-[var(--text-muted)]'
                   }`}
-                  style={!isSelected ? { background: 'var(--bg-surface-hover)' } : undefined}
                 >
                   {count}
                 </span>
@@ -99,43 +103,46 @@ const Projects = ({ projects }: ProjectsProps) => {
           })}
         </div>
 
-        {/* Global Filter Indicator */}
+        {/* Active Skill Filter Banner */}
         <AnimatePresence>
           {selectedSkill && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="text-center mb-8"
+              className="flex justify-center mb-8 overflow-hidden"
             >
-              <span className="inline-block px-4 py-2 rounded-lg text-sm font-semibold" style={{ background: 'rgba(59,130,246,0.1)', color: 'var(--accent-primary)' }}>
-                Highlighting projects using: {selectedSkill}
-              </span>
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                <span>Highlighting projects using: <strong>{selectedSkill}</strong></span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSkill(null)}
+                  className="underline hover:no-underline text-xs"
+                >
+                  Clear
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8"
-        >
+        {/* Projects Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => {
-            // Determine highlight state
             const isDimmed = selectedSkill
-              ? !project.technologies?.some(t => t.toLowerCase() === selectedSkill.toLowerCase())
+              ? !project.technologies?.some((t) => t.toLowerCase() === selectedSkill.toLowerCase())
               : false;
 
             return (
               <motion.div
                 key={project.id}
-                layoutId={`project-${project.id}`}
                 layout
                 animate={{
                   opacity: isDimmed ? 0.3 : 1,
-                  scale: isDimmed ? 0.95 : 1,
-                  filter: isDimmed ? 'grayscale(100%)' : 'grayscale(0%)'
+                  scale: isDimmed ? 0.97 : 1,
                 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.25 }}
+                className="h-full"
               >
                 <ProjectCard
                   title={project.title}

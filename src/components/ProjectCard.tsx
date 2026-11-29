@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import Image from 'next/image';
+import { FiExternalLink, FiGithub, FiFileText } from 'react-icons/fi';
 
 const CASE_STUDY_MAP: Record<string, string> = {
-  jerseyvault: "jerseyvault",
+  jerseyvault: 'jerseyvault',
 };
 
 interface ProjectCardProps {
@@ -19,193 +19,126 @@ interface ProjectCardProps {
   onClick: () => void;
 }
 
-const ProjectCard = ({ title, description, images, technologies, liveUrl, githubUrl, onClick }: ProjectCardProps) => {
-  const ref = useRef<HTMLDivElement>(null);
+const ProjectCard = ({
+  title,
+  description,
+  images,
+  technologies,
+  liveUrl,
+  githubUrl,
+  onClick,
+}: ProjectCardProps) => {
   const normalizedKey = title.toLowerCase().replace(/[^a-z0-9]/g, '');
   const caseStudySlug = CASE_STUDY_MAP[normalizedKey];
 
-  // Motion values for the tilt effect
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  // Smooth out the motion
-  const xSpring = useSpring(x, { stiffness: 300, damping: 30 });
-  const ySpring = useSpring(y, { stiffness: 300, damping: 30 });
-
-  // Transform mouse x/y to rotation degrees
-  const rotateX = useTransform(ySpring, [-0.5, 0.5], ["12deg", "-12deg"]);
-  const rotateY = useTransform(xSpring, [-0.5, 0.5], ["-12deg", "12deg"]);
-
-  // Dynamic scale on hover
-  const scale = useSpring(1, { stiffness: 300, damping: 30 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-
-    const rect = ref.current.getBoundingClientRect();
-
-    const width = rect.width;
-    const height = rect.height;
-
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-    scale.set(1);
-  };
-
-  const handleMouseEnter = () => {
-    scale.set(1.02);
-  }
-
-  // Glare effect gradient position
-  const diagonalMovement = useTransform<number, number>(
-    [rotateX, rotateY],
-    ([newRotateX, newRotateY]) => {
-      const position: number = newRotateX + newRotateY;
-      return position;
-    }
-  );
-
-  const glareOpacity = useTransform(scale, [1, 1.02], [0, 0.4]);
-  const glareX = useTransform(xSpring, [-0.5, 0.5], ['0%', '100%']);
-  const glareY = useTransform(ySpring, [-0.5, 0.5], ['0%', '100%']);
-
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onMouseEnter={handleMouseEnter}
-      style={{
-        rotateX,
-        rotateY,
-        scale,
-        transformStyle: "preserve-3d",
-      }}
-      className="relative rounded-xl rounded-tr-[30px] overflow-hidden shadow-xl cursor-pointer group perspective-1000 transform-gpu hover:shadow-glow-sm transition-shadow duration-300"
+    <article
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className="group h-full flex flex-col rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-base)] hover:border-[var(--accent-primary)]/50 hover:-translate-y-1 transition-all duration-300 shadow-card cursor-pointer focus-ring"
     >
-      {/* Card background via inline style for token support */}
-      <div className="absolute inset-0" style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)' }} />
-
-      {/* Glare brightness layer */}
-      <motion.div
-        style={{
-          opacity: glareOpacity,
-          background: `radial-gradient(circle at ${50}% ${50}%, rgba(255,255,255,0.8), transparent 60%)`,
-          left: glareX,
-          top: glareY,
-          translateX: '-50%',
-          translateY: '-50%',
-          position: 'absolute',
-          width: '200%',
-          height: '200%',
-          zIndex: 20,
-          pointerEvents: 'none',
-          mixBlendMode: 'overlay'
-        }}
-      />
-
-      <div className="relative h-48 w-full overflow-hidden translate-z-20">
-        <Image
-          src={images[0]}
-          alt={title}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4 translate-z-30">
-          <h3 className="text-xl font-bold text-white shadow-sm">{title}</h3>
+      {/* Thumbnail */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-surface-elevated)]">
+        {images && images[0] ? (
+          <Image
+            src={images[0]}
+            alt={title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-sm font-mono text-[var(--text-muted)]">
+            {title}
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+        <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
+          <h3 className="text-lg font-bold text-white tracking-tight drop-shadow-sm line-clamp-1">
+            {title}
+          </h3>
         </div>
       </div>
 
-      <div className="p-6 relative z-10" style={{ background: 'var(--bg-surface)' }}>
-        <p className="mb-4 line-clamp-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
+      {/* Body */}
+      <div className="p-5 flex flex-col flex-1">
+        <p className="text-sm text-[var(--text-secondary)] line-clamp-3 leading-relaxed mb-4">
           {description}
         </p>
 
-        {/* Tech tags — uniform bg-accent-primary/10 text-accent-primary */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {technologies.slice(0, 3).map((tech) => (
+        {/* Tech Badges */}
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          {technologies.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="px-2 py-1 rounded-md text-xs font-mono"
-              style={{
-                background: 'rgba(59, 130, 246, 0.1)',
-                color: 'var(--accent-primary)',
-                border: '1px solid rgba(59, 130, 246, 0.2)',
-              }}
+              className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-primary)]/15"
             >
               {tech}
             </span>
           ))}
-          {technologies.length > 3 && (
-            <span className="px-2 py-1 text-xs rounded-md" style={{ background: 'var(--bg-surface-hover)', color: 'var(--text-secondary)' }}>+{technologies.length - 3}</span>
+          {technologies.length > 4 && (
+            <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[var(--bg-surface-elevated)] text-[var(--text-muted)]">
+              +{technologies.length - 4}
+            </span>
           )}
         </div>
 
-        {/* Button hierarchy fix (per user spec):
-            - Live Demo → ONLY filled button (accent-primary)
-            - Case Study → outline/ghost button with accent-primary border and text
-            - Code → subtle secondary ghost button (text-secondary, subtle border)
-        */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-2">
-          {caseStudySlug && (
+        {/* Action Footer */}
+        <div className="mt-auto pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          {caseStudySlug ? (
             <Link
               href={`/work/${caseStudySlug}`}
               onClick={(e) => e.stopPropagation()}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-all hover:scale-105 hover:bg-blue-500/10"
-              style={{
-                background: 'transparent',
-                color: 'var(--accent-primary)',
-                border: '1px solid var(--accent-primary)',
-              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--accent-primary)] bg-[var(--accent-soft)] hover:bg-[var(--accent-primary)] hover:text-white transition-colors"
             >
+              <FiFileText className="w-3.5 h-3.5" aria-hidden="true" />
               Case Study
             </Link>
+          ) : (
+            <span className="text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">
+              View details &rarr;
+            </span>
           )}
+
           <div className="flex items-center gap-2 ml-auto">
-            {liveUrl && (
-              <motion.a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-primary px-3 py-2 text-xs rounded-lg"
-              >
-                Live Demo
-              </motion.a>
-            )}
             {githubUrl && (
-              <motion.a
+              <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-ghost px-3 py-2 text-xs rounded-lg"
+                aria-label={`${title} source code on GitHub`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
               >
+                <FiGithub className="w-3.5 h-3.5" aria-hidden="true" />
                 Code
-              </motion.a>
+              </a>
+            )}
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${title} live demo`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:brightness-110"
+                style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover))' }}
+              >
+                <span>Live</span>
+                <FiExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
             )}
           </div>
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 };
 
