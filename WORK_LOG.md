@@ -90,3 +90,14 @@
   - `npx tsc --noEmit`: PASS (0 errors)
   - `npm run build`: PASS (exit code 0, 52/52 pages built; `/blog` First Load JS reduced from 146 kB → 104 kB)
 - **Branch & Push:** Pushed to `origin/portfolio_complete_redesign` (`main` untouched, NOT merged).
+
+---
+
+## Entry 8 — Hero Section Redesign (Futuristic Interactive Bento-Stage)
+- **Date/Time:** 2026-11-29 16:40 (+06:00)
+- **Task:** Redesigned Hero section per user feedback ("design valo lageni hero section ta chnage koro").
+- **What was changed:**
+  - Replaced the static 2-column Hero with a centered monumental identity stage featuring **Zahid Hasan Tonmoy** prominently above a futuristic ambient aurora + precision grid backdrop, live availability pill, and clear primary/secondary CTAs.
+  - Added a signature 3-tile asymmetrical Bento stage below the headline: (1) Framed portrait + frosted social bar, (2) Interactive **Core Focus** switcher (`Full-Stack` / `AI Agents` / `Data & ML`) with live stack pills & featured build links, and (3) Shipped work telemetry (`9+` builds), Case Studies / বাংলা ব্লগ links, and 1-click Copy Email action.
+- **Files modified:** `src/components/Hero.tsx`, `WORK_LOG.md`
+- **Verification:** `npx tsc --noEmit` (0 errors) & `npm run build` (PASS, exit code 0).
