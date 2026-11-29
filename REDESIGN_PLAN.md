@@ -1,128 +1,62 @@
-# Complete Portfolio A–Z Redesign Plan
+# Complete Portfolio Experience Redesign — A to Z (V2 Architectural Overhaul)
 
 **Owner:** Zahid Hasan Tonmoy  
-**Repository:** `zahidhasantonmoy/portfolio`  
-**Stack:** Next.js 14 (App Router), TypeScript, Tailwind CSS 3, Framer Motion, NextAuth, Neon PostgreSQL (`@neondatabase/serverless`), Cloudinary, Resend, Google GenAI / OpenAI  
-**Dedicated Branch:** `portfolio_complete_redesign` *(Note: `feature/complete-portfolio-redesign` is checked out in the primary worktree `E:/My_Projects/portfolio/portfolio`; to avoid overwriting or conflicting with it, all redesign work is isolated on `portfolio_complete_redesign` branched cleanly from `main` at `3b96d74` and will NOT be merged into `main`.)*
+**Dedicated Branch:** `portfolio_complete_redesign` *(isolated from `main` and from the separate worktree holding `feature/complete-portfolio-redesign`; will NOT be merged into `main`)*  
+**Core Philosophy:** Not a cosmetic skin on the old layout — a ground-up re-architecture of visual identity, color psychology, typography, section order, card de-duplication, composition, blog publication experience, and admin studio ergonomics.
 
 ---
 
-## 1. Design Vision & Unified Design System
+## 1. Ground-Up Visual Identity: "Obsidian Signal & Warm Editorial Paper"
 
-### Aesthetic Direction
-- **Minimal, Modern, Futuristic, Premium:** Editorial precision meets subtle futuristic engineering craft — crisp hairline borders, balanced whitespace, refined surface hierarchy, and calm electric accents.
-- **Dual Theme (Dark & Light Mode):** First-class Dark Mode (default) and Light Mode via `next-themes` (`attribute="class"`) backed by semantic CSS custom properties (`--bg-base`, `--bg-surface`, `--bg-surface-elevated`, `--bg-surface-hover`, `--text-primary`, `--text-secondary`, `--text-muted`, `--accent-primary`, `--accent-secondary`, `--border`, `--border-strong`, `--success`, `--warning`, `--danger`).
-- **Typography:**
-  - Display & UI: `Inter` (`--font-inter`) with tight tracking on headings and clean hierarchy.
-  - Code / Technical accents: `JetBrains Mono` (`--font-mono`).
-  - Long-form reading: Optimized measure (`68ch–72ch`), relaxed line-height (`1.75–1.85`), clear H2/H3 anchor styling.
-- **Color Palette:**
-  - Dark Mode: Deep obsidian-slate canvas (`#070B14`), elevated glass/slate surfaces (`#0F1624`, `#151E30`), electric indigo-blue primary (`#3B82F6`), cyan futuristic accent (`#06B6D4`), high-contrast text (`#F1F5F9` / `#94A3B8`).
-  - Light Mode: Crisp alabaster canvas (`#F8FAFC`), pure white cards (`#FFFFFF`), refined slate borders (`#E2E8F0`), deep ink text (`#0F172A` / `#475569`), accessible blue (`#2563EB`) and teal-cyan (`#0891B2`) accents.
-- **Motion & Restraint:** Subtle GPU-accelerated transitions, scroll reveals with `once: true`, reduced-motion awareness, zero visual clutter or distracting infinite spinning SVGs.
-- **Unified across Public + Blog + Admin:** Every route shares the same design tokens, card geometry, button system, badge styles, and theme support.
+### Typography System (`next/font/google`)
+- **Display / Architectural Headings:** `Space Grotesk` (`--font-display`) — geometric precision, tight negative tracking (`-0.03em`), strong focal hierarchy.
+- **Body / UI / Long-form Reading:** `Plus Jakarta Sans` (`--font-sans`) — clear, human, low-fatigue reading rhythm for both portfolio copy and technical blog prose.
+- **Technical / Indices / Code / Metadata:** `JetBrains Mono` (`--font-mono`) — crisp engineering index numbers (`01`, `02`), timestamps, stack badges, and code blocks.
 
----
-
-## 2. Complete Page & Feature Inventory
-
-### Public Portfolio Routes
-| Route | Description | Status |
-|---|---|---|
-| `/` | Homepage: Hero, About, Skills, Projects, Achievements, GitHub Activity, Experience Timeline, Client Reviews, Contact | Audited |
-| `/services` & `/bn/services` | Bilingual Services & Freelance offerings + MiniContactForm | Audited |
-| `/work` & `/bn/work` | Bilingual Case Studies listing | Audited |
-| `/work/[slug]` & `/bn/work/[slug]` | Bilingual Case Study detail pages + dynamic OG images | Audited |
-| `/links` | Social Hub & Links page | Audited |
-| `/newsletter` | Newsletter subscription page | Audited |
-| `/journal` & `/journal/[date]` | Daily Development Journal listing & entries | Audited |
-| `/not-found` | Custom 404 page | Audited |
-
-### Blog Routes
-| Route | Description | Status |
-|---|---|---|
-| `/blog` & `/bn/blog` | Bilingual Blog listing with live search, category pills, tag search | Audited |
-| `/blog/[slug]` & `/bn/blog/[slug]` | Bilingual Blog reading page: ReadingProgressBar, TOC, AudioPlayer, ArticleContent (Markdown + Mermaid + code highlight), Interactions (claps/views), FloatingBar, AuthorCard, RelatedPosts, PostNavigation, ArticleCTA, JSON-LD | Audited |
-
-### Admin Panel Routes (`/admin/*`, protected by NextAuth + middleware)
-| Route | Description | Status |
-|---|---|---|
-| `/admin/login` | Admin login screen | Audited |
-| `/admin` | Analytics Dashboard (metrics, post performance, category breakdown, recent messages/subscribers, backup modal) | Audited |
-| `/admin/posts` | Posts Management table with status filters (`all`, `published`, `draft`, `scheduled`) & quick status toggle | Audited |
-| `/admin/posts/new` & `/admin/posts/[id]/edit` | Full PostEditor (bilingual EN/BN, Markdown editor, AI tools, Cloudinary upload, SEO fields, SERP preview, scheduling) | Audited |
-| `/admin/calendar` | Content Calendar | Audited |
-| `/admin/audit` | SEO & Link Audit | Audited |
-| `/admin/social` | Social Posts Manager | Audited |
-| `/admin/media` | Media Library | Audited |
-| `/admin/journal/new` | New Dev Journal entry | Audited |
-| `/admin/projects` | Projects CRUD manager | Audited |
-| `/admin/skills` | Skills CRUD manager | Audited |
-| `/admin/messages` | Contact Messages inbox | Audited |
-| `/admin/subscribers` | Newsletter Subscribers list | Audited |
-| `/admin/campaigns` | Email Campaign Sender | Audited |
-
-### SEO / GEO / Feed / API Routes
-- `src/app/sitemap.ts`, `src/app/sitemap-images.xml/route.ts`, `src/app/rss.xml/route.ts`, `src/app/feed.xml/route.ts`
-- `public/robots.txt`, `public/llms.txt`, `public/llms-full.txt`
-- `src/app/api/about/route.ts`, `src/app/api/content/route.ts`
-- All `/api/admin/*`, `/api/blog/*`, `/api/contact`, `/api/chat`, `/api/subscribe`, `/api/github-stats`, `/api/cron/*` — **Preserved intact**.
+### Dual-Theme Color Architecture (Designed Independently — Not Inverted)
+| Token | Dark Mode ("Obsidian Studio") | Light Mode ("Warm Editorial Paper") | Psychological Role |
+|---|---|---|---|
+| `--bg-base` | `#090A0D` (Obsidian Carbon) | `#F5F4F0` (Warm Alabaster Paper) | Zero eye strain; architectural contrast |
+| `--bg-surface` | `#111318` (Graphite Sheet) | `#FFFFFF` (Crisp Sheet) | Subtle spatial separation |
+| `--bg-surface-elevated` | `#171A21` | `#ECEAE3` | Secondary controls & hover depth |
+| `--text-primary` | `#F4F4F5` | `#111215` | High-contrast readability (WCAG AAA) |
+| `--text-secondary` | `#A1A1AA` | `#4B5563` | Calm body copy |
+| `--text-muted` | `#71717A` | `#6B7280` | Metadata & structural indices |
+| `--accent-primary` | `#34D399` (Signal Emerald) | `#059669` (Deep Emerald) | Primary focus, live systems, action CTAs |
+| `--accent-secondary` | `#A78BFA` (AI Violet) | `#6D28D9` (Deep Violet) | AI/ML identity, secondary visual accents |
+| `--border` | `rgba(255, 255, 255, 0.08)` | `rgba(17, 18, 21, 0.09)` | Crisp editorial hairlines |
 
 ---
 
-## 3. Codebase Audit Findings (Issues to Fix During Redesign)
-1. **Inconsistent Theme Tokens:** Homepage uses CSS vars (`--bg-base`, `--bg-surface`), while Blog pages hardcode `bg-white dark:bg-gray-900` / `bg-gray-50 dark:bg-[#0a0a0a]` and Admin panel is locked to `bg-gray-950` / `bg-gray-900` without light mode or shared design tokens.
-2. **Hero Visual Clutter:** Hero currently has multiple spinning background icons (`FaBrain`, `FaDatabase`, `FaChartLine`), wavy SVG lines, and 3 differently colored buttons (`bg-blue-600`, `bg-purple-600`, `bg-gray-100`). Needs a cleaner, sharper, futuristic-minimalist hero with clear hierarchy and instant value proposition.
-3. **Navbar Navigation Gaps:** Navbar only links to Home, About, Projects, Contact, Blog — missing quick discovery of Skills, Work/Case Studies, and Services, and lacks active-section/active-route visual indicators.
-4. **Footer Structure:** Single centered column; can be upgraded to a clean, modern multi-column footer with brand identity, quick navigation, resources (Blog, বাংলা ব্লগ, Journal, Services, Case Studies, RSS), and social links.
-5. **Blog Listing & Reading Experience:**
-   - Blog listing hero is always dark (`from-gray-900 via-indigo-950`) even in Light Mode; cards lack visual polish, featured post highlight, and tag pills.
-   - Blog reading page uses `bg-[#0a0a0a]` vs `--bg-base`, overlaps the hero image with `-mt-20`, and can have a cleaner distraction-free typography layout, refined TOC, better code block / blockquote / image styling, and crisp dark/light parity.
-6. **Admin Panel UX & Design System:**
-   - Admin layout & all screens use legacy `bg-gray-950`/`bg-gray-900`/`bg-indigo-600` styling with emojis in navigation instead of crisp vector icons (`react-icons`/`@heroicons/react`).
-   - Needs Dark & Light mode support (with ThemeSwitcher in AdminNav), modern glassmorphic/bordered cards, refined PostEditor header/toolbar/tabs, cleaner tables, and responsive mobile drawer.
-7. **SEO & GEO:**
-   - Existing JSON-LD (`Person`, `FAQPage`, `WebSite`, `ProfessionalService`) is strong; we should preserve all factual data without fabricating anything, refine `WebSite` `SearchAction` target to `/blog?search={search_term_string}` (which actually works!), add proper `BreadcrumbList` on Services/Work/Journal/Blog listing pages, ensure `metadataBase` & canonical URLs on every public page, and keep `llms.txt` / `robots.txt` / `sitemap.ts` consistent.
+## 2. Structural & Psychological Layout Re-Architecture
+
+### Homepage Flow (Reordered by Visitor Cognitive Funnel)
+1. **Top Architectural Navigation Rail:** Minimal hairline bar, brand monogram + live dot, clean typographic links (no heavy container pills), ThemeSwitcher, single high-contrast CTA.
+2. **Hero — Asymmetrical 7/5 Editorial Split:** Left-aligned monumental `Space Grotesk` value statement + focused 2-CTA hierarchy (Von Restorff effect) + horizontal social rail; Right-aligned framed portrait (`aspect-[4/5]`, architectural corner marks) + factual 3-metric telemetry strip.
+3. **Selected Projects — Moved UP Immediately After Hero:** Visitors see proof of engineering craft immediately. **Featured Lead Project** in a 12-column horizontal magazine spread (`01 / FEATURED`), followed by a clean 2-column borderless editorial grid (`02`, `03`...) — NOT 3 identical boxed cards.
+4. **Capabilities & Tech Stack — Hairline Discipline Ledger:** Replaces nested boxes and distracting spinning TagCloud with a scannable 2-column architectural layout (sticky intro + 5 hairline-separated rows where clicking any technology pill filters/highlights projects).
+5. **About & Background — Manifesto + Key-Value Spec Table:** Replaces the gimmick VS Code window with clear narrative paragraphs, 4 numbered capability pillars, and a clean typographic fact ledger (`Location`, `Education`, `Languages`, `Availability`).
+6. **Engineering Activity (GitHub) — Horizontal Telemetry Strip + Emerald Heatmap:** Replaces 4 boxed stat cards with hairline-divided typographic metrics above a framed live contribution grid.
+7. **Credentials & Awards — Editorial Recognition Ledger:** Replaces 9 identical trophy cards with a crisp, scannable tabular ledger (Year · Credential · Issuer · Distinction).
+8. **Journey (Education & Milestones) — Two-Column Chronological Rail:** Left sticky heading + right year-indexed hairline timeline.
+9. **Contact Inquiry Studio + Compact Feedback Strip:** Asymmetrical split Contact studio with direct one-click email copy, direct contact links, and clean form; streamlined Review strip.
+10. **Editorial Multi-Column Footer + Integrated Newsletter Bar:** High-contrast hairline composition with working `/api/subscribe` form.
+
+### Blog & Reading Room Re-Architecture
+- **Blog Listing (`/blog`, `/bn/blog`):** Publication masthead (no dark-box hero), sticky search + category filter bar, asymmetrical 12-column featured lead story, and clean 2-column editorial article cards with index metadata.
+- **Reading Room (`/blog/[slug]`, `/bn/blog/[slug]`):** True canvas-level distraction-free reading environment (no heavy outer box wrapping the article!), centered editorial header (`max-w-3xl`), wide cinematic cover media (`max-w-5xl`), optimal reading measure (`68ch–72ch`) with generous line-height, refined TOC, reading progress rail, audio reader, Mermaid diagrams, and clean author colophon.
+
+### Admin Studio Re-Architecture
+- Unified Obsidian/Paper + Emerald/Violet workspace with sleek `240px` hairline sidebar, grouped vector navigation, live unread badge, ThemeSwitcher, hairline-separated KPI metric strip on Dashboard (instead of generic boxed cards), redesigned Posts Manager, Subscribers, Journal editor, and light/dark parity across all 13 admin screens without disrupting any backend API, auth, or `PostEditor` AI/Cloudinary/scheduling logic.
 
 ---
 
-## 4. Phase Breakdown & Task Checklist
+## 3. Execution Checklist
 
-### Phase 1 — Audit & Planning
-- [x] Inspect Git state, branches, remotes, and worktree safety
-- [x] Audit full codebase (routes, components, DB schema, APIs, SEO/GEO)
-- [x] Create `REDESIGN_PLAN.md` and `WORK_LOG.md`
-- [x] Install dependencies and verify baseline build/lint
-
-### Phase 2 — Foundation (Unified Design System)
-- [x] Upgrade `src/app/globals.css` with unified Dark & Light design tokens, typography utilities, surface/card/button/badge primitives, and prose reading styles
-- [x] Update `tailwind.config.js` with semantic color tokens and typography/shadow utilities
-- [x] Refine `src/app/providers.tsx` and `src/components/ThemeSwitcher.tsx` for seamless theme switching
-- [x] Redesign `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/components/NewsletterSection.tsx`, and `src/components/ScrollProgress.tsx`
-
-### Phase 3 — Public Portfolio Redesign
-- [x] Redesign `Hero.tsx` and `About.tsx` (clean futuristic aesthetic, clear value prop, zero clutter)
-- [x] Redesign `SkillSection.tsx` / `SkillsInteractive.tsx` and `Projects.tsx` / `ProjectCard.tsx`
-- [x] Redesign `Achievements.tsx`, `GitHubSection.tsx`, `TimelineSection.tsx`, `ReviewForm.tsx`, and `Contact.tsx`
-- [x] Redesign secondary public pages: `/journal`, `/newsletter`, `not-found.tsx` (and verified `/services`, `/work`, `/work/[slug]`, `/bn/work/[slug]` inherit unified design tokens + fixed `jerseyvault.json`)
-
-### Phase 4 — Blog & Reading Experience Redesign
-- [x] Redesign `/blog` and `/bn/blog` listing pages + `LiveBlogList.tsx` + `BlogCard.tsx` (featured post, live search, category filtering, dark/light parity)
-- [x] Redesign `/blog/[slug]` and `/bn/blog/[slug]` reading experience + `ReadingProgressBar.tsx` (clean editorial header, 3-column distraction-free reading layout, dark/light parity, preserving TOC, audio player, Mermaid diagrams, claps, related posts, and JSON-LD)
-
-### Phase 5 — Admin Panel Redesign
-- [x] Redesign `/admin/login`, `AdminLayout`, and `AdminNav` (vector icons, theme switcher, grouped navigation, dark/light tokens, responsive sidebar)
-- [x] Redesign Admin Dashboard (`AnalyticsClient.tsx`)
-- [x] Redesign Posts Management (`/admin/posts`, `PostStatusToggle.tsx`), Subscribers (`/admin/subscribers`), and Dev Journal (`/admin/journal/new`)
-- [x] Add scoped `.admin-theme-scope` light/dark parity for all complex admin screens (`PostEditor`, `Calendar`, `Audit`, `Media`, `Projects`, `Skills`, `Messages`, `Campaigns`, `Social`) preserving 100% of existing workflows
-
-### Phase 6 — SEO & GEO Optimization
-- [x] Wire `--font-inter` CSS variable and fix `WebSite` JSON-LD `SearchAction` target to `/blog?search={search_term_string}`
-- [x] Verify `Person`, `FAQPage`, `WebSite`, `ProfessionalService`, `BlogPosting`, `CollectionPage`, `BreadcrumbList` JSON-LD schemas (strictly factual, zero fabricated data)
-- [x] Verify `sitemap.ts`, `robots.txt`, `llms.txt`, and dynamic OpenGraph image routes
-
-### Phase 7 — QA, Build Verification & Push
-- [x] Run `npx tsc --noEmit` (0 errors) and `npm run build` (52/52 pages built cleanly, exit code 0)
-- [x] Fix `jerseyvault.json` syntax bug and case-study OpenGraph image dynamic rendering
-- [x] Update `REDESIGN_PLAN.md` and `WORK_LOG.md`
-- [x] Push dedicated branch `portfolio_complete_redesign` to `origin` (NOT merged into `main`)
+- [x] **Milestone 1:** Architectural design direction & updated `REDESIGN_PLAN.md`
+- [ ] **Milestone 2:** New typography (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`) & Obsidian/Paper + Emerald/Violet design system (`layout.tsx`, `globals.css`, `tailwind.config.js`, `Navbar.tsx`, `Footer.tsx`, `NewsletterSection.tsx`, `ThemeSwitcher.tsx`, `ScrollProgress.tsx`)
+- [ ] **Milestone 3:** Ground-up Homepage re-architecture (`home-page-content.tsx`, `Hero.tsx`, `Projects.tsx`, `ProjectCard.tsx`, `SkillsInteractive.tsx`, `About.tsx`, `GitHubSection.tsx`, `Achievements.tsx`, `TimelineSection.tsx`, `Contact.tsx`, `ReviewForm.tsx`)
+- [ ] **Milestone 4:** Secondary public pages redesign (`/links`, `/services`, `/work`, `/journal`, `/newsletter`, `not-found.tsx`)
+- [ ] **Milestone 5:** Editorial Blog Publication & Distraction-Free Reading Room (`/blog`, `/bn/blog`, `/blog/[slug]`, `/bn/blog/[slug]`, `BlogCard.tsx`, `LiveBlogList.tsx`, `TableOfContents.tsx`, `ReadingProgressBar.tsx`)
+- [ ] **Milestone 6:** Admin Studio Experience redesign (`login`, `layout`, `AdminNav`, `AnalyticsClient`, `posts`, `subscribers`, `journal/new`, plus unified studio styling across all admin screens)
+- [ ] **Milestone 7:** Full QA (`npx tsc --noEmit`, `npm run build`, SEO/GEO check), `WORK_LOG.md` update, and push to `origin/portfolio_complete_redesign`

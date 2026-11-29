@@ -2,78 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ═══════════════════════════════════════════════════════
-   UNIFIED DESIGN SYSTEM TOKENS
-   Dark Mode (Default) — Obsidian Slate + Electric Blue/Cyan
-   ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════
+   OBSIDIAN STUDIO (DARK MODE — DEFAULT)
+   Warm carbon obsidian + crisp bone white + signal emerald & AI violet
+   ═══════════════════════════════════════════════════════════════════ */
 :root {
-  --bg-base: #070B14;
-  --bg-surface: #0E1525;
-  --bg-surface-elevated: #141D31;
-  --bg-surface-hover: #1A253D;
+  --bg-base: #090A0D;
+  --bg-surface: #111318;
+  --bg-surface-elevated: #171A21;
+  --bg-surface-hover: #1E222B;
 
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
 
-  --accent-primary: #3B82F6;
-  --accent-primary-hover: #2563EB;
-  --accent-secondary: #06B6D4;
-  --accent-soft: rgba(59, 130, 246, 0.12);
-  --accent-secondary-soft: rgba(6, 182, 212, 0.12);
+  --accent-primary: #34D399;
+  --accent-primary-hover: #10B981;
+  --accent-on-primary: #06281E;
+  --accent-secondary: #A78BFA;
+  --accent-soft: rgba(52, 211, 153, 0.11);
+  --accent-secondary-soft: rgba(167, 139, 250, 0.11);
 
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --danger: #EF4444;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
 
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.26);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  --glow-primary: rgba(59, 130, 246, 0.22);
-  --glow-secondary: rgba(6, 182, 212, 0.20);
-  --glass-bg: rgba(14, 21, 37, 0.72);
-  --glass-border: rgba(148, 163, 184, 0.16);
-  --shadow-card: 0 10px 30px -12px rgba(2, 6, 23, 0.6);
-  --grid-color: rgba(148, 163, 184, 0.06);
+  --glow-primary: rgba(52, 211, 153, 0.22);
+  --glow-secondary: rgba(167, 139, 250, 0.18);
+  --glass-bg: rgba(9, 10, 13, 0.80);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.75);
+  --dot-color: rgba(255, 255, 255, 0.08);
 }
 
-/* ═══════════════════════════════════════════════════════
-   LIGHT MODE — Crisp Alabaster + Deep Ink + Same Brand Hues
-   ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════
+   WARM EDITORIAL PAPER (LIGHT MODE)
+   Designed independently — alabaster paper, ink charcoal, deep emerald
+   ═══════════════════════════════════════════════════════════════════ */
 .light {
-  --bg-base: #F8FAFC;
+  --bg-base: #F5F4F0;
   --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #F1F5F9;
-  --bg-surface-hover: #E2E8F0;
+  --bg-surface-elevated: #ECEAE3;
+  --bg-surface-hover: #E3E0D7;
 
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-primary: #111215;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
 
-  --accent-primary: #2563EB;
-  --accent-primary-hover: #1D4ED8;
-  --accent-secondary: #0891B2;
-  --accent-soft: rgba(37, 99, 235, 0.08);
-  --accent-secondary-soft: rgba(8, 145, 178, 0.08);
+  --accent-primary: #059669;
+  --accent-primary-hover: #047857;
+  --accent-on-primary: #FFFFFF;
+  --accent-secondary: #6D28D9;
+  --accent-soft: rgba(5, 150, 105, 0.09);
+  --accent-secondary-soft: rgba(109, 40, 217, 0.08);
 
-  --success: #16A34A;
+  --success: #059669;
   --warning: #D97706;
   --danger: #DC2626;
 
-  --border: rgba(15, 23, 42, 0.10);
-  --border-strong: rgba(15, 23, 42, 0.20);
+  --border: rgba(17, 18, 21, 0.09);
+  --border-strong: rgba(17, 18, 21, 0.18);
 
-  --glow-primary: rgba(37, 99, 235, 0.14);
-  --glow-secondary: rgba(8, 145, 178, 0.12);
-  --glass-bg: rgba(255, 255, 255, 0.80);
-  --glass-border: rgba(15, 23, 42, 0.09);
-  --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
-  --grid-color: rgba(15, 23, 42, 0.045);
+  --glow-primary: rgba(5, 150, 105, 0.14);
+  --glow-secondary: rgba(109, 40, 217, 0.12);
+  --glass-bg: rgba(245, 244, 240, 0.86);
+  --glass-border: rgba(17, 18, 21, 0.08);
+  --shadow-card: 0 14px 34px -20px rgba(17, 18, 21, 0.14);
+  --dot-color: rgba(17, 18, 21, 0.08);
 }
 
-/* ═══════════════════════════════════════════════════════
-   BASE STYLES
-   ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════
+   BASE TYPOGRAPHY & CANVAS
+   ═══════════════════════════════════════════════════════════════════ */
 html {
   scroll-behavior: smooth;
 }
@@ -81,22 +84,25 @@ html {
 body {
   background: var(--bg-base);
   color: var(--text-primary);
-  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), 'Space Grotesk', system-ui, sans-serif;
 }
 
 ::selection {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--accent-on-primary);
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-base);
@@ -109,126 +115,123 @@ body {
   background: var(--text-muted);
 }
 
-/* ═══════════════════════════════════════════════════════
-   DESIGN SYSTEM PRIMITIVES
-   ═══════════════════════════════════════════════════════ */
-
+/* ═══════════════════════════════════════════════════════════════════
+   ARCHITECTURAL PRIMITIVES & PATTERNS
+   ═══════════════════════════════════════════════════════════════════ */
 .gradient-text {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(120deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Subtle futuristic dot/grid canvas */
+/* Precision architectural dot-matrix texture (subtle, low cognitive noise) */
 .bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
-/* Surface Card */
+/* Editorial hairline divider */
+.hairline-t {
+  border-top: 1px solid var(--border);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Purposeful surface sheet (only used where spatial containment adds clarity) */
 .surface-card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 .surface-card:hover {
   border-color: var(--border-strong);
 }
 
-/* Glassmorphism Card */
 .glass-card {
   background: var(--glass-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card);
 }
 
-/* Section Eyebrow */
+/* Index / Editorial Section Eyebrow */
 .section-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  background: var(--accent-soft);
   color: var(--accent-primary);
-  border: 1px solid rgba(59, 130, 246, 0.22);
 }
 
-/* Primary Button */
+/* Primary Action Button — High-contrast Von Restorff focal point */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.72rem 1.5rem;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
-  color: #ffffff;
+  gap: 0.55rem;
+  padding: 0.78rem 1.5rem;
+  background: var(--accent-primary);
+  color: var(--accent-on-primary);
   font-weight: 600;
-  font-size: 0.9rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.2s ease;
-  box-shadow: 0 6px 20px -6px var(--glow-primary);
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  border-radius: 0.65rem;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 8px 24px -10px var(--glow-primary);
 }
 .btn-primary:hover {
+  background: var(--accent-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px -6px var(--glow-primary);
-  filter: brightness(1.06);
+  box-shadow: 0 12px 28px -10px var(--glow-primary);
 }
 .btn-primary:active {
   transform: translateY(0);
 }
 .btn-primary:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
   transform: none;
 }
 
-/* Ghost / Outline Button */
+/* Secondary / Outline Button */
 .btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.72rem 1.5rem;
-  background: var(--bg-surface);
+  padding: 0.76rem 1.4rem;
+  background: transparent;
   color: var(--text-primary);
-  font-weight: 600;
-  font-size: 0.9rem;
+  font-weight: 500;
+  font-size: 0.875rem;
   border: 1px solid var(--border-strong);
-  border-radius: 0.75rem;
-  transition: all 0.2s ease;
+  border-radius: 0.65rem;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
 }
 .btn-ghost:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
   background: var(--accent-soft);
-  transform: translateY(-1px);
-}
-.btn-ghost:active {
-  transform: translateY(0);
 }
 
-/* Input / Textarea Field */
+/* Minimal Input Field */
 .input-field {
   width: 100%;
-  padding: 0.7rem 0.95rem;
-  border-radius: 0.75rem;
-  background: var(--bg-base);
+  padding: 0.72rem 0.95rem;
+  border-radius: 0.65rem;
+  background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
   font-size: 0.9rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 .input-field::placeholder {
   color: var(--text-muted);
@@ -239,38 +242,11 @@ body {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Subtle Accent Border Glow */
-.glow-border {
-  position: relative;
-}
-.glow-border::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-primary));
-  background-size: 200% 200%;
-  animation: glow-shift 4s ease-in-out infinite;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.glow-border:hover::after {
-  opacity: 0.85;
-}
-
-@keyframes glow-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-/* Accessible Focus Ring */
 .focus-ring:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
-/* Container & Responsive Safeguards */
 .container {
   width: 100%;
   max-width: 1240px;
@@ -283,10 +259,6 @@ img {
 @media (max-width: 640px) {
   button, a, [role="button"] {
     min-height: 36px;
-  }
-  .backdrop-blur-xl {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
   img {
     height: auto;
@@ -319,10 +291,9 @@ img {
   }
 }
 
-/* ═══════════════════════════════════════════════════════
-   MERMAID ARCHITECTURE DIAGRAM STYLES
-   High-contrast readable SVG diagrams in both themes
-   ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════
+   MERMAID ARCHITECTURE DIAGRAM CONTRAST
+   ═══════════════════════════════════════════════════════════════════ */
 .mermaid-diagram-wrapper {
   color: #f1f5f9;
 }
@@ -362,27 +333,29 @@ img {
   font-weight: 600 !important;
 }
 
-/* ═══════════════════════════════════════════════════════
-   ADMIN WORKSPACE LIGHT-MODE ADAPTATION
-   Ensures all legacy dark-only admin sub-screens (PostEditor,
-   Calendar, Audit, Media, Projects, Skills, Messages, Campaigns)
-   render with crisp contrast in Light Mode without breaking logic.
-   ═══════════════════════════════════════════════════════ */
-.light .admin-theme-scope .bg-gray-950,
-.light .admin-theme-scope .bg-gray-900,
-.light .admin-theme-scope .bg-gray-900\/80,
-.light .admin-theme-scope .bg-gray-900\/60 {
+/* ═══════════════════════════════════════════════════════════════════
+   ADMIN STUDIO DUAL-THEME ADAPTATION
+   Maps legacy utility classes inside complex admin sub-screens
+   (PostEditor, Calendar, Audit, Media, Projects, Skills, Messages)
+   onto our Obsidian/Paper design tokens seamlessly.
+   ═══════════════════════════════════════════════════════════════════ */
+.admin-theme-scope .bg-gray-950 {
+  background-color: var(--bg-base) !important;
+}
+.admin-theme-scope .bg-gray-900,
+.admin-theme-scope .bg-gray-900\/80,
+.admin-theme-scope .bg-gray-900\/60 {
   background-color: var(--bg-surface) !important;
 }
-.light .admin-theme-scope .bg-gray-800,
-.light .admin-theme-scope .bg-gray-800\/50,
-.light .admin-theme-scope .bg-gray-800\/60,
-.light .admin-theme-scope .bg-gray-800\/80 {
+.admin-theme-scope .bg-gray-800,
+.admin-theme-scope .bg-gray-800\/50,
+.admin-theme-scope .bg-gray-800\/60,
+.admin-theme-scope .bg-gray-800\/80 {
   background-color: var(--bg-surface-elevated) !important;
 }
-.light .admin-theme-scope .border-gray-800,
-.light .admin-theme-scope .border-gray-700,
-.light .admin-theme-scope .divide-gray-800 > :not([hidden]) ~ :not([hidden]) {
+.admin-theme-scope .border-gray-800,
+.admin-theme-scope .border-gray-700,
+.admin-theme-scope .divide-gray-800 > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--border) !important;
 }
 .light .admin-theme-scope .text-white {
@@ -408,4 +381,3 @@ img {
 .light .admin-theme-scope .text-gray-500 {
   color: var(--text-secondary) !important;
 }
-
