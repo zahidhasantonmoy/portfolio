@@ -11,14 +11,14 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <Toaster
         position="bottom-right"
         toastOptions={{
-          duration: 2500,
+          duration: 3000,
           style: {
-            background: '#111827',
-            color: '#f9fafb',
-            border: '1px solid #374151',
+            background: 'var(--bg-surface)',
+            color: 'var(--text-primary)',
+            border: '1px solid var(--border-strong)',
             borderRadius: '12px',
             fontSize: '14px',
-            boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.5)',
+            boxShadow: 'var(--shadow-card)',
           },
         }}
       />
