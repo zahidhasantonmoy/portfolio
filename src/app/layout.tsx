@@ -127,7 +127,7 @@ export default function RootLayout({
         {/* Dynamic RSS 2.0 Feed for Blog Syndication & Readers */}
         <link rel="alternate" type="application/rss+xml" title="Zahid Hasan Tonmoy's Blog" href="https://zahidhasantonmoy.vercel.app/rss.xml" />
       </head>
-      <body className={`${inter.className} ${jetbrainsMono.variable}`} style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }} suppressHydrationWarning>
+      <body className={`${inter.className} ${inter.variable} ${jetbrainsMono.variable}`} style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }} suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -460,7 +460,7 @@ export default function RootLayout({
               "inLanguage": "en",
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://zahidhasantonmoy.vercel.app/#projects?q={search_term_string}",
+                "target": "https://zahidhasantonmoy.vercel.app/blog?search={search_term_string}",
                 "query-input": "required name=search_term_string"
               }
             })
