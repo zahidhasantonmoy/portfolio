@@ -101,3 +101,23 @@
   - Added a signature 3-tile asymmetrical Bento stage below the headline: (1) Framed portrait + frosted social bar, (2) Interactive **Core Focus** switcher (`Full-Stack` / `AI Agents` / `Data & ML`) with live stack pills & featured build links, and (3) Shipped work telemetry (`9+` builds), Case Studies / বাংলা ব্লগ links, and 1-click Copy Email action.
 - **Files modified:** `src/components/Hero.tsx`, `WORK_LOG.md`
 - **Verification:** `npx tsc --noEmit` (0 errors) & `npm run build` (PASS, exit code 0).
+
+---
+
+## Entry 9 — Interactive Section-by-Section Cinema Redesign Checkpoint (End of Session)
+- **Date/Time:** 2026-11-29 18:08 (+06:00)
+- **Branch:** `portfolio_complete_redesign` (synced with `origin/portfolio_complete_redesign`, `main` untouched)
+- **Completed & User-Reviewed Today:**
+  1. **Floating Glass Header (`15b64e6`, `072e545`):** `src/components/Navbar.tsx` — floating glass island with `portrait-cafe.jpg` avatar, pulsing availability dot, sliding spring pill dock, ThemeSwitcher, and Hire Me CTA.
+  2. **Cinematic Dhaka-Night Video Hero (`937119a`, `072e545`):** `src/components/Hero.tsx` — full-bleed `hero-dhaka-night.mp4` backdrop, monumental left identity, interactive right Cinema Desk card (`intro.mp4` ↔ `portrait-cafe.jpg`) with mute/unmute, fullscreen modal, and 1-click Copy Email. Added all 7 new user media assets (`public/videos/hero-dhaka-night.mp4`, `public/videos/intro.mp4`, `public/images/hero-poster.jpg`, `public/images/intro-poster.jpg`, `public/images/portrait-cafe.jpg`, `public/images/portrait-suit.jpg`, `public/images/portrait-street.jpg`).
+  3. **Section 01 — Editorial About & Craft (`11956be`, `cc8c351`):** `src/components/About.tsx` — positioned directly after Hero with Keynote editorial manifesto + asymmetrical 5/4/3 Bento (`portrait-suit.jpg`, interactive 4-discipline Spotlight Accordion, `portrait-street.jpg`, metrics & next-section jump).
+  4. **Section 02 — Selected Work (`d2a2fae`):** `src/components/Projects.tsx`, `src/components/ProjectCard.tsx`, `src/components/ProjectModal.tsx` — Interactive Flagship Spotlight Stage (top 3 projects), Showcase Grid ↔ Compact Engineering Index toggle, spring-animated category filter rail, and Obsidian/Paper Cinema Gallery Modal with multi-image slider & thumbnail strip.
+- **Exact Resume Point for Tomorrow:**
+  - Start local dev server (`npm run dev` on `http://localhost:3000`) for live visual review.
+  - Review Section 02 (`#projects`) with the user, then continue section-by-section visual upgrades:
+    1. `03 / Technical Stack` (`SkillsInteractive.tsx`)
+    2. `04 / Engineering Activity` (`GitHubSection.tsx`)
+    3. `05 / Recognition` (`Achievements.tsx`) & `06 / Timeline` (`TimelineSection.tsx`)
+    4. `07 / Inquiry Studio` (`Contact.tsx`), `ReviewForm.tsx`, & `Footer.tsx`
+    5. Live visual QA of Blog (`/blog`, `/blog/[slug]`), Secondary pages (`/services`, `/work`, `/links`, `/journal`), and Admin Studio (`/admin/*`) in both Dark & Light modes and mobile/desktop viewports.
+- **Git Status:** Clean working tree, all commits pushed to `origin/portfolio_complete_redesign`.
