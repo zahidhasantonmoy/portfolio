@@ -17,253 +17,258 @@ interface AboutProps {
   aboutMe: string;
 }
 
-const PORTRAITS = [
+const DISCIPLINES = [
   {
-    id: 'suit',
-    label: 'Executive',
-    src: '/images/portrait-suit.jpg',
-    alt: 'Zahid Hasan Tonmoy in navy suit — Full-Stack & AI Engineer',
-    caption: 'Client-ready architecture & full-stack delivery',
-    tag: 'LEAD ENGINEER',
-  },
-  {
-    id: 'street',
-    label: 'Builder',
-    src: '/images/portrait-street.jpg',
-    alt: 'Zahid Hasan Tonmoy outdoor portrait in Dhaka',
-    caption: 'Building fast web & AI products from Dhaka',
-    tag: 'DHAKA · REMOTE',
-  },
-] as const;
-
-const CAPABILITIES = [
-  {
+    id: 'fullstack',
     index: '01',
     icon: FiCode,
-    title: 'MERN & Next.js Systems',
-    description:
-      'Production full-stack web applications with clean architecture, authentication, real-time APIs, and responsive UI.',
-    tags: ['Next.js', 'React', 'Node.js', 'PostgreSQL'],
+    title: 'MERN & Next.js Full-Stack',
+    summary:
+      'Production web platforms built end-to-end with React, Next.js, TypeScript, Node.js, MongoDB & PostgreSQL.',
+    tags: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL'],
   },
   {
+    id: 'ai',
     index: '02',
     icon: FiCpu,
-    title: 'AI Agents & Workflows',
-    description:
-      'Practical LLM integrations, autonomous agent pipelines, and AI-powered tooling embedded directly into real products.',
-    tags: ['AI Agents', 'LLMs', 'Python', 'Automation'],
+    title: 'Autonomous AI Agents',
+    summary:
+      'Tool-augmented LLM agents, intelligent workflow automation, and practical GenAI features integrated into live apps.',
+    tags: ['AI Agents', 'LLMs', 'Python', 'APIs'],
   },
   {
+    id: 'ml',
     index: '03',
     icon: FiBarChart2,
     title: 'Data Analysis & ML',
-    description:
-      'Turning messy datasets into predictive regression models, visual diagnostics, and clear business decisions.',
+    summary:
+      'Predictive regression models, exploratory data pipelines, and clear quantitative insights from complex datasets.',
     tags: ['Scikit-learn', 'Pandas', 'TensorFlow', 'SQL'],
   },
   {
+    id: 'growth',
     index: '04',
     icon: FiTrendingUp,
     title: 'Technical SEO & Growth',
-    description:
-      'Core Web Vitals tuning, JSON-LD structured data, GEO discoverability, and data-backed digital strategy.',
-    tags: ['SEO / GEO', 'Analytics', 'Performance'],
+    summary:
+      'Core Web Vitals optimization, JSON-LD structured data, GEO search visibility, and measurable digital strategy.',
+    tags: ['SEO / GEO', 'Analytics', 'Core Web Vitals'],
   },
-];
+] as const;
 
-const QUICK_FACTS = [
-  { label: 'Education', value: 'B.Sc in CSE · BUBT' },
-  { label: 'Location', value: 'Dhaka, Bangladesh' },
-  { label: 'Languages', value: 'English & বাংলা' },
-];
-
-const About = ({ aboutMe }: AboutProps) => {
-  const [activePortrait, setActivePortrait] = useState<'suit' | 'street'>('suit');
-  const currentPhoto = PORTRAITS.find((p) => p.id === activePortrait) ?? PORTRAITS[0];
-  const bioLines = aboutMe.split('\n').filter((line) => line.trim().length > 0);
+const About = ({ aboutMe: _aboutMe }: AboutProps) => {
+  const [activeId, setActiveId] = useState<(typeof DISCIPLINES)[number]['id']>('fullstack');
 
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 lg:py-32 relative overflow-hidden"
+      className="py-24 sm:py-32 relative overflow-hidden"
       style={{ background: 'var(--bg-base)' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Section Header Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[var(--border)] mb-12 lg:mb-14">
-          <div className="max-w-2xl">
-            <span className="section-eyebrow mb-3">01 / About &amp; Craft</span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-[1.08]">
-              Full-stack precision meets{' '}
-              <span className="gradient-text">practical AI engineering.</span>
-            </h2>
+      {/* Subtle ambient glow bridging from Hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-1/4 w-[520px] h-[300px] rounded-full blur-[140px] opacity-10"
+        style={{ background: 'radial-gradient(circle, var(--accent-primary), transparent 70%)' }}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* ROW 1 — Monumental Keynote Editorial Statement (Zero Wall of Text) */}
+        <div className="max-w-5xl mb-14 sm:mb-18">
+          <div className="flex items-center gap-3 mb-5">
+            <span className="section-eyebrow">01 / About &amp; Philosophy</span>
+            <span className="h-px flex-1 max-w-[120px] bg-[var(--border-strong)]" />
           </div>
 
-          <div className="flex items-center gap-4">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
-            >
-              <span>Skip to Selected Work</span>
-              <FiArrowDownRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.035em] leading-[1.12] text-[var(--text-muted)]">
+            I engineer{' '}
+            <span className="text-[var(--text-primary)]">fast full-stack products</span>,{' '}
+            <span className="gradient-text">autonomous AI agents</span>, and{' '}
+            <span className="text-[var(--text-primary)]">data-driven systems</span> — built from Dhaka for teams worldwide.
+          </h2>
         </div>
 
-        {/* Asymmetrical 5 / 7 Editorial Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* LEFT 5 COLS — Interactive Dual-Portrait Frame + Facts Strip */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="relative aspect-[4/4.85] w-full rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-card group">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentPhoto.id}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={currentPhoto.src}
-                    alt={currentPhoto.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-top"
-                  />
-                </motion.div>
-              </AnimatePresence>
+        {/* ROW 2 — Asymmetrical 3-Part Architectural Bento (5 / 4 / 3) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* BLOCK A (5 Cols) — Tall Executive Portrait Stage */}
+          <div className="lg:col-span-5 relative rounded-3xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] min-h-[420px] sm:min-h-[480px] group shadow-card">
+            <Image
+              src="/images/portrait-suit.jpg"
+              alt="Zahid Hasan Tonmoy — MERN Full Stack & AI Agent Engineer"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
-              {/* Soft bottom gradient for caption legibility */}
-              <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+            {/* Top subtle label */}
+            <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <span className="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-widest text-white/90 bg-black/45 backdrop-blur-md border border-white/15">
+                Zahid Hasan Tonmoy
+              </span>
+              <span className="px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider text-emerald-300 bg-emerald-950/70 backdrop-blur-md border border-emerald-400/30">
+                ● Open to Work
+              </span>
+            </div>
 
-              {/* Top-left subtle mono badge */}
-              <div className="absolute top-4 left-4">
-                <span className="px-2.5 py-1 rounded-md font-mono text-[10px] tracking-widest uppercase text-white/95 bg-black/45 backdrop-blur-md border border-white/15">
-                  {currentPhoto.tag}
+            {/* Bottom minimal caption */}
+            <div className="absolute inset-x-5 bottom-5">
+              <p className="font-display text-xl font-bold text-white leading-snug">
+                Full-Stack Precision. Applied AI Mindset.
+              </p>
+              <p className="font-mono text-xs text-white/75 mt-1">
+                B.Sc in CSE · BUBT &middot; Dhaka, Bangladesh
+              </p>
+            </div>
+          </div>
+
+          {/* BLOCK B (4 Cols) — Interactive Spotlight Discipline Accordion */}
+          <div className="lg:col-span-4 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 flex flex-col justify-between shadow-card">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-[var(--border)] mb-2">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--text-muted)]">
+                  Core Disciplines
+                </span>
+                <span className="font-mono text-[11px] text-[var(--accent-primary)]">
+                  04 Areas
                 </span>
               </div>
 
-              {/* Bottom Caption + Executive/Builder Toggle */}
-              <div className="absolute inset-x-4 bottom-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <p className="text-xs sm:text-[13px] text-white/90 font-medium max-w-[230px] leading-snug">
-                  {currentPhoto.caption}
-                </p>
+              <div className="divide-y divide-[var(--border)]">
+                {DISCIPLINES.map((item) => {
+                  const Icon = item.icon;
+                  const isOpen = item.id === activeId;
 
-                <div className="inline-flex self-start sm:self-auto p-0.5 rounded-lg bg-black/55 backdrop-blur-md border border-white/15">
-                  {PORTRAITS.map((p) => {
-                    const active = p.id === activePortrait;
-                    return (
+                  return (
+                    <div key={item.id} className="py-3.5">
                       <button
-                        key={p.id}
                         type="button"
-                        onClick={() => setActivePortrait(p.id)}
-                        className={`px-2.5 py-1 rounded-md font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                          active
-                            ? 'bg-emerald-400 text-[#05231a] font-bold'
-                            : 'text-white/75 hover:text-white'
-                        }`}
+                        onClick={() => setActiveId(item.id)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-3 text-left group focus-ring rounded-lg py-0.5"
                       >
-                        {p.label}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`w-8 h-8 rounded-lg inline-flex items-center justify-center flex-shrink-0 transition-colors ${
+                              isOpen
+                                ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)]'
+                                : 'bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:border-[var(--accent-primary)]'
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" aria-hidden="true" />
+                          </span>
+                          <span
+                            className={`font-display text-sm sm:text-[15px] font-bold transition-colors truncate ${
+                              isOpen
+                                ? 'text-[var(--text-primary)]'
+                                : 'text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+                        </div>
+                        <span
+                          className={`font-mono text-[11px] flex-shrink-0 ${
+                            isOpen ? 'text-[var(--accent-primary)] font-semibold' : 'text-[var(--text-muted)]'
+                          }`}
+                        >
+                          {item.index}
+                        </span>
                       </button>
-                    );
-                  })}
-                </div>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.22 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pt-3 pl-11 space-y-3">
+                              <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                                {item.summary}
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {item.tags.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent-primary)]"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Clean Hairline Quick-Facts Strip (No extra cards!) */}
-            <dl className="grid grid-cols-3 border-y border-[var(--border)] py-4">
-              {QUICK_FACTS.map((fact, idx) => (
-                <div
-                  key={fact.label}
-                  className={`${idx > 0 ? 'pl-3 sm:pl-4 border-l border-[var(--border)]' : 'pr-2'}`}
-                >
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                    {fact.label}
-                  </dt>
-                  <dd className="text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] mt-1 leading-snug">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* RIGHT 7 COLS — Human Narrative + 2×2 Engineering Craft Matrix */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* Editorial Bio Copy */}
-            <div className="space-y-4">
-              {bioLines.map((line, idx) => (
-                <p
-                  key={idx}
-                  className={
-                    idx === 0
-                      ? 'text-lg sm:text-xl font-medium text-[var(--text-primary)] leading-relaxed'
-                      : 'text-sm sm:text-base text-[var(--text-secondary)] leading-[1.75]'
-                  }
-                >
-                  {line}
-                </p>
-              ))}
-            </div>
-
-            {/* 2×2 Core Engineering Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              {CAPABILITIES.map(({ index, icon: Icon, title, description, tags }) => (
-                <div
-                  key={index}
-                  className="group p-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)]/50 transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3.5">
-                      <span className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] inline-flex items-center justify-center">
-                        <Icon className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[11px] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">
-                        {index}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-base font-bold text-[var(--text-primary)] mb-1.5">
-                      {title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed mb-4">
-                      {description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
-                    {tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-base)] text-[var(--text-muted)] border border-[var(--border)]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Action Transition Bar */}
-            <div className="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
-              <a
-                href="#projects"
-                className="btn-primary px-5 py-2.5 text-xs"
-              >
-                <span>See 9+ Shipped Projects</span>
-                <FiArrowDownRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-
+            <div className="pt-4 mt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+              <span className="text-[var(--text-muted)] font-mono">Click any row to inspect</span>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--accent-primary)] hover:underline"
               >
-                <span>Explore Services &amp; Collaboration</span>
+                <span>Services</span>
                 <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
+            </div>
+          </div>
+
+          {/* BLOCK C (3 Cols) — Stacked Candid Portrait + High-Contrast Signal Tile */}
+          <div className="lg:col-span-3 flex flex-col gap-5">
+            {/* Top: Candid Builder Portrait */}
+            <div className="relative rounded-3xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] flex-1 min-h-[220px] group shadow-card">
+              <Image
+                src="/images/portrait-street.jpg"
+                alt="Zahid Hasan Tonmoy in Dhaka"
+                fill
+                sizes="(max-width: 1024px) 100vw, 25vw"
+                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-white/90">
+                  Dhaka · GMT+6
+                </span>
+                <span className="font-mono text-[10px] text-emerald-300">Remote Ready</span>
+              </div>
+            </div>
+
+            {/* Bottom: Crisp Metrics + Next-Section Jump */}
+            <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-card">
+              <div className="grid grid-cols-2 gap-4 pb-4 border-b border-[var(--border)]">
+                <div>
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+                    9+
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)] mt-0.5">
+                    Shipped Apps
+                  </p>
+                </div>
+                <div className="border-l border-[var(--border)] pl-4">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+                    2×
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)] mt-0.5">
+                    EN / বাংলা Blog
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="#projects"
+                className="btn-primary w-full py-3 text-xs"
+              >
+                <span>Explore Selected Work</span>
+                <FiArrowDownRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
