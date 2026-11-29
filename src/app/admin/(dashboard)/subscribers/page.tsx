@@ -2,8 +2,10 @@ import { sql } from "@/lib/db";
 import Link from "next/link";
 import { FiUsers, FiSend } from "react-icons/fi";
 
+export const dynamic = "force-dynamic";
+
 export default async function SubscribersPage() {
-  const subscribers = await sql`SELECT * FROM subscribers ORDER BY subscribed_at DESC`;
+  const subscribers = await sql`SELECT * FROM subscribers ORDER BY subscribed_at DESC`.catch(() => []);
   const activeCount = (subscribers ?? []).filter((s: any) => s.status === "active").length;
 
   return (

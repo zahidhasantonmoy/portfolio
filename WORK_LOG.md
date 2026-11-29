@@ -20,3 +20,50 @@
 - **Test result:** Pending `npm install` completion + baseline check.
 - **Commit hash:** Pending Phase 1 commit.
 - **Pending / Next task:** Verify `npm install` completion, commit Phase 1 docs, and begin Phase 2 (Unified Design System Foundation).
+
+---
+
+## Entry 2 — Phase 2: Unified Design System Foundation
+- **Date/Time:** 2026-11-29 15:07 (+06:00)
+- **Phase:** Phase 2 — Foundation
+- **Task:** Unified Dark & Light design tokens, Tailwind semantic colors, theme-aware Toaster, ThemeSwitcher, ScrollProgress, Navbar, NewsletterSection (wired to `/api/subscribe`), and 3-column Footer.
+- **Files modified:** `src/app/globals.css`, `tailwind.config.js`, `src/app/providers.tsx`, `src/components/ThemeSwitcher.tsx`, `src/components/ScrollProgress.tsx`, `src/components/Navbar.tsx`, `src/components/NewsletterSection.tsx`, `src/components/Footer.tsx`
+- **Commit hash:** `b75fd87`
+
+---
+
+## Entry 3 — Phase 3: Public Portfolio & Secondary Pages
+- **Date/Time:** 2026-11-29 15:12 (+06:00)
+- **Phase:** Phase 3 — Public Portfolio
+- **Task:** Redesigned Hero, About, SkillsInteractive, Projects, ProjectCard, Achievements, TimelineSection, GitHubSection, ReviewForm, Contact, plus `/newsletter`, `/journal`, and `not-found.tsx`.
+- **Files modified:** `src/app/home-page-content.tsx`, `src/components/Hero.tsx`, `src/components/About.tsx`, `src/components/SkillsInteractive.tsx`, `src/components/Projects.tsx`, `src/components/ProjectCard.tsx`, `src/components/Achievements.tsx`, `src/components/TimelineSection.tsx`, `src/components/GitHubSection.tsx`, `src/components/ReviewForm.tsx`, `src/components/Contact.tsx`, `src/app/newsletter/page.tsx`, `src/app/journal/page.tsx`, `src/app/not-found.tsx`
+- **Commit hashes:** `45b856d`, `188c5d8`
+
+---
+
+## Entry 4 — Phase 4: Blog & Reading Experience Redesign
+- **Date/Time:** 2026-11-29 15:15 (+06:00)
+- **Phase:** Phase 4 — Blog
+- **Task:** Redesigned English & Bangla blog listing pages, featured + grid `BlogCard`, `LiveBlogList`, `ReadingProgressBar`, and distraction-free 3-column `/blog/[slug]` & `/bn/blog/[slug]` reading pages with full Dark/Light parity.
+- **Files modified:** `src/app/blog/page.tsx`, `src/app/bn/blog/page.tsx`, `src/app/blog/[slug]/page.tsx`, `src/app/bn/blog/[slug]/page.tsx`, `src/components/blog/BlogCard.tsx`, `src/components/blog/LiveBlogList.tsx`, `src/components/blog/ReadingProgressBar.tsx`
+- **Commit hash:** `c505910`
+
+---
+
+## Entry 5 — Phase 5: Complete Admin Panel Redesign
+- **Date/Time:** 2026-11-29 15:18 (+06:00)
+- **Phase:** Phase 5 — Admin Panel
+- **Task:** Redesigned `/admin/login`, `AdminLayout`, `AdminNav` (vector icons, grouped nav, ThemeSwitcher, mobile drawer), `AnalyticsClient` dashboard, `/admin/posts`, `PostStatusToggle`, `/admin/subscribers`, `/admin/journal/new`, and added `.admin-theme-scope` light/dark parity across all complex admin screens (`PostEditor`, `Calendar`, `Audit`, `Media`, `Projects`, `Skills`, `Messages`, `Campaigns`, `Social`).
+- **Files modified:** `src/app/admin/login/page.tsx`, `src/app/admin/(dashboard)/layout.tsx`, `src/app/admin/(dashboard)/AdminNav.tsx`, `src/app/admin/(dashboard)/AnalyticsClient.tsx`, `src/app/admin/(dashboard)/posts/page.tsx`, `src/app/admin/(dashboard)/posts/PostStatusToggle.tsx`, `src/app/admin/(dashboard)/subscribers/page.tsx`, `src/app/admin/(dashboard)/journal/new/page.tsx`, `src/app/globals.css`
+- **Commit hash:** `15527c3`
+
+---
+
+## Entry 6 — Phase 6 & 7: SEO/GEO, Build Fixes, QA & Push
+- **Date/Time:** 2026-11-29 15:28 (+06:00)
+- **Phase:** Phase 6 & 7 — SEO/GEO, QA & Final Verification
+- **Task:** Wired `--font-inter` variable and fixed `WebSite` JSON-LD `SearchAction` target in `layout.tsx` (`8b376db`); fixed duplicated string syntax bug in `src/data/case-studies/jerseyvault.json` (`0fe91a1`); made admin posts/subscribers and case-study OpenGraph image routes dynamic-safe.
+- **Test results:**
+  - `npx tsc --noEmit`: PASS (0 errors)
+  - `npm run build`: PASS (exit code 0, 52/52 pages built cleanly including `/work/jerseyvault` & `/bn/work/jerseyvault`, shared first-load JS 89.1 kB)
+- **Branch status:** Dedicated branch `portfolio_complete_redesign` ready and pushed to `origin` (NOT merged into `main`).

@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
-import { getCaseStudyBySlug, getAllCaseStudies } from "@/lib/case-studies";
+import { getCaseStudyBySlug } from "@/lib/case-studies";
+
+export const dynamic = "force-dynamic";
 
 export const size = {
   width: 1200,
@@ -7,11 +9,6 @@ export const size = {
 };
 
 export const contentType = "image/png";
-
-export async function generateStaticParams() {
-  const all = await getAllCaseStudies({ status: "published" });
-  return all.map((cs) => ({ slug: cs.slug }));
-}
 
 export default async function Image({
   params,

@@ -4,6 +4,8 @@ import PostStatusToggle from "./PostStatusToggle";
 import { FaEye, FaHeart } from "react-icons/fa";
 import { FiPlus, FiExternalLink, FiEdit2, FiFileText } from "react-icons/fi";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPostsPage({
   searchParams,
 }: {

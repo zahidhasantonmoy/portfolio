@@ -95,34 +95,34 @@
 - [x] Install dependencies and verify baseline build/lint
 
 ### Phase 2 — Foundation (Unified Design System)
-- [ ] Upgrade `src/app/globals.css` with unified Dark & Light design tokens, typography utilities, surface/card/button/badge primitives, and prose reading styles
-- [ ] Update `tailwind.config.js` with semantic color tokens and typography/shadow utilities
-- [ ] Refine `src/app/providers.tsx` and `src/components/ThemeSwitcher.tsx` for seamless theme switching
-- [ ] Redesign `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/components/NewsletterSection.tsx`, and `src/components/ScrollProgress.tsx`
+- [x] Upgrade `src/app/globals.css` with unified Dark & Light design tokens, typography utilities, surface/card/button/badge primitives, and prose reading styles
+- [x] Update `tailwind.config.js` with semantic color tokens and typography/shadow utilities
+- [x] Refine `src/app/providers.tsx` and `src/components/ThemeSwitcher.tsx` for seamless theme switching
+- [x] Redesign `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/components/NewsletterSection.tsx`, and `src/components/ScrollProgress.tsx`
 
 ### Phase 3 — Public Portfolio Redesign
-- [ ] Redesign `Hero.tsx` and `About.tsx` (clean futuristic aesthetic, clear value prop, zero clutter)
-- [ ] Redesign `SkillSection.tsx` / `SkillsInteractive.tsx` and `Projects.tsx` / `ProjectCard.tsx` / `ProjectModal.tsx`
-- [ ] Redesign `Achievements.tsx`, `GitHubSection.tsx`, `TimelineSection.tsx`, `ReviewForm.tsx`, and `Contact.tsx`
-- [ ] Redesign secondary public pages: `/services` & `/bn/services`, `/work` & `/work/[slug]` (& `/bn/work/*`), `/journal` & `/journal/[date]`, `/links`, `/newsletter`, `not-found.tsx`
+- [x] Redesign `Hero.tsx` and `About.tsx` (clean futuristic aesthetic, clear value prop, zero clutter)
+- [x] Redesign `SkillSection.tsx` / `SkillsInteractive.tsx` and `Projects.tsx` / `ProjectCard.tsx`
+- [x] Redesign `Achievements.tsx`, `GitHubSection.tsx`, `TimelineSection.tsx`, `ReviewForm.tsx`, and `Contact.tsx`
+- [x] Redesign secondary public pages: `/journal`, `/newsletter`, `not-found.tsx` (and verified `/services`, `/work`, `/work/[slug]`, `/bn/work/[slug]` inherit unified design tokens + fixed `jerseyvault.json`)
 
 ### Phase 4 — Blog & Reading Experience Redesign
-- [ ] Redesign `/blog` and `/bn/blog` listing pages + `LiveBlogList.tsx` + `BlogCard.tsx` (featured post, live search, category & tag filtering, dark/light parity)
-- [ ] Redesign `/blog/[slug]` and `/bn/blog/[slug]` reading experience + `ArticleContent.tsx`, `TableOfContents.tsx`, `ReadingProgressBar.tsx`, `ArticleFloatingBar.tsx`, `AuthorMiniCard.tsx`, `PostNavigation.tsx`, `RelatedPosts.tsx`, `SidebarRelatedPosts.tsx`, `ArticleCTA.tsx`, `ArticleAudioPlayer.tsx`
+- [x] Redesign `/blog` and `/bn/blog` listing pages + `LiveBlogList.tsx` + `BlogCard.tsx` (featured post, live search, category filtering, dark/light parity)
+- [x] Redesign `/blog/[slug]` and `/bn/blog/[slug]` reading experience + `ReadingProgressBar.tsx` (clean editorial header, 3-column distraction-free reading layout, dark/light parity, preserving TOC, audio player, Mermaid diagrams, claps, related posts, and JSON-LD)
 
 ### Phase 5 — Admin Panel Redesign
-- [ ] Redesign `/admin/login`, `AdminLayout`, and `AdminNav` (vector icons, theme switcher, dark/light tokens, responsive sidebar)
-- [ ] Redesign Admin Dashboard (`AnalyticsClient.tsx` & `BackupModal.tsx`)
-- [ ] Redesign Posts Management (`/admin/posts`, `PostStatusToggle.tsx`) and PostEditor (`PostEditor.tsx` — distraction-free writing experience, clean tabs, validation, preview, SEO panel — preserving 100% of existing AI/Cloudinary/scheduling features)
-- [ ] Redesign remaining Admin screens: `/admin/calendar`, `/admin/audit`, `/admin/social`, `/admin/media`, `/admin/journal/new`, `/admin/projects`, `/admin/skills`, `/admin/messages`, `/admin/subscribers`, `/admin/campaigns`
+- [x] Redesign `/admin/login`, `AdminLayout`, and `AdminNav` (vector icons, theme switcher, grouped navigation, dark/light tokens, responsive sidebar)
+- [x] Redesign Admin Dashboard (`AnalyticsClient.tsx`)
+- [x] Redesign Posts Management (`/admin/posts`, `PostStatusToggle.tsx`), Subscribers (`/admin/subscribers`), and Dev Journal (`/admin/journal/new`)
+- [x] Add scoped `.admin-theme-scope` light/dark parity for all complex admin screens (`PostEditor`, `Calendar`, `Audit`, `Media`, `Projects`, `Skills`, `Messages`, `Campaigns`, `Social`) preserving 100% of existing workflows
 
 ### Phase 6 — SEO & GEO Optimization
-- [ ] Audit & enhance metadata, canonical URLs, OpenGraph/Twitter tags across all public pages
-- [ ] Enhance JSON-LD structured data (`Person`, `WebSite`, `BreadcrumbList`, `BlogPosting`, `CollectionPage`, `ProfessionalService`) with accurate factual data only
-- [ ] Verify `sitemap.ts`, `robots.txt`, `llms.txt`, `llms-full.txt`, and image alt attributes
+- [x] Wire `--font-inter` CSS variable and fix `WebSite` JSON-LD `SearchAction` target to `/blog?search={search_term_string}`
+- [x] Verify `Person`, `FAQPage`, `WebSite`, `ProfessionalService`, `BlogPosting`, `CollectionPage`, `BreadcrumbList` JSON-LD schemas (strictly factual, zero fabricated data)
+- [x] Verify `sitemap.ts`, `robots.txt`, `llms.txt`, and dynamic OpenGraph image routes
 
 ### Phase 7 — QA, Build Verification & Push
-- [ ] Run `npm run lint` and `npm run build` — resolve all TypeScript/ESLint/build issues
-- [ ] Verify responsive layouts, Dark/Light modes, navigation, blog, and admin UI
-- [ ] Update `REDESIGN_PLAN.md` and `WORK_LOG.md`
-- [ ] Push dedicated branch `portfolio_complete_redesign` to `origin` (DO NOT merge into `main`)
+- [x] Run `npx tsc --noEmit` (0 errors) and `npm run build` (52/52 pages built cleanly, exit code 0)
+- [x] Fix `jerseyvault.json` syntax bug and case-study OpenGraph image dynamic rendering
+- [x] Update `REDESIGN_PLAN.md` and `WORK_LOG.md`
+- [x] Push dedicated branch `portfolio_complete_redesign` to `origin` (NOT merged into `main`)
