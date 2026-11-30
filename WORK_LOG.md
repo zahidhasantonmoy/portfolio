@@ -121,3 +121,23 @@
     4. `07 / Inquiry Studio` (`Contact.tsx`), `ReviewForm.tsx`, & `Footer.tsx`
     5. Live visual QA of Blog (`/blog`, `/blog/[slug]`), Secondary pages (`/services`, `/work`, `/links`, `/journal`), and Admin Studio (`/admin/*`) in both Dark & Light modes and mobile/desktop viewports.
 - **Git Status:** Clean working tree, all commits pushed to `origin/portfolio_complete_redesign`.
+
+
+---
+
+## Entry 10 — Complete Section-by-Section Redesign (Homepage 02–08, Footer, Work, Services, Blog Reading Room & Floating AI Studio)
+- **Date/Time:** 2026-11-30 15:52 (+06:00)
+- **Branch:** `portfolio_complete_redesign` (pushed to `origin/portfolio_complete_redesign`, `main` untouched)
+- **Completed & Verified Section-by-Section:**
+  1. **Section `02 / Selected Work` (`424af83`, `3d1a13e`, `fcc2304`, `8e9fc45`):** Interactive Split-Stage Master-Detail Studio (`Projects.tsx`, `ProjectModal.tsx`), percent-encoded direct `<img>` rendering for 0ms image switching, mini project thumbnails on all 9 rows, smart cropping (`object-center` vs `object-top`), localhost SW cleanup (`PwaRegister.tsx`), and safe `useAudio.ts`.
+  2. **Section `03 / Technical Stack` (`7b72fba`):** Asymmetrical 2-tier capability bento (`7/5 + 4/4/4`) in `SkillsInteractive.tsx` with 30+ brand icons, discipline filter tabs, and live skill-to-project cross-filter proof bar synced with Section 02.
+  3. **Section `04 / Engineering Activity` (`e41fa6e`):** Telemetry Observatory in `GitHubSection.tsx` with live `/api/github-stats` sync, dual interactive **Matrix ↔ Velocity** switcher, month/weekday axes, computed Day-of-Week shipping rhythm, and pinned public GitHub repositories.
+  4. **Section `05 / Recognition` (`b743905`):** 3 Flagship Honors Spotlight Podium + filterable Verified Credentials Ledger (`Achievements.tsx`).
+  5. **Section `06 / Timeline` (`dd0e067`):** Sticky narrative anchor + compact Academic Record card (`B.Sc CSE Ongoing`, `HSC 5.00`, `SSC 4.78`) + illuminated vertical chronological spine (`TimelineSection.tsx`).
+  6. **Section `07 / Inquiry Studio` + Feedback (`d1ff8ed`):** Split 5/7 Inquiry Studio (`Contact.tsx`) with 5 topic scope selector pills, WhatsApp + 1-click Copy Email, founder identity strip, and collapsible `ReviewForm.tsx`.
+  7. **Section `08 / Dispatches` + Architectural Footer (`3b3c870`):** Framed bilingual Dispatches newsletter card (`NewsletterSection.tsx`) + signature colophon `Footer.tsx` with 1-click Copy Email, Back-to-Top, 4-column sitemap, and oversized editorial wordmark.
+  8. **Work & Case Studies (`b24e7b1`):** Rebuilt `CaseStudyList.tsx`, `CaseStudyCard.tsx`, and `CaseStudyView.tsx` (EN & বাংলা) with full-width featured showcase, browser-framed previews, and side-by-side Challenge vs. Results.
+  9. **Services & Hire Me (`6206841`):** Rebuilt `ServicesView.tsx` and `MiniContactForm.tsx` (EN & বাংলা) with 8/4 masthead, 2×2 capabilities grid, 4-step workflow, engagement models, and scope-tagged inquiry studio.
+  10. **Blog Reading Room (`39ef43e`):** Unified all 7 subcomponents (`ArticleCTA.tsx`, `AuthorMiniCard.tsx`, `BlogInteractions.tsx`, `PostNavigation.tsx`, `RelatedPosts.tsx`, `ShareButtons.tsx`, `SidebarRelatedPosts.tsx`) with Obsidian Signal & Warm Editorial Paper tokens and real author portrait.
+  11. **Floating `Ask AI` Assistant & Resume Lead Drawer:** Redesigned `ResumeChatBot.tsx` and `ResumeLeadDrawer.tsx` to replace legacy purple/indigo gradients with cohesive Obsidian/Paper glass styling while keeping voice input, TTS, `/api/chat`, and `/api/contact` lead flows intact.
+- **Verification:** `npx tsc --noEmit` PASS (0 errors). Ready for final `npm run build` check once local `:3000` dev server is stopped.
