@@ -13,28 +13,32 @@ export const useAudio = () => {
     }, []);
 
     const playTone = (freq: number, type: OscillatorType, duration: number, volume: number = 0.1) => {
-        if (!audioContextRef.current) return;
-        const ctx = audioContextRef.current;
+        try {
+            if (!audioContextRef.current) return;
+            const ctx = audioContextRef.current;
 
-        // Resume context if suspended (browser policy)
-        if (ctx.state === 'suspended') {
-            ctx.resume();
+            // Resume context if suspended (browser policy)
+            if (ctx.state === 'suspended') {
+                ctx.resume().catch(() => {});
+            }
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+            gain.gain.setValueAtTime(volume, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start();
+            osc.stop(ctx.currentTime + duration);
+        } catch {
+            // Audio playback is optional and must never block UI interactions
         }
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-
-        gain.gain.setValueAtTime(volume, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
     };
 
     const playClick = useCallback(() => {

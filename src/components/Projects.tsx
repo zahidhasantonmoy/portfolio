@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import {
   FiArrowUpRight,
   FiGithub,
@@ -23,7 +23,6 @@ const CASE_STUDY_MAP: Record<string, string> = {
   jerseyvault: 'jerseyvault',
 };
 
-// Prioritize flagship visual builds first when showing the default showcase
 const PRIORITY_ORDER = [
   'jerseyvault',
   'curiouscartbd',
@@ -56,7 +55,11 @@ function getCleanSummary(raw: string): string {
   const paragraphs = raw
     .split(/\n\s*\n/)
     .map((p) => p.replace(/\s+/g, ' ').trim())
-    .filter((p) => p.length > 20 && !/^([⚙️👤🔐📲💬🛡️💼📥📊🔧🤖🌐📈]|Key Features|Functionalities)/i.test(p));
+    .filter(
+      (p) =>
+        p.length > 20 &&
+        !/^([⚙️👤🔐📲💬🛡️💼📥📊🔧🤖🌐📈]|Key Features|Functionalities)/i.test(p)
+    );
   return paragraphs[0] || raw.slice(0, 220);
 }
 
@@ -75,18 +78,15 @@ const Projects = ({ projects }: ProjectsProps) => {
   const [stageImageIdx, setStageImageIdx] = useState(0);
   const [modalProject, setModalProject] = useState<Project | null>(null);
   const { selectedSkill, setSelectedSkill } = useFilter();
-  const { playClick, playHover } = useAudio();
+  const { playClick } = useAudio();
 
-  // Sort projects so strongest flagship builds appear first
   const orderedProjects = useMemo(() => {
     return [...projects].sort((a, b) => {
       const keyA = a.title.toLowerCase().replace(/[^a-z0-9]/g, '');
       const keyB = b.title.toLowerCase().replace(/[^a-z0-9]/g, '');
       const idxA = PRIORITY_ORDER.indexOf(keyA);
       const idxB = PRIORITY_ORDER.indexOf(keyB);
-      const rankA = idxA === -1 ? 999 : idxA;
-      const rankB = idxB === -1 ? 999 : idxB;
-      return rankA - rankB;
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
     });
   }, [projects]);
 
@@ -114,19 +114,9 @@ const Projects = ({ projects }: ProjectsProps) => {
   }, [orderedProjects, selectedCategory, selectedSkill]);
 
   const activeProject = useMemo(() => {
-    return filteredProjects.find((p) => p.id === activeProjectId) ?? filteredProjects[0];
+    if (filteredProjects.length === 0) return null;
+    return filteredProjects.find((p) => String(p.id) === String(activeProjectId)) ?? filteredProjects[0];
   }, [filteredProjects, activeProjectId]);
-
-  useEffect(() => {
-    if (filteredProjects.length > 0 && !filteredProjects.some((p) => p.id === activeProjectId)) {
-      setActiveProjectId(filteredProjects[0].id);
-      setStageImageIdx(0);
-    }
-  }, [filteredProjects, activeProjectId]);
-
-  useEffect(() => {
-    setStageImageIdx(0);
-  }, [activeProject?.id]);
 
   const getCaseStudySlug = (title: string) =>
     CASE_STUDY_MAP[title.toLowerCase().replace(/[^a-z0-9]/g, '')];
@@ -136,21 +126,35 @@ const Projects = ({ projects }: ProjectsProps) => {
     activeProject?.title?.toLowerCase().includes('flexpath');
 
   const activeImages = activeProject?.images?.length ? activeProject.images : [];
-  const activeImageSrc = activeImages[stageImageIdx] || activeImages[0];
+  const safeImageIdx = activeImages.length > 0 ? Math.min(stageImageIdx, activeImages.length - 1) : 0;
+  const activeImageSrc = activeImages[safeImageIdx];
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    const nextList =
+      category === 'All'
+        ? orderedProjects
+        : orderedProjects.filter((p) => (p.category || 'General') === category);
+    if (nextList[0]) {
+      setActiveProjectId(String(nextList[0].id));
+    }
+    setStageImageIdx(0);
+    playClick();
+  };
 
   const handleSelectProject = (proj: Project) => {
-    playClick();
-    setActiveProjectId(proj.id);
+    setActiveProjectId(String(proj.id));
     setStageImageIdx(0);
+    playClick();
   };
 
   return (
     <section
       id="projects"
-      className="py-24 sm:py-32 border-t border-[var(--border)] relative overflow-hidden"
+      className="py-24 sm:py-32 border-t border-[var(--border)] relative overflow-x-clip"
       style={{ background: 'var(--bg-surface)' }}
     >
-      {/* Subtle architectural spotlight */}
+      {/* Subtle ambient glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/3 w-[560px] h-[300px] rounded-full blur-[140px] opacity-10"
@@ -180,33 +184,21 @@ const Projects = ({ projects }: ProjectsProps) => {
                 <button
                   key={category}
                   type="button"
-                  onClick={() => {
-                    playClick();
-                    setSelectedCategory(category);
-                  }}
-                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-mono transition-colors focus-ring ${
+                  onClick={() => handleCategoryChange(category)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all focus-ring border ${
                     isSelected
-                      ? 'text-[var(--accent-on-primary)] font-semibold'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-base)] border border-[var(--border)] hover:border-[var(--border-strong)]'
+                      ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)] border-transparent font-bold shadow-sm'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-base)] border-[var(--border)] hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="work-category-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[var(--accent-primary)]"
-                    />
-                  )}
-                  <span className="relative z-10">
-                    {category} <span className="opacity-70">{count}</span>
-                  </span>
+                  {category} <span className="opacity-75 ml-0.5">{count}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Active Skill Filter Pill (when triggered from Section 03) */}
+        {/* Active Skill Filter Pill */}
         {selectedSkill && (
           <div className="mb-8 flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-[var(--accent-primary)]/35 bg-[var(--accent-soft)] text-xs font-mono text-[var(--accent-primary)]">
             <span>
@@ -230,10 +222,10 @@ const Projects = ({ projects }: ProjectsProps) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* LEFT 5 COLUMNS — Interactive Numbered Project Index */}
             <div className="lg:col-span-5">
-              {/* Mobile horizontal selector pills */}
+              {/* Mobile & Tablet Horizontal Selector Pills */}
               <div className="flex lg:hidden gap-2 overflow-x-auto pb-3 -mx-1 px-1">
                 {filteredProjects.map((project, idx) => {
-                  const isActive = project.id === activeProject.id;
+                  const isActive = String(project.id) === String(activeProject.id);
                   return (
                     <button
                       key={project.id}
@@ -254,7 +246,7 @@ const Projects = ({ projects }: ProjectsProps) => {
               {/* Desktop Interactive Ledger */}
               <div className="hidden lg:block border-t border-b border-[var(--border)] divide-y divide-[var(--border)]">
                 {filteredProjects.map((project, idx) => {
-                  const isActive = project.id === activeProject.id;
+                  const isActive = String(project.id) === String(activeProject.id);
                   const csSlug = getCaseStudySlug(project.title);
 
                   return (
@@ -263,24 +255,15 @@ const Projects = ({ projects }: ProjectsProps) => {
                       type="button"
                       onClick={() => handleSelectProject(project)}
                       onMouseEnter={() => {
-                        playHover();
-                        setActiveProjectId(project.id);
+                        setActiveProjectId(String(project.id));
+                        setStageImageIdx(0);
                       }}
-                      className={`w-full text-left py-4 px-4 -mx-1 rounded-xl transition-all duration-200 flex items-center justify-between gap-4 relative group focus-ring ${
+                      className={`w-full text-left py-4 px-4 rounded-xl transition-all duration-150 flex items-center justify-between gap-4 relative group focus-ring cursor-pointer ${
                         isActive
-                          ? 'bg-[var(--bg-base)] shadow-sm'
-                          : 'hover:bg-[var(--bg-base)]/50'
+                          ? 'bg-[var(--bg-base)] border-l-[3px] border-l-[var(--accent-primary)] shadow-sm'
+                          : 'border-l-[3px] border-l-transparent hover:bg-[var(--bg-base)]/55'
                       }`}
                     >
-                      {/* Glowing active left bar */}
-                      {isActive && (
-                        <motion.span
-                          layoutId="active-project-rail"
-                          transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                          className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-full bg-[var(--accent-primary)]"
-                        />
-                      )}
-
                       <div className="flex items-center gap-4 min-w-0">
                         <span
                           className={`font-mono text-xs flex-shrink-0 transition-colors ${
@@ -328,9 +311,8 @@ const Projects = ({ projects }: ProjectsProps) => {
                 })}
               </div>
 
-              {/* Subtle helper note on desktop */}
               <p className="hidden lg:block font-mono text-[11px] text-[var(--text-muted)] mt-4">
-                Hover or click any project to inspect live preview &amp; specs &rarr;
+                Hover or click any of the {filteredProjects.length} projects to preview live &rarr;
               </p>
             </div>
 
@@ -370,89 +352,81 @@ const Projects = ({ projects }: ProjectsProps) => {
                   </button>
                 </div>
 
-                {/* Live Device-Aware Visual Canvas */}
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${activeProject.id}-${stageImageIdx}`}
-                    initial={{ opacity: 0.25 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0.25 }}
-                    transition={{ duration: 0.2 }}
-                    className="relative aspect-[16/10] w-full overflow-hidden bg-[#080b12] group cursor-pointer"
-                    onClick={() => setModalProject(activeProject)}
-                  >
-                    {activeImageSrc ? (
-                      isMobileShowcase ? (
-                        /* Mobile App Studio Frame — prevents awkward vertical screenshot cropping */
-                        <>
-                          <Image
-                            src={activeImageSrc}
-                            alt=""
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 60vw"
-                            className="object-cover blur-2xl opacity-30 scale-110"
-                          />
-                          <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6">
-                            <div className="relative h-full aspect-[9/19] rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl bg-black">
-                              <Image
-                                src={activeImageSrc}
-                                alt={activeProject.title}
-                                fill
-                                sizes="260px"
-                                className="object-cover"
-                              />
-                            </div>
-                          </div>
-                        </>
-                      ) : (
+                {/* Live Device-Aware Visual Canvas (Instant swap, zero AnimatePresence stall) */}
+                <div
+                  key={`${activeProject.id}-${safeImageIdx}`}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#080b12] group cursor-pointer"
+                  onClick={() => setModalProject(activeProject)}
+                >
+                  {activeImageSrc ? (
+                    isMobileShowcase ? (
+                      <>
                         <Image
                           src={activeImageSrc}
-                          alt={activeProject.title}
+                          alt=""
                           fill
                           sizes="(max-width: 1024px) 100vw, 60vw"
-                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          className="object-cover blur-2xl opacity-30 scale-110"
                         />
-                      )
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center font-mono text-sm text-[var(--text-muted)]">
-                        {activeProject.title}
-                      </div>
-                    )}
-
-                    {/* Multi-screen carousel arrows right on stage */}
-                    {activeImages.length > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setStageImageIdx(
-                              (prev) => (prev - 1 + activeImages.length) % activeImages.length
-                            );
-                          }}
-                          aria-label="Previous screenshot"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/15 text-white inline-flex items-center justify-center transition-colors"
-                        >
-                          <FiChevronLeft className="w-5 h-5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setStageImageIdx((prev) => (prev + 1) % activeImages.length);
-                          }}
-                          aria-label="Next screenshot"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/15 text-white inline-flex items-center justify-center transition-colors"
-                        >
-                          <FiChevronRight className="w-5 h-5" />
-                        </button>
-                        <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md font-mono text-[11px] bg-black/65 backdrop-blur-md text-white border border-white/15">
-                          {stageImageIdx + 1} / {activeImages.length}
-                        </span>
+                        <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6">
+                          <div className="relative h-full aspect-[9/19] rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl bg-black">
+                            <Image
+                              src={activeImageSrc}
+                              alt={activeProject.title}
+                              fill
+                              sizes="260px"
+                              className="object-cover"
+                            />
+                          </div>
+                        </div>
                       </>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
+                    ) : (
+                      <Image
+                        src={activeImageSrc}
+                        alt={activeProject.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 60vw"
+                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    )
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center font-mono text-sm text-[var(--text-muted)]">
+                      {activeProject.title}
+                    </div>
+                  )}
+
+                  {activeImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setStageImageIdx(
+                            (prev) => (prev - 1 + activeImages.length) % activeImages.length
+                          );
+                        }}
+                        aria-label="Previous screenshot"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/15 text-white inline-flex items-center justify-center transition-colors"
+                      >
+                        <FiChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setStageImageIdx((prev) => (prev + 1) % activeImages.length);
+                        }}
+                        aria-label="Next screenshot"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/15 text-white inline-flex items-center justify-center transition-colors"
+                      >
+                        <FiChevronRight className="w-5 h-5" />
+                      </button>
+                      <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md font-mono text-[11px] bg-black/65 backdrop-blur-md text-white border border-white/15">
+                        {safeImageIdx + 1} / {activeImages.length}
+                      </span>
+                    </>
+                  )}
+                </div>
 
                 {/* Project Executive Details & Actions */}
                 <div className="p-6 sm:p-7 space-y-5">
@@ -534,7 +508,7 @@ const Projects = ({ projects }: ProjectsProps) => {
           </div>
         )}
 
-        {/* Bottom Editorial Bridge to Case Studies & GitHub */}
+        {/* Bottom Editorial Bridge */}
         <div className="mt-14 pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
           <Link
             href="/work"

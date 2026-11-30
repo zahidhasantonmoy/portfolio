@@ -1,14 +1,12 @@
 import dynamic from 'next/dynamic';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
+import Projects from '@/components/Projects';
+import SkillSection from '@/components/SkillSection';
 import ScrollProgress from '@/components/ScrollProgress';
 import data from '@/data/data.json';
 import { FilterProvider } from '@/context/FilterContext';
 
-const Projects = dynamic(() => import('@/components/Projects'), { ssr: true });
-const SkillSection = dynamic(() => import('@/components/SkillSection'), {
-  ssr: true,
-});
 const GitHubSection = dynamic(() => import('@/components/GitHubSection'), { ssr: false });
 const Achievements = dynamic(() => import('@/components/Achievements'), { ssr: true });
 const TimelineSection = dynamic(() => import('@/components/TimelineSection'), { ssr: true });
