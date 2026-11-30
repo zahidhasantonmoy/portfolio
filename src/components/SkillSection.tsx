@@ -2,17 +2,26 @@
 
 import SkillsInteractive from './SkillsInteractive';
 
-interface SkillCategory {
+export interface SkillCategory {
   category: string;
   items: string[];
 }
 
-interface SkillSectionProps {
-  skills: SkillCategory[];
+export interface LinkedProjectSummary {
+  id: string;
+  title: string;
+  category: string;
+  images?: string[];
+  technologies?: string[];
 }
 
-const SkillSection = ({ skills }: SkillSectionProps) => {
-  return <SkillsInteractive skills={skills} />;
+interface SkillSectionProps {
+  skills: SkillCategory[];
+  projects?: LinkedProjectSummary[];
+}
+
+const SkillSection = ({ skills, projects = [] }: SkillSectionProps) => {
+  return <SkillsInteractive skills={skills} projects={projects} />;
 };
 
 export default SkillSection;

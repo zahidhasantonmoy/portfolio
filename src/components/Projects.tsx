@@ -117,10 +117,21 @@ const Projects = ({ projects }: ProjectsProps) => {
         : orderedProjects.filter((p) => (p.category || 'General') === selectedCategory);
 
     if (!selectedSkill) return byCat;
-    const matching = byCat.filter((p) =>
-      p.technologies?.some((t) => t.toLowerCase() === selectedSkill.toLowerCase())
-    );
-    return matching.length > 0 ? matching : byCat;
+    const target = selectedSkill.toLowerCase().trim();
+    const matchesSkill = (p: Project) => {
+      const techs = (p.technologies || []).map((t) => t.toLowerCase().trim());
+      if (techs.includes(target)) return true;
+      if (target === 'sql' && techs.some((t) => t.includes('sql'))) return true;
+      if (target === 'java' && techs.some((t) => t.includes('java') && !t.includes('javascript'))) {
+        return true;
+      }
+      return false;
+    };
+
+    const matchingInCat = byCat.filter(matchesSkill);
+    if (matchingInCat.length > 0) return matchingInCat;
+    const matchingAll = orderedProjects.filter(matchesSkill);
+    return matchingAll.length > 0 ? matchingAll : byCat;
   }, [orderedProjects, selectedCategory, selectedSkill]);
 
   const activeProject = useMemo(() => {

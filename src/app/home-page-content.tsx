@@ -89,14 +89,14 @@ export default function HomePageContent({
         {/* 02 — Selected Projects Showcase */}
         <Projects projects={mappedProjects} />
 
-        {/* 03 — Capabilities & Tech Stack Ledger */}
+        {/* 03 — Capabilities & Tech Stack Matrix */}
         <section
           id="skills"
-          className="py-20 sm:py-28 border-t border-[var(--border)]"
+          className="py-24 sm:py-32 border-t border-[var(--border)] overflow-x-clip"
           style={{ background: 'var(--bg-base)' }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <SkillSection skills={mappedSkills} />
+            <SkillSection skills={mappedSkills} projects={mappedProjects} />
           </div>
         </section>
 
