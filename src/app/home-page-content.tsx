@@ -3,11 +3,11 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Projects from '@/components/Projects';
 import SkillSection from '@/components/SkillSection';
+import GitHubSection from '@/components/GitHubSection';
 import ScrollProgress from '@/components/ScrollProgress';
 import data from '@/data/data.json';
 import { FilterProvider } from '@/context/FilterContext';
 
-const GitHubSection = dynamic(() => import('@/components/GitHubSection'), { ssr: false });
 const Achievements = dynamic(() => import('@/components/Achievements'), { ssr: true });
 const TimelineSection = dynamic(() => import('@/components/TimelineSection'), { ssr: true });
 const Contact = dynamic(() => import('@/components/Contact'), { ssr: true });
