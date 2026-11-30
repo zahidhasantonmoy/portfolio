@@ -5,11 +5,11 @@ import Projects from '@/components/Projects';
 import SkillSection from '@/components/SkillSection';
 import GitHubSection from '@/components/GitHubSection';
 import Achievements from '@/components/Achievements';
+import TimelineSection from '@/components/TimelineSection';
 import ScrollProgress from '@/components/ScrollProgress';
 import data from '@/data/data.json';
 import { FilterProvider } from '@/context/FilterContext';
 
-const TimelineSection = dynamic(() => import('@/components/TimelineSection'), { ssr: true });
 const Contact = dynamic(() => import('@/components/Contact'), { ssr: true });
 const ReviewForm = dynamic(() => import('@/components/ReviewForm'), { ssr: false });
 
