@@ -1,13 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import {
-  FaArrowRight,
-  FaCheckCircle,
-  FaEnvelope,
-  FaGithub,
-  FaLinkedin,
-  FaLanguage,
-} from "react-icons/fa";
+  FiArrowRight,
+  FiArrowUpRight,
+  FiCheckCircle,
+  FiClock,
+  FiGlobe,
+  FiMail,
+  FiMapPin,
+} from "react-icons/fi";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import {
   servicesBilingual,
   processBilingual,
@@ -102,190 +104,305 @@ export default function ServicesView({ lang }: ServicesViewProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <main className="min-h-screen" style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}>
-        {/* ── Hero ── */}
-        <section className="relative overflow-hidden pt-28 pb-20 px-4">
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full blur-[120px] opacity-15" style={{ background: 'var(--accent-primary)' }} />
-            <div className="absolute -top-20 right-0 w-[400px] h-[400px] rounded-full blur-[100px] opacity-15" style={{ background: 'var(--accent-secondary)' }} />
-          </div>
-          <div className="relative z-10 max-w-4xl mx-auto text-center">
-            {/* Language Switcher Link (Crawlable SSR link) */}
-            <Link
-              href={tx.switchHref}
-              id="lang-switch-btn"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all mb-5 shadow-sm hover:border-blue-500"
-              style={{
-                background: "var(--bg-surface)",
-                border: "1px solid var(--border)",
-                color: "var(--text-secondary)",
-              }}
-              title={isBn ? "Switch to English" : "বাংলা সংস্করণে যান"}
-            >
-              <FaLanguage className="text-sm" /> {tx.switchLang}
-            </Link>
 
-            {/* Availability Badge */}
-            <div
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-semibold mb-6 shadow-sm border"
-              style={{
-                background: "rgba(34, 197, 94, 0.1)",
-                borderColor: "rgba(34, 197, 94, 0.3)",
-                color: "var(--success)",
-              }}
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-              {tx.badge}
-            </div>
+      <main
+        className="min-h-screen relative overflow-x-clip"
+        style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+      >
+        {/* ═════════════════════════════════════════════════════════════════
+            00 — ARCHITECTURAL SERVICES MASTHEAD
+           ═════════════════════════════════════════════════════════════════ */}
+        <section className="relative pt-28 sm:pt-32 pb-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/4 w-[560px] h-[300px] rounded-full blur-[150px] opacity-12"
+            style={{
+              background: "radial-gradient(circle, var(--accent-primary), transparent 70%)",
+            }}
+          />
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6" style={{ color: "var(--text-primary)" }}>
-              {tx.h1a}{" "}
-              <span className="gradient-text">
-                {tx.h1b}
-              </span>
-            </h1>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left 8 Columns — Core Value Prop */}
+              <div className="lg:col-span-8 space-y-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="section-eyebrow">
+                    {isBn ? "ইঞ্জিনিয়ারিং সার্ভিসেস" : "Engineering Services"}
+                  </span>
+                  <span className="h-px w-10 bg-[var(--border-strong)]" />
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[11px] font-semibold border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>{tx.badge}</span>
+                  </span>
+                </div>
 
-            <p className="text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10" style={{ color: "var(--text-secondary)" }}>
-              {tx.heroDesc}
-            </p>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-[1.06]">
+                  {tx.h1a} <span className="gradient-text">{tx.h1b}</span>
+                </h1>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-              {techStack.map(({ icon: Icon, label }) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono border shadow-sm"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-secondary)",
-                  }}
-                >
-                  <Icon className="text-sm text-blue-500" />
-                  {label}
-                </span>
-              ))}
-            </div>
+                <p className="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)] max-w-2xl">
+                  {tx.heroDesc}
+                </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="#contact-form"
-                id="hire-me-primary-cta"
-                className="btn-primary inline-flex items-center gap-2.5 px-8 py-4 rounded-xl text-base group"
-              >
-                <FaEnvelope className="text-sm" />
-                <span>{tx.ctaPrimary}</span>
-                <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
-              </a>
-              <Link
-                href="/#projects"
-                id="view-projects-btn"
-                className="btn-ghost inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm"
-              >
-                {tx.ctaProjects}
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Services Grid ── */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 gradient-text">
-              {tx.servicesH2}
-            </h2>
-            <p className="max-w-xl mx-auto text-base" style={{ color: "var(--text-secondary)" }}>
-              {tx.servicesDesc}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {servicesBilingual.map((svc) => {
-              const Icon = svc.icon;
-              const d = svc[lang];
-              return (
-                <article
-                  key={d.title}
-                  className="relative rounded-3xl border p-8 shadow-sm transition-all duration-300 group backdrop-blur-sm hover:border-blue-500/50 hover:shadow-glow-sm"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border)",
-                  }}
-                >
-                  <div
-                    className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 shadow-sm group-hover:scale-110 transition-transform duration-300 border"
-                    style={{
-                      background: "var(--bg-base)",
-                      borderColor: "var(--border)",
-                    }}
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href="#contact-form"
+                    id="hire-me-primary-cta"
+                    className="btn-primary px-6 py-3.5 text-sm"
                   >
-                    <Icon className={`text-xl ${svc.iconColor}`} />
+                    <FiMail className="w-4 h-4" aria-hidden="true" />
+                    <span>{tx.ctaPrimary}</span>
+                    <FiArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+
+                  <Link
+                    href="/#projects"
+                    id="view-projects-btn"
+                    className="btn-ghost px-5 py-3.5 text-sm"
+                  >
+                    <span>{tx.ctaProjects}</span>
+                    <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+
+                  <Link
+                    href={tx.switchHref}
+                    id="lang-switch-btn"
+                    className="btn-ghost px-4 py-3.5 text-xs font-mono"
+                    title={isBn ? "Switch to English" : "বাংলা সংস্করণে যান"}
+                  >
+                    <FiGlobe className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                    <span>{tx.switchLang}</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right 4 Columns — Compact Delivery & Tech Dossier */}
+              <div className="lg:col-span-4">
+                <div
+                  className="rounded-3xl border border-[var(--border-strong)] p-6 shadow-card space-y-5"
+                  style={{ background: "var(--bg-surface)" }}
+                >
+                  <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                      {isBn ? "প্রোডাকশন স্ট্যাক" : "Production Stack"}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-primary)] font-semibold">
+                      <FiClock className="w-3 h-3" aria-hidden="true" />
+                      <span>&lt; 24h Reply</span>
+                    </span>
                   </div>
-                  <h3 className="text-xl font-extrabold mb-1" style={{ color: "var(--text-primary)" }}>
-                    {d.title}
-                  </h3>
-                  <p className="text-xs font-medium mb-4 font-mono" style={{ color: "var(--accent-secondary)" }}>
-                    {d.subtitle}
-                  </p>
-                  <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--text-secondary)" }}>
-                    {d.description}
-                  </p>
-                  <ul className="space-y-2">
-                    {d.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm"
-                        style={{ color: "var(--text-primary)" }}
+
+                  <div className="flex flex-wrap gap-2">
+                    {techStack.map(({ icon: Icon, label }) => (
+                      <span
+                        key={label}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs border border-[var(--border)] text-[var(--text-primary)]"
+                        style={{ background: "var(--bg-base)" }}
                       >
-                        <FaCheckCircle className="flex-shrink-0 mt-0.5 text-xs text-blue-500" />
-                        <span>{item}</span>
-                      </li>
+                        <Icon className="text-sm text-[var(--accent-primary)]" aria-hidden="true" />
+                        <span>{label}</span>
+                      </span>
                     ))}
-                  </ul>
-                </article>
-              );
-            })}
+                  </div>
+
+                  <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <FiMapPin className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                      <span>Dhaka · Remote Worldwide</span>
+                    </span>
+                    <Link
+                      href={isBn ? "/bn/work" : "/work"}
+                      className="text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>{isBn ? "কেস স্টাডি" : "Work"}</span>
+                      <FiArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ── Process ── */}
+        {/* ═════════════════════════════════════════════════════════════════
+            01 — CORE CAPABILITIES & DELIVERABLES GRID (2x2)
+           ═════════════════════════════════════════════════════════════════ */}
         <section
-          className="border-y py-16 px-4"
-          style={{
-            background: "var(--bg-surface)",
-            borderColor: "var(--border)",
-          }}
+          className="py-20 sm:py-24 border-t border-[var(--border)]"
+          style={{ background: "var(--bg-surface)" }}
         >
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 gradient-text">
-                {tx.processH2}
-              </h2>
-              <p className="max-w-lg mx-auto text-base" style={{ color: "var(--text-secondary)" }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border)] mb-10">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="section-eyebrow">
+                    {isBn ? "০১ / সার্ভিসসমূহ" : "01 / Offerings"}
+                  </span>
+                  <span className="h-px w-12 bg-[var(--border-strong)]" />
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+                  {tx.servicesH2}
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md">
+                {tx.servicesDesc}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {servicesBilingual.map((svc, idx) => {
+                const Icon = svc.icon;
+                const d = svc[lang];
+                const isSecondary = idx % 2 === 1;
+
+                return (
+                  <article
+                    key={d.title}
+                    className="relative rounded-3xl border border-[var(--border)] hover:border-[var(--accent-primary)]/45 p-7 sm:p-8 shadow-card transition-all duration-200 flex flex-col justify-between gap-6 overflow-hidden"
+                    style={{ background: "var(--bg-base)" }}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full blur-[90px] opacity-[0.1]"
+                      style={{
+                        background: isSecondary
+                          ? "radial-gradient(circle, var(--accent-secondary), transparent 70%)"
+                          : "radial-gradient(circle, var(--accent-primary), transparent 70%)",
+                      }}
+                    />
+
+                    <div className="relative z-10 space-y-5">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="space-y-1.5">
+                          <span
+                            className="font-mono text-[11px] font-bold tracking-wider"
+                            style={{
+                              color: isSecondary
+                                ? "var(--accent-secondary)"
+                                : "var(--accent-primary)",
+                            }}
+                          >
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                            {d.title}
+                          </h3>
+                          <p
+                            className="font-mono text-xs font-medium"
+                            style={{
+                              color: isSecondary
+                                ? "var(--accent-secondary)"
+                                : "var(--accent-primary)",
+                            }}
+                          >
+                            {d.subtitle}
+                          </p>
+                        </div>
+
+                        <div
+                          className="w-11 h-11 rounded-2xl border flex items-center justify-center flex-shrink-0"
+                          style={{
+                            background: isSecondary
+                              ? "var(--accent-secondary-soft)"
+                              : "var(--accent-soft)",
+                            borderColor: isSecondary
+                              ? "color-mix(in srgb, var(--accent-secondary) 28%, transparent)"
+                              : "color-mix(in srgb, var(--accent-primary) 28%, transparent)",
+                            color: isSecondary
+                              ? "var(--accent-secondary)"
+                              : "var(--accent-primary)",
+                          }}
+                        >
+                          <Icon className="text-lg" aria-hidden="true" />
+                        </div>
+                      </div>
+
+                      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {d.description}
+                      </p>
+
+                      <ul className="space-y-2.5 pt-2">
+                        {d.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]"
+                          >
+                            <FiCheckCircle
+                              className="w-4 h-4 flex-shrink-0 mt-0.5 text-[var(--accent-primary)]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="relative z-10 pt-4 border-t border-[var(--border)]">
+                      <a
+                        href="#contact-form"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+                      >
+                        <span>
+                          {isBn ? "এই সার্ভিস নিয়ে কথা বলুন" : "Discuss this scope"}
+                        </span>
+                        <FiArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ═════════════════════════════════════════════════════════════════
+            02 — 4-STEP ENGINEERING PROCESS RAIL
+           ═════════════════════════════════════════════════════════════════ */}
+        <section
+          className="py-20 sm:py-24 border-t border-[var(--border)]"
+          style={{ background: "var(--bg-base)" }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border)] mb-10">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="section-eyebrow">
+                    {isBn ? "০২ / কাজের প্রক্রিয়া" : "02 / Workflow"}
+                  </span>
+                  <span className="h-px w-12 bg-[var(--border-strong)]" />
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+                  {tx.processH2}
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md">
                 {tx.processDesc}
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {processBilingual.map((step) => {
                 const d = step[lang];
                 return (
-                  <div key={step.step} className="text-center">
-                    <div
-                      className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg"
-                      style={{
-                        background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
-                        boxShadow: "0 8px 24px var(--glow-primary)",
-                      }}
-                    >
-                      <span className="text-white font-extrabold text-lg">{step.step}</span>
+                  <div
+                    key={step.step}
+                    className="rounded-3xl border border-[var(--border)] p-6 shadow-card flex flex-col justify-between gap-4"
+                    style={{ background: "var(--bg-surface)" }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl font-mono text-sm font-bold bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-primary)]/25">
+                        {step.step}
+                      </span>
+                      <span className="h-px flex-1 bg-[var(--border)] ml-2" />
                     </div>
-                    <h3 className="font-bold text-base mb-2" style={{ color: "var(--text-primary)" }}>
-                      {d.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                      {d.desc}
-                    </p>
+                    <div className="space-y-2">
+                      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                        {d.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {d.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
@@ -293,123 +410,184 @@ export default function ServicesView({ lang }: ServicesViewProps) {
           </div>
         </section>
 
-        {/* ── Pricing ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 gradient-text">
-            {tx.pricingH2}
-          </h2>
-          <p className="leading-relaxed mb-8 max-w-xl mx-auto text-base" style={{ color: "var(--text-secondary)" }}>
-            {tx.pricingDesc}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-            {tx.pricingTiers.map((tier) => (
-              <div
-                key={tier.label}
-                className="p-6 rounded-2xl text-left border shadow-sm transition-all hover:border-blue-500/50"
-                style={{
-                  background: "var(--bg-surface)",
-                  borderColor: "var(--border)",
-                }}
-              >
-                <p className="font-bold text-sm mb-2" style={{ color: "var(--text-primary)" }}>{tier.label}</p>
-                <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                  {tier.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-          <a
-            href="#contact-form"
-            id="pricing-contact-cta"
-            className="btn-primary inline-flex items-center gap-2.5 px-8 py-4 rounded-xl text-base group"
-          >
-            <FaEnvelope className="text-sm" />
-            <span>{tx.pricingBtn}</span>
-            <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
-          </a>
-        </section>
-
-        {/* ── Embedded Contact Form ── */}
-        <section id="contact-form" className="max-w-2xl mx-auto px-4 sm:px-6 pb-20">
-          <div className="glass-card rounded-3xl p-8 sm:p-10 border border-border shadow-xl">
-            <div className="mb-6">
-              <h2 className="text-2xl font-extrabold mb-1 gradient-text">
-                {tx.formH2}
-              </h2>
-              <p className="text-sm" style={{ color: "var(--text-secondary)" }}>{tx.formDesc}</p>
-            </div>
-            <MiniContactForm lang={lang} tx={tx} />
-            <p className="mt-5 text-center text-xs" style={{ color: "var(--text-secondary)" }}>
-              {tx.emailLabel}{" "}
-              <a
-                href="mailto:zahidhasantonmoy.dev@gmail.com"
-                id="mailto-fallback"
-                className="font-medium hover:underline"
-                style={{ color: "var(--accent-primary)" }}
-              >
-                zahidhasantonmoy.dev@gmail.com
-              </a>
-            </p>
-          </div>
-        </section>
-
-        {/* ── Bottom Banner ── */}
+        {/* ═════════════════════════════════════════════════════════════════
+            03 — ENGAGEMENT & PRICING MODELS
+           ═════════════════════════════════════════════════════════════════ */}
         <section
-          className="relative overflow-hidden py-16 px-4 border-t"
-          style={{
-            background: "linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-base) 100%)",
-            borderColor: "var(--border)",
-          }}
+          className="py-20 sm:py-24 border-t border-[var(--border)]"
+          style={{ background: "var(--bg-surface)" }}
         >
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute top-0 left-1/4 w-64 h-64 rounded-full blur-3xl opacity-10" style={{ background: "var(--accent-primary)" }} />
-            <div className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full blur-3xl opacity-10" style={{ background: "var(--accent-secondary)" }} />
-          </div>
-          <div className="relative z-10 max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 gradient-text">
-              {tx.bannerH2}
-            </h2>
-            <p className="text-base leading-relaxed mb-8 max-w-xl mx-auto" style={{ color: "var(--text-secondary)" }}>
-              {tx.bannerDesc}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border)] mb-10">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="section-eyebrow">
+                    {isBn ? "০৩ / এনগেজমেন্ট মডেল" : "03 / Engagement Models"}
+                  </span>
+                  <span className="h-px w-12 bg-[var(--border-strong)]" />
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+                  {tx.pricingH2}
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md">
+                {tx.pricingDesc}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+              {tx.pricingTiers.map((tier, idx) => (
+                <div
+                  key={tier.label}
+                  className="rounded-3xl border border-[var(--border)] hover:border-[var(--accent-primary)]/45 p-7 shadow-card transition-all flex flex-col justify-between gap-5"
+                  style={{ background: "var(--bg-base)" }}
+                >
+                  <div className="space-y-3">
+                    <span className="font-mono text-xs font-bold text-[var(--accent-primary)]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                      {tier.label}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {tier.desc}
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[var(--border)]">
+                    <a
+                      href="#contact-form"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                    >
+                      <span>{tx.pricingBtn}</span>
+                      <FiArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-start">
               <a
                 href="#contact-form"
-                id="bottom-hire-cta"
-                className="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm"
+                id="pricing-contact-cta"
+                className="btn-primary px-6 py-3.5 text-sm"
               >
-                <FaEnvelope />
-                {tx.ctaPrimary}
+                <FiMail className="w-4 h-4" aria-hidden="true" />
+                <span>{tx.pricingBtn}</span>
+                <FiArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://github.com/zahidhasantonmoy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="p-3 rounded-xl border transition-all hover:scale-110 hover:border-blue-500 hover:text-blue-500"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-secondary)",
-                  }}
+            </div>
+          </div>
+        </section>
+
+        {/* ═════════════════════════════════════════════════════════════════
+            04 — PROJECT BRIEF & DIRECT INQUIRY STUDIO
+           ═════════════════════════════════════════════════════════════════ */}
+        <section
+          id="contact-form"
+          className="py-20 sm:py-28 border-t border-[var(--border)]"
+          style={{ background: "var(--bg-base)" }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              {/* Left 5 Columns — Direct Pitch & Channels */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="space-y-3">
+                  <span className="section-eyebrow">
+                    {isBn ? "০৪ / প্রজেক্ট শুরু করুন" : "04 / Start a Project"}
+                  </span>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+                    {tx.bannerH2}
+                  </h2>
+                  <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+                    {tx.bannerDesc}
+                  </p>
+                </div>
+
+                {/* Direct Contact Dossier */}
+                <div
+                  className="rounded-3xl border border-[var(--border-strong)] p-6 shadow-card space-y-5"
+                  style={{ background: "var(--bg-surface)" }}
                 >
-                  <FaGithub size={18} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/zahidhasantonmoy/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="p-3 rounded-xl border transition-all hover:scale-110 hover:border-blue-500 hover:text-blue-500"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-secondary)",
-                  }}
+                  <div className="flex items-center gap-3.5 pb-4 border-b border-[var(--border)]">
+                    <div className="w-12 h-12 rounded-2xl overflow-hidden border border-[var(--border-strong)] flex-shrink-0">
+                      <img
+                        src="/images/portrait-cafe.jpg"
+                        alt="Zahid Hasan Tonmoy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display text-base font-bold text-[var(--text-primary)] truncate">
+                        Zahid Hasan Tonmoy
+                      </p>
+                      <p className="font-mono text-[11px] text-[var(--text-secondary)] truncate">
+                        MERN · Next.js · AI Agent Developer
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 text-xs sm:text-sm">
+                    <p className="text-[var(--text-secondary)]">
+                      {tx.emailLabel}{" "}
+                      <a
+                        href="mailto:zahidhasantonmoy.dev@gmail.com"
+                        id="mailto-fallback"
+                        className="font-mono font-semibold text-[var(--accent-primary)] hover:underline break-all"
+                      >
+                        zahidhasantonmoy.dev@gmail.com
+                      </a>
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-2">
+                      <a
+                        href="https://wa.me/8801850077786"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-ghost px-3.5 py-2 text-xs font-mono"
+                      >
+                        <FaWhatsapp className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
+                        <span>WhatsApp</span>
+                      </a>
+                      <a
+                        href="https://github.com/zahidhasantonmoy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                        className="w-9 h-9 rounded-xl border border-[var(--border)] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                        style={{ background: "var(--bg-base)" }}
+                      >
+                        <FaGithub size={16} aria-hidden="true" />
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/zahidhasantonmoy/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                        className="w-9 h-9 rounded-xl border border-[var(--border)] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                        style={{ background: "var(--bg-base)" }}
+                      >
+                        <FaLinkedin size={16} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right 7 Columns — Interactive Brief Form */}
+              <div className="lg:col-span-7">
+                <div
+                  className="rounded-3xl border border-[var(--border-strong)] p-6 sm:p-9 shadow-card"
+                  style={{ background: "var(--bg-surface)" }}
                 >
-                  <FaLinkedin size={18} />
-                </a>
+                  <div className="mb-6 pb-5 border-b border-[var(--border)]">
+                    <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                      {tx.formH2}
+                    </h3>
+                    <p className="text-sm text-[var(--text-secondary)] mt-1">{tx.formDesc}</p>
+                  </div>
+                  <MiniContactForm lang={lang} tx={tx} />
+                </div>
               </div>
             </div>
           </div>
