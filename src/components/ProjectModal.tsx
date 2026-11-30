@@ -2,9 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { FiX, FiGithub, FiArrowUpRight, FiFileText, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+
+function getSafeImageUrl(src?: string): string {
+  if (!src) return '';
+  if (/^https?:\/\//i.test(src) || src.startsWith('data:')) return src;
+  return encodeURI(src);
+}
 
 const CASE_STUDY_MAP: Record<string, string> = {
   jerseyvault: 'jerseyvault',
@@ -107,13 +112,13 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
         {/* Interactive Cinema Gallery */}
         {activeImg && (
           <div className="p-5 sm:p-7 pb-0 space-y-3">
-            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-base)]">
-              <Image
-                src={activeImg}
+            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-black/90">
+              <img
+                src={getSafeImageUrl(activeImg)}
                 alt={`${project.title} screenshot ${activeImageIdx + 1}`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 860px"
-                className="object-contain bg-black/90"
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-contain"
               />
 
               {images.length > 1 && (
@@ -155,7 +160,13 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
                         : 'border-[var(--border)] opacity-65 hover:opacity-100'
                     }`}
                   >
-                    <Image src={img} alt="" fill sizes="64px" className="object-cover" />
+                    <img
+                      src={getSafeImageUrl(img)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
                   </button>
                 ))}
               </div>

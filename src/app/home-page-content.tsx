@@ -48,11 +48,17 @@ export default function HomePageContent({
             }
           }
 
+          const dbImg = typeof p.image_url === 'string' ? p.image_url.trim() : '';
+          const fallbackImages = matching?.images || [];
+          const mergedImages = dbImg
+            ? [dbImg, ...fallbackImages.filter((img: string) => img !== dbImg)]
+            : fallbackImages;
+
           return {
             id: p.id,
             title: p.title,
             description: p.description,
-            images: p.image_url ? [p.image_url] : matching?.images || [],
+            images: mergedImages,
             githubUrl: p.github_url || matching?.githubUrl || '',
             liveUrl: p.live_url || matching?.liveUrl || '',
             category,

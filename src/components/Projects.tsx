@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { AnimatePresence } from 'framer-motion';
 import {
   FiArrowUpRight,
@@ -70,6 +69,17 @@ function getDisplayHost(url?: string): string {
   } catch {
     return url;
   }
+}
+
+function getSafeImageUrl(src?: string): string {
+  if (!src) return '';
+  if (/^https?:\/\//i.test(src) || src.startsWith('data:')) return src;
+  return encodeURI(src);
+}
+
+function usesTopCrop(src?: string): boolean {
+  if (!src) return false;
+  return /halarnati|offenseorbit|website_app/i.test(src);
 }
 
 const Projects = ({ projects }: ProjectsProps) => {
@@ -248,6 +258,7 @@ const Projects = ({ projects }: ProjectsProps) => {
                 {filteredProjects.map((project, idx) => {
                   const isActive = String(project.id) === String(activeProject.id);
                   const csSlug = getCaseStudySlug(project.title);
+                  const thumbUrl = getSafeImageUrl(project.images?.[0]);
 
                   return (
                     <button
@@ -262,30 +273,56 @@ const Projects = ({ projects }: ProjectsProps) => {
                         color: 'var(--text-primary)',
                         background: isActive ? 'var(--bg-base)' : 'transparent',
                       }}
-                      className={`w-full text-left py-4 px-4 rounded-xl transition-all duration-150 flex items-center justify-between gap-4 relative group focus-ring cursor-pointer ${
+                      className={`w-full text-left py-3 px-3.5 rounded-xl transition-all duration-150 flex items-center justify-between gap-3.5 relative group focus-ring cursor-pointer ${
                         isActive
                           ? 'border border-[var(--accent-primary)]/40 border-l-[3px] border-l-[var(--accent-primary)] shadow-sm'
                           : 'border border-transparent border-l-[3px] border-l-transparent hover:bg-[var(--bg-base)]/70'
                       }`}
                     >
-                      <div className="flex items-center gap-4 min-w-0">
+                      <div className="flex items-center gap-3 min-w-0">
                         <span
                           style={{
                             color: isActive ? 'var(--accent-primary)' : 'var(--text-muted)',
                           }}
-                          className="font-mono text-xs flex-shrink-0 font-semibold"
+                          className="font-mono text-xs flex-shrink-0 font-semibold w-5"
                         >
                           {String(idx + 1).padStart(2, '0')}
                         </span>
+
+                        {/* Live Project Thumbnail (also pre-caches full image for instant stage swap) */}
+                        <div
+                          className={`relative w-14 h-10 rounded-lg overflow-hidden flex-shrink-0 border transition-all ${
+                            isActive
+                              ? 'border-[var(--accent-primary)]/60 shadow-sm'
+                              : 'border-[var(--border)] opacity-85 group-hover:opacity-100'
+                          }`}
+                          style={{ background: 'var(--bg-surface-elevated)' }}
+                        >
+                          {thumbUrl ? (
+                            <img
+                              src={thumbUrl}
+                              alt={`${project.title} preview`}
+                              loading="eager"
+                              decoding="async"
+                              className={`w-full h-full object-cover ${
+                                usesTopCrop(project.images?.[0]) ? 'object-top' : 'object-center'
+                              }`}
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center font-mono text-[9px] text-[var(--text-muted)]">
+                              {project.title.slice(0, 2).toUpperCase()}
+                            </div>
+                          )}
+                        </div>
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <h3
                               style={{
                                 color: 'var(--text-primary)',
-                                opacity: isActive ? 1 : 0.85,
+                                opacity: isActive ? 1 : 0.88,
                               }}
-                              className="font-display text-base font-bold truncate transition-opacity group-hover:opacity-100"
+                              className="font-display text-[15px] font-bold truncate transition-opacity group-hover:opacity-100"
                             >
                               {project.title}
                             </h3>
@@ -361,41 +398,43 @@ const Projects = ({ projects }: ProjectsProps) => {
                   </button>
                 </div>
 
-                {/* Live Device-Aware Visual Canvas (Instant swap, zero AnimatePresence stall) */}
+                {/* Live Device-Aware Visual Canvas (Direct encoded URL for instant 0ms swap) */}
                 <div
-                  key={`${activeProject.id}-${safeImageIdx}`}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#080b12] group cursor-pointer"
+                  className="relative aspect-[16/10] w-full overflow-hidden group cursor-pointer"
+                  style={{ background: 'var(--bg-surface-elevated)' }}
                   onClick={() => setModalProject(activeProject)}
                 >
                   {activeImageSrc ? (
                     isMobileShowcase ? (
                       <>
-                        <Image
-                          src={activeImageSrc}
+                        <img
+                          src={getSafeImageUrl(activeImageSrc)}
                           alt=""
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 60vw"
-                          className="object-cover blur-2xl opacity-30 scale-110"
+                          aria-hidden="true"
+                          decoding="async"
+                          className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6">
-                          <div className="relative h-full aspect-[9/19] rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl bg-black">
-                            <Image
-                              src={activeImageSrc}
+                        <div className="absolute inset-0 bg-black/35 flex items-center justify-center p-4 sm:p-6">
+                          <div className="relative h-full aspect-[9/19] rounded-2xl overflow-hidden border-2 border-white/25 shadow-2xl bg-black">
+                            <img
+                              src={getSafeImageUrl(activeImageSrc)}
                               alt={activeProject.title}
-                              fill
-                              sizes="260px"
-                              className="object-cover"
+                              loading="eager"
+                              decoding="async"
+                              className="w-full h-full object-cover object-top"
                             />
                           </div>
                         </div>
                       </>
                     ) : (
-                      <Image
-                        src={activeImageSrc}
+                      <img
+                        src={getSafeImageUrl(activeImageSrc)}
                         alt={activeProject.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 60vw"
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        loading="eager"
+                        decoding="async"
+                        className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
+                          usesTopCrop(activeImageSrc) ? 'object-top' : 'object-center'
+                        }`}
                       />
                     )
                   ) : (
