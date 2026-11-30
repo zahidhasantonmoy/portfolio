@@ -1,17 +1,18 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FiArrowLeft, FiCalendar } from "react-icons/fi";
 import { getJournalEntryByDate } from "@/lib/blog";
 import ArticleContent from "@/components/blog/ArticleContent";
 import type { LogMood } from "@/types/blog";
 
-export const revalidate = 60; // ISR — 60 seconds
+export const revalidate = 60;
 
-const MOOD_CONFIG: Record<LogMood, { emoji: string; label: string }> = {
-  productive: { emoji: "🚀", label: "Productive day" },
-  learning: { emoji: "📚", label: "Learning mode" },
-  breakthrough: { emoji: "💡", label: "Breakthrough!" },
-  stuck: { emoji: "😤", label: "Hit a wall" },
+const MOOD_CONFIG: Record<LogMood, { label: string }> = {
+  productive: { label: "Productive Day" },
+  learning: { label: "Learning Mode" },
+  breakthrough: { label: "Breakthrough" },
+  stuck: { label: "Debugging Wall" },
 };
 
 export async function generateMetadata({
@@ -69,14 +70,13 @@ export default async function JournalEntryPage({
   if (!entry) notFound();
 
   const mood = MOOD_CONFIG[entry.mood] ?? MOOD_CONFIG.learning;
-  const displayDate = new Date(entry.log_date).toLocaleDateString("en-BD", {
+  const displayDate = new Date(entry.log_date).toLocaleDateString("en-US", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
   });
 
-  // JSON-LD Article schema
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -101,81 +101,110 @@ export default async function JournalEntryPage({
   };
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main
+      className="min-h-screen pt-28 sm:pt-32 pb-24"
+      style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+
+      <article className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-          <Link href="/" className="hover:text-gray-700 dark:hover:text-gray-300">Home</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)] mb-8"
+        >
+          <Link href="/" className="hover:text-[var(--accent-primary)] transition-colors">
+            Home
+          </Link>
           <span>/</span>
-          <Link href="/journal" className="hover:text-gray-700 dark:hover:text-gray-300">Journal</Link>
+          <Link href="/journal" className="hover:text-[var(--accent-primary)] transition-colors">
+            Dev Journal
+          </Link>
           <span>/</span>
-          <span className="text-gray-800 dark:text-gray-200">{date}</span>
+          <span className="text-[var(--text-primary)] font-semibold">{date}</span>
         </nav>
 
-        {/* Header */}
-        <div className="mb-8 pb-8 border-b border-gray-200 dark:border-gray-700">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-3xl">{mood.emoji}</span>
-            <span className="text-sm text-gray-500">{mood.label}</span>
-            <span className="text-gray-300 dark:text-gray-600">·</span>
-            <span className="text-sm text-gray-500">{displayDate}</span>
+        {/* Masthead */}
+        <header className="mb-10 pb-8 border-b border-[var(--border)]">
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+              {mood.label}
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+              <FiCalendar className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{displayDate}</span>
+            </span>
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.12] mb-5">
             {entry.title}
           </h1>
 
-          {/* Tech stack */}
           {entry.tech_stack && entry.tech_stack.length > 0 && (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {entry.tech_stack.map((tech) => (
                 <span
                   key={tech}
-                  className="text-sm px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium"
+                  className="font-mono text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--text-secondary)]"
+                  style={{ background: "var(--bg-surface)" }}
                 >
                   {tech}
                 </span>
               ))}
             </div>
           )}
+        </header>
+
+        {/* Bilingual indicator */}
+        {entry.content_bn && (
+          <div className="flex flex-wrap gap-2 mb-6 font-mono text-[11px]">
+            <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold">
+              English Edition
+            </span>
+            <span
+              className="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--text-secondary)]"
+              style={{ background: "var(--bg-surface)" }}
+            >
+              বাংলা অনুবাদ নিচে দেওয়া আছে
+            </span>
+          </div>
+        )}
+
+        {/* English Log Body */}
+        <div
+          className="rounded-3xl border border-[var(--border)] p-6 sm:p-9 shadow-card"
+          style={{ background: "var(--bg-surface)" }}
+        >
+          <ArticleContent content={entry.content_en ?? ""} />
         </div>
 
-        {/* Content — show Bengali toggle if available */}
+        {/* Bangla Log Body */}
         {entry.content_bn && (
-          <div className="flex gap-2 mb-6">
-            <span className="text-xs px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
-              🇬🇧 English
-            </span>
-            <span className="text-xs px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500">
-              🇧🇩 বাংলা (below)
-            </span>
-          </div>
-        )}
-
-        <ArticleContent content={entry.content_en ?? ""} />
-
-        {/* Bangla content section */}
-        {entry.content_bn && (
-          <div className="mt-12 pt-8 border-t border-dashed border-gray-200 dark:border-gray-700">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="text-lg">🇧🇩</span>
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">বাংলায় পড়ুন</h2>
+          <section
+            className="mt-10 rounded-3xl border border-[var(--border)] p-6 sm:p-9 shadow-card"
+            style={{ background: "var(--bg-surface)" }}
+          >
+            <div className="pb-4 mb-6 border-b border-[var(--border)]">
+              <span className="section-eyebrow mb-1.5">বাংলা সংস্করণ</span>
+              <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                বাংলায় পড়ুন
+              </h2>
             </div>
             <ArticleContent content={entry.content_bn} />
-          </div>
+          </section>
         )}
 
-        {/* Navigation */}
-        <div className="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700">
+        {/* Footer Back Link */}
+        <div className="mt-12 pt-6 border-t border-[var(--border)]">
           <Link
             href="/journal"
-            className="inline-flex items-center gap-2 text-sm text-indigo-500 hover:text-indigo-400 transition"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent-primary)] hover:underline"
           >
-            ← All Journal Entries
+            <FiArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>All Journal Entries</span>
           </Link>
         </div>
       </article>

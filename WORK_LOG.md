@@ -161,3 +161,22 @@
 - **Verification:**
   - `npx tsc --noEmit`: PASS (0 errors)
   - `npm run build`: PASS (exit code 0, 52/52 routes built cleanly, shared First Load JS `89.1 kB`)
+
+
+---
+
+## Entry 12 — Full-App Audit Remediation (100/100 Consistency, SEO & First-Paint Polish)
+- **Date/Time:** 2026-11-30 16:50 (+06:00)
+- **Branch:** `portfolio_complete_redesign` (pushed to `origin/portfolio_complete_redesign`, `main` untouched)
+- **Audit Fixes Completed:**
+  - `src/app/journal/[date]/page.tsx`: Upgraded single journal reader to Obsidian Signal & Editorial Paper tokens (`--bg-base`, `--bg-surface`, `--accent-primary`) with bilingual sections & clean breadcrumb.
+  - `src/components/blog/ArticleFloatingBar.tsx`: Upgraded desktop sticky action rail & mobile bottom bar (Signal Emerald reading progress ring, claps, font-size controls, share links).
+  - `src/components/blog/ArticleAudioPlayer.tsx`: Upgraded Web Speech API TTS audio player with semantic dual-theme tokens, mode switcher (`1-Min Summary` / `Full Article`), speed pill & progress bar.
+  - `src/components/admin/SerpPreviewModal.tsx`: Upgraded SERP & Social Card simulator modal inside Admin PostEditor to match Studio CMS Light/Dark tokens.
+  - `src/app/newsletter/page.tsx` + `src/app/newsletter/NewsletterClient.tsx`: Split Server/Client layers so `/newsletter` exports unique SEO `metadata` (title, description, OpenGraph, Twitter, canonical URL).
+  - `src/app/not-found.tsx`: Removed `initial={{ opacity: 0 }}` for instant first-paint rendering.
+- **Final Verification:**
+  - `npx tsc --noEmit`: PASS (0 errors)
+  - `npm run build`: PASS (exit code 0, all 52/52 routes built cleanly, shared First Load JS `89.1 kB`, `/blog/[slug]` reduced to `262 kB`)
+  - Public Assets Check: 100% of referenced `/images/*`, `/videos/*`, `/files/*` verified on disk (0 missing)
+  - Security & Hygiene: 0 TODOs/FIXMEs, 0 hardcoded secrets
