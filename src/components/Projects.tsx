@@ -258,19 +258,22 @@ const Projects = ({ projects }: ProjectsProps) => {
                         setActiveProjectId(String(project.id));
                         setStageImageIdx(0);
                       }}
+                      style={{
+                        color: 'var(--text-primary)',
+                        background: isActive ? 'var(--bg-base)' : 'transparent',
+                      }}
                       className={`w-full text-left py-4 px-4 rounded-xl transition-all duration-150 flex items-center justify-between gap-4 relative group focus-ring cursor-pointer ${
                         isActive
-                          ? 'bg-[var(--bg-base)] border-l-[3px] border-l-[var(--accent-primary)] shadow-sm'
-                          : 'border-l-[3px] border-l-transparent hover:bg-[var(--bg-base)]/55'
+                          ? 'border border-[var(--accent-primary)]/40 border-l-[3px] border-l-[var(--accent-primary)] shadow-sm'
+                          : 'border border-transparent border-l-[3px] border-l-transparent hover:bg-[var(--bg-base)]/70'
                       }`}
                     >
                       <div className="flex items-center gap-4 min-w-0">
                         <span
-                          className={`font-mono text-xs flex-shrink-0 transition-colors ${
-                            isActive
-                              ? 'text-[var(--accent-primary)] font-bold'
-                              : 'text-[var(--text-muted)] group-hover:text-[var(--text-secondary)]'
-                          }`}
+                          style={{
+                            color: isActive ? 'var(--accent-primary)' : 'var(--text-muted)',
+                          }}
+                          className="font-mono text-xs flex-shrink-0 font-semibold"
                         >
                           {String(idx + 1).padStart(2, '0')}
                         </span>
@@ -278,11 +281,11 @@ const Projects = ({ projects }: ProjectsProps) => {
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <h3
-                              className={`font-display text-base font-bold truncate transition-colors ${
-                                isActive
-                                  ? 'text-[var(--text-primary)]'
-                                  : 'text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]'
-                              }`}
+                              style={{
+                                color: 'var(--text-primary)',
+                                opacity: isActive ? 1 : 0.85,
+                              }}
+                              className="font-display text-base font-bold truncate transition-opacity group-hover:opacity-100"
                             >
                               {project.title}
                             </h3>
@@ -292,17 +295,23 @@ const Projects = ({ projects }: ProjectsProps) => {
                               </span>
                             )}
                           </div>
-                          <p className="font-mono text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                          <p
+                            style={{ color: 'var(--text-secondary)' }}
+                            className="font-mono text-[11px] truncate mt-0.5"
+                          >
                             {project.category} &middot; {(project.technologies || []).slice(0, 3).join(' · ')}
                           </p>
                         </div>
                       </div>
 
                       <FiArrowUpRight
+                        style={{
+                          color: isActive ? 'var(--accent-primary)' : 'var(--text-muted)',
+                        }}
                         className={`w-4 h-4 flex-shrink-0 transition-all ${
                           isActive
-                            ? 'text-[var(--accent-primary)] translate-x-0.5 -translate-y-0.5'
-                            : 'text-[var(--text-muted)] opacity-0 group-hover:opacity-100'
+                            ? 'translate-x-0.5 -translate-y-0.5 opacity-100'
+                            : 'opacity-40 group-hover:opacity-100'
                         }`}
                         aria-hidden="true"
                       />
