@@ -144,3 +144,20 @@
   - `npx tsc --noEmit`: PASS (0 errors)
   - `npm run build`: PASS (exit code 0, all 52/52 routes compiled cleanly including `/`, `/work`, `/work/jerseyvault`, `/bn/work/jerseyvault`, `/services`, `/bn/services`, `/blog`, `/bn/blog`, `/links`, `/journal`, `/newsletter`, and all `/admin/*` routes; shared First Load JS: `89.1 kB`).
   - Removed deprecated `images.domains` warning in `next.config.js` in favor of `images.remotePatterns`.
+
+
+---
+
+## Entry 11 — Complete Post-Login Admin Studio CMS Redesign (All 13 Dashboard Screens)
+- **Date/Time:** 2026-11-30 16:17 (+06:00)
+- **Branch:** `portfolio_complete_redesign` (pushed to `origin/portfolio_complete_redesign`, `main` untouched)
+- **What was redesigned (100% dual-theme Obsidian Signal & Warm Editorial Paper parity across Dark + Light modes):**
+  1. **Shell & Identity:** Added Zahid's real portrait avatar (`/images/portrait-cafe.jpg`) to `AdminNav.tsx` (desktop sidebar & mobile top bar).
+  2. **Portfolio Managers:** Rebuilt `projects/ProjectsClient.tsx` (thumbnail previews, live/GitHub shortcuts, Studio form) and `skills/SkillsClient.tsx` (3-column domain matrix with Signal Emerald proficiency bars).
+  3. **Audience & CRM:** Rebuilt `messages/MessagesManagerClient.tsx` (CRM stage filter rail, click-toggle Email reply templates, WhatsApp reply, pipeline badges) and `campaigns/page.tsx` + `campaigns/CampaignSender.tsx` (live HTML Preview toggle + subscriber KPI badge + dispatches table).
+  4. **Publishing & Operations:** Rebuilt `calendar/CalendarClient.tsx` (weekly targets, scheduled queue, interactive monthly calendar & day modal), `media/MediaLibraryClient.tsx` (filterable KPI strip, Cloudinary upload, URL/Markdown copy, lightbox & manual URL modal), and `audit/AuditClient.tsx` (health score KPI strip, full link crawler, quick URL tester, Blog SEO & project audit tabs).
+  5. **Social Syndication & Backup Studio:** Rebuilt `social/SocialManagerClient.tsx` (LinkedIn/DEV.to/Medium/X tabs, real portrait LinkedIn feed preview, cross-post history) and `BackupModal.tsx` (Export/Snapshot, Local JSON Restore with Safe/Overwrite summary table, Cloud Snapshots).
+  6. **Post Editor Shell:** Upgraded `posts/new/page.tsx`, `posts/[id]/edit/page.tsx`, and `.post-editor-scope` / `.admin-theme-scope` in `src/app/globals.css` so all 5,320 lines of `PostEditor.tsx` (AI generators, Cloudinary upload, SEO & scheduling) render seamlessly in both Dark & Light modes with Signal Emerald/AI Violet accents without altering any business logic.
+- **Verification:**
+  - `npx tsc --noEmit`: PASS (0 errors)
+  - `npm run build`: PASS (exit code 0, 52/52 routes built cleanly, shared First Load JS `89.1 kB`)

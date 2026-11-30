@@ -335,29 +335,66 @@ img {
 
 /* ═══════════════════════════════════════════════════════════════════
    ADMIN STUDIO DUAL-THEME ADAPTATION
-   Maps legacy utility classes inside complex admin sub-screens
-   (PostEditor, Calendar, Audit, Media, Projects, Skills, Messages)
-   onto our Obsidian/Paper design tokens seamlessly.
+   Maps legacy utility classes inside PostEditor seamlessly onto our
+   Obsidian Signal & Warm Editorial Paper tokens in both Dark & Light.
    ═══════════════════════════════════════════════════════════════════ */
-.admin-theme-scope .bg-gray-950 {
+.admin-theme-scope .bg-gray-950,
+.admin-theme-scope .bg-gray-950\/80,
+.admin-theme-scope .bg-gray-950\/50 {
   background-color: var(--bg-base) !important;
 }
 .admin-theme-scope .bg-gray-900,
+.admin-theme-scope .bg-gray-900\/90,
 .admin-theme-scope .bg-gray-900\/80,
 .admin-theme-scope .bg-gray-900\/60 {
   background-color: var(--bg-surface) !important;
 }
 .admin-theme-scope .bg-gray-800,
+.admin-theme-scope .bg-gray-800\/40,
 .admin-theme-scope .bg-gray-800\/50,
 .admin-theme-scope .bg-gray-800\/60,
-.admin-theme-scope .bg-gray-800\/80 {
+.admin-theme-scope .bg-gray-800\/80,
+.admin-theme-scope .bg-gray-700 {
   background-color: var(--bg-surface-elevated) !important;
 }
 .admin-theme-scope .border-gray-800,
 .admin-theme-scope .border-gray-700,
+.admin-theme-scope .border-gray-700\/40,
+.admin-theme-scope .border-gray-700\/50,
 .admin-theme-scope .divide-gray-800 > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--border) !important;
 }
+
+/* PostEditor Accent Unification (Signal Emerald & AI Violet) */
+.post-editor-scope .bg-indigo-600,
+.post-editor-scope .bg-indigo-500 {
+  background-color: var(--accent-primary) !important;
+  color: var(--accent-on-primary) !important;
+}
+.post-editor-scope .bg-indigo-600:hover,
+.post-editor-scope .bg-indigo-500:hover {
+  filter: brightness(1.08);
+}
+.post-editor-scope .bg-indigo-950\/80,
+.post-editor-scope .bg-indigo-950\/50,
+.post-editor-scope .bg-indigo-950\/40 {
+  background-color: var(--accent-soft) !important;
+}
+.post-editor-scope .border-indigo-500,
+.post-editor-scope .border-indigo-700\/50,
+.post-editor-scope .border-indigo-800\/40 {
+  border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent) !important;
+}
+.post-editor-scope .text-indigo-400,
+.post-editor-scope .text-indigo-300,
+.post-editor-scope .text-indigo-200 {
+  color: var(--accent-primary) !important;
+}
+.post-editor-scope .text-purple-300,
+.post-editor-scope .text-purple-400 {
+  color: var(--accent-secondary) !important;
+}
+
 .light .admin-theme-scope .text-white {
   color: var(--text-primary) !important;
 }

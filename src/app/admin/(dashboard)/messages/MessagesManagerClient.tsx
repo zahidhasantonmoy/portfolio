@@ -1,24 +1,23 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { toast } from 'react-hot-toast';
+import React, { useState, useEffect } from "react";
+import { toast } from "react-hot-toast";
 import {
-  FaEnvelope,
-  FaWhatsapp,
-  FaCheck,
-  FaTrash,
-  FaSearch,
-  FaFilter,
-  FaUserCheck,
-  FaPaperPlane,
-} from 'react-icons/fa';
+  FiMail,
+  FiTrash2,
+  FiSearch,
+  FiSend,
+  FiChevronDown,
+  FiInbox,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 
 export interface ContactMessage {
   id: string;
   name: string;
   email: string;
   message: string;
-  status: 'unread' | 'read' | 'replied' | string;
+  status: "unread" | "read" | "replied" | string;
   created_at: string;
 }
 
@@ -29,14 +28,29 @@ interface MessagesManagerClientProps {
   onDelete: (id: string) => Promise<void>;
 }
 
-type CrmStage = 'new' | 'in_discussion' | 'proposal_sent' | 'hired' | 'archived';
+type CrmStage = "new" | "in_discussion" | "proposal_sent" | "hired" | "archived";
 
-const STAGE_CONFIG: Record<CrmStage, { label: string; badge: string; icon: string }> = {
-  new: { label: 'New Inquiry', badge: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30', icon: '📥' },
-  in_discussion: { label: 'In Discussion', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30', icon: '💬' },
-  proposal_sent: { label: 'Proposal Sent', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/30', icon: '📄' },
-  hired: { label: 'Hired / Closed', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', icon: '🏆' },
-  archived: { label: 'Archived', badge: 'bg-gray-700/40 text-gray-400 border-gray-700', icon: '📦' },
+const STAGE_CONFIG: Record<CrmStage, { label: string; badgeClass: string }> = {
+  new: {
+    label: "New Inquiry",
+    badgeClass: "bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-primary)]/35",
+  },
+  in_discussion: {
+    label: "In Discussion",
+    badgeClass: "bg-amber-500/15 text-amber-500 border-amber-500/35",
+  },
+  proposal_sent: {
+    label: "Proposal Sent",
+    badgeClass: "bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border-[var(--accent-secondary)]/35",
+  },
+  hired: {
+    label: "Hired / Closed",
+    badgeClass: "bg-emerald-500/15 text-emerald-500 border-emerald-500/35",
+  },
+  archived: {
+    label: "Archived",
+    badgeClass: "bg-[var(--bg-surface-elevated)] text-[var(--text-muted)] border-[var(--border)]",
+  },
 };
 
 export default function MessagesManagerClient({
@@ -46,36 +60,38 @@ export default function MessagesManagerClient({
   onDelete,
 }: MessagesManagerClientProps) {
   const [messages, setMessages] = useState<ContactMessage[]>(initialMessages);
-  const [search, setSearch] = useState('');
-  const [selectedStage, setSelectedStage] = useState<string>('all');
+  const [search, setSearch] = useState("");
+  const [selectedStage, setSelectedStage] = useState<string>("all");
   const [crmStages, setCrmStages] = useState<Record<string, CrmStage>>({});
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
+  const [openReplyMenuId, setOpenReplyMenuId] = useState<string | null>(null);
 
-  // Load CRM stages from localStorage
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('admin_crm_stages');
-      if (saved) {
-        setCrmStages(JSON.parse(saved));
-      }
-    } catch {}
+      const saved = localStorage.getItem("admin_crm_stages");
+      if (saved) setCrmStages(JSON.parse(saved));
+    } catch {
+      // ignore
+    }
   }, []);
 
   const getStageForMessage = (msg: ContactMessage): CrmStage => {
     if (crmStages[msg.id]) return crmStages[msg.id];
-    if (msg.status === 'unread') return 'new';
-    if (msg.status === 'replied') return 'proposal_sent';
-    return 'in_discussion';
+    if (msg.status === "unread") return "new";
+    if (msg.status === "replied") return "proposal_sent";
+    return "in_discussion";
   };
 
   const updateStage = (id: string, stage: CrmStage) => {
     const updated = { ...crmStages, [id]: stage };
     setCrmStages(updated);
     try {
-      localStorage.setItem('admin_crm_stages', JSON.stringify(updated));
-    } catch {}
+      localStorage.setItem("admin_crm_stages", JSON.stringify(updated));
+    } catch {
+      // ignore
+    }
 
-    if (stage === 'new') {
+    if (stage === "new") {
       onMarkUnread(id);
     } else {
       onMarkRead(id);
@@ -84,46 +100,49 @@ export default function MessagesManagerClient({
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this message?')) return;
+    if (!confirm("Are you sure you want to delete this message?")) return;
     setIsDeleting(id);
     try {
       await onDelete(id);
       setMessages((prev) => prev.filter((m) => m.id !== id));
-      toast.success('Message deleted');
+      toast.success("Message deleted");
     } catch {
-      toast.error('Failed to delete message');
+      toast.error("Failed to delete message");
     } finally {
       setIsDeleting(null);
     }
   };
 
-  // WhatsApp helper
   const handleWhatsAppReply = (msg: ContactMessage) => {
     const phoneMatch = msg.message.match(/(\+?\d{10,14})/);
-    const phone = phoneMatch ? phoneMatch[0].replace(/[^\d+]/g, '') : '';
+    const phone = phoneMatch ? phoneMatch[0].replace(/[^\d+]/g, "") : "";
     const text = encodeURIComponent(
       `Hi ${msg.name}, thank you for reaching out through my portfolio (zahidhasantonmoy.vercel.app)! Regarding your message: "${msg.message.slice(0, 60)}..." — I'd love to connect.`
     );
 
     if (phone) {
-      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+      window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
     } else {
-      const inputPhone = prompt('Enter client WhatsApp number (with country code, e.g., 8801700000000):');
+      const inputPhone = prompt(
+        "Enter client WhatsApp number (with country code, e.g., 8801700000000):"
+      );
       if (inputPhone) {
-        const cleanNumber = inputPhone.replace(/[^\d]/g, '');
-        window.open(`https://wa.me/${cleanNumber}?text=${text}`, '_blank');
+        const cleanNumber = inputPhone.replace(/[^\d]/g, "");
+        window.open(`https://wa.me/${cleanNumber}?text=${text}`, "_blank");
       }
     }
   };
 
-  // Email helper with pre-written templates
-  const handleEmailReply = (msg: ContactMessage, templateType: 'welcome' | 'meeting' | 'proposal') => {
-    let subject = `Re: Inquiry from ${msg.name} - Zahid Hasan Tonmoy`;
-    let body = '';
+  const handleEmailReply = (
+    msg: ContactMessage,
+    templateType: "welcome" | "meeting" | "proposal"
+  ) => {
+    const subject = `Re: Inquiry from ${msg.name} - Zahid Hasan Tonmoy`;
+    let body = "";
 
-    if (templateType === 'welcome') {
+    if (templateType === "welcome") {
       body = `Hi ${msg.name},\n\nThank you for reaching out through my portfolio website!\n\nI reviewed your note regarding:\n"${msg.message}"\n\nI would be glad to help. Could you share a few more details about your timeline and expectations?\n\nBest regards,\nZahid Hasan Tonmoy\nMERN Full Stack Developer & AI Agent Developer\nhttps://zahidhasantonmoy.vercel.app`;
-    } else if (templateType === 'meeting') {
+    } else if (templateType === "meeting") {
       body = `Hi ${msg.name},\n\nThanks for your message! This sounds like an interesting project.\n\nAre you available for a quick 15-minute call or Google Meet this week to align on the technical requirements and project scope?\n\nLooking forward to speaking with you.\n\nBest,\nZahid Hasan Tonmoy`;
     } else {
       body = `Hi ${msg.name},\n\nFollowing up on your inquiry, I have prepared a proposal tailored to your requirements.\n\nYou can review my past work and engineering benchmarks here: https://zahidhasantonmoy.vercel.app\n\nLet me know if you have any questions!\n\nBest regards,\nZahid Hasan Tonmoy`;
@@ -131,233 +150,257 @@ export default function MessagesManagerClient({
 
     const mailto = `mailto:${msg.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
-    updateStage(msg.id, 'in_discussion');
+    setOpenReplyMenuId(null);
+    updateStage(msg.id, "in_discussion");
   };
 
-  // Filter messages
   const filteredMessages = messages.filter((msg) => {
     const stage = getStageForMessage(msg);
-    if (selectedStage !== 'all' && stage !== selectedStage) return false;
+    if (selectedStage !== "all" && stage !== selectedStage) return false;
 
     if (search.trim()) {
       const q = search.toLowerCase();
-      const matchName = msg.name.toLowerCase().includes(q);
-      const matchEmail = msg.email.toLowerCase().includes(q);
-      const matchMsg = msg.message.toLowerCase().includes(q);
-      return matchName || matchEmail || matchMsg;
+      return (
+        msg.name.toLowerCase().includes(q) ||
+        msg.email.toLowerCase().includes(q) ||
+        msg.message.toLowerCase().includes(q)
+      );
     }
     return true;
   });
 
-  // Calculate counts for pipeline
   const counts: Record<string, number> = { all: messages.length };
   (Object.keys(STAGE_CONFIG) as CrmStage[]).forEach((s) => {
     counts[s] = messages.filter((m) => getStageForMessage(m) === s).length;
   });
 
   return (
-    <div className="space-y-6">
-      {/* Top Header & Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="max-w-6xl space-y-6">
+      {/* Header & Search */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[var(--border)]">
         <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <span>💼 Client Lead Pipeline & CRM</span>
+          <span className="section-eyebrow mb-2">Audience / Lead CRM</span>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            Client Inquiries &amp; Pipeline
           </h1>
-          <p className="text-gray-400 text-sm mt-1">
-            Track inquiries, manage proposal stages, and reply with 1 click.
+          <p className="text-sm text-[var(--text-secondary)] mt-1">
+            Track leads, update deal stages, and reply via email templates or WhatsApp.
           </p>
         </div>
 
-        {/* Search */}
-        <div className="relative w-full sm:w-72">
-          <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs" />
+        <div className="relative w-full lg:w-72">
+          <FiSearch
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] w-4 h-4 pointer-events-none"
+            aria-hidden="true"
+          />
           <input
-            type="text"
+            type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, email, keywords..."
-            className="w-full bg-gray-900 border border-gray-800 rounded-xl pl-9 pr-4 py-2 text-white text-xs focus:outline-none focus:border-indigo-500"
+            placeholder="Search name, email, message..."
+            className="input-field pl-10 py-2 text-xs"
           />
         </div>
       </div>
 
-      {/* Pipeline Stage Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+      {/* Stage Filter Rail */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
         <button
-          onClick={() => setSelectedStage('all')}
-          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
-            selectedStage === 'all'
-              ? 'bg-indigo-600 text-white shadow-md'
-              : 'bg-gray-900 border border-gray-800 text-gray-400 hover:text-white'
+          type="button"
+          onClick={() => setSelectedStage("all")}
+          className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-mono text-xs border whitespace-nowrap transition-all ${
+            selectedStage === "all"
+              ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)] border-transparent font-bold shadow-sm"
+              : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)]"
           }`}
         >
-          <span>All Messages</span>
-          <span className="text-[10px] bg-black/40 px-1.5 py-0.5 rounded-full">{counts.all}</span>
+          <span>All</span>
+          <span className="opacity-75">{counts.all}</span>
         </button>
 
-        {(Object.entries(STAGE_CONFIG) as [CrmStage, (typeof STAGE_CONFIG)[CrmStage]][]).map(([stageKey, config]) => (
-          <button
-            key={stageKey}
-            onClick={() => setSelectedStage(stageKey)}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition border ${
-              selectedStage === stageKey
-                ? 'bg-gray-800 border-indigo-500 text-white shadow-md'
-                : 'bg-gray-900/80 border-gray-800 text-gray-400 hover:text-white'
-            }`}
-          >
-            <span>{config.icon}</span>
-            <span>{config.label}</span>
-            <span className="text-[10px] bg-black/40 px-1.5 py-0.5 rounded-full">{counts[stageKey] || 0}</span>
-          </button>
-        ))}
+        {(Object.entries(STAGE_CONFIG) as [CrmStage, (typeof STAGE_CONFIG)[CrmStage]][]).map(
+          ([stageKey, config]) => {
+            const active = selectedStage === stageKey;
+            return (
+              <button
+                key={stageKey}
+                type="button"
+                onClick={() => setSelectedStage(stageKey)}
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-mono text-xs border whitespace-nowrap transition-all ${
+                  active
+                    ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)] border-transparent font-bold shadow-sm"
+                    : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <span>{config.label}</span>
+                <span className="opacity-75">{counts[stageKey] || 0}</span>
+              </button>
+            );
+          }
+        )}
       </div>
 
-      {/* Messages List */}
+      {/* Messages Feed */}
       <div className="space-y-4">
         {filteredMessages.length === 0 ? (
-          <div className="text-center py-16 bg-gray-900/60 border border-gray-800 rounded-2xl">
-            <p className="text-4xl mb-3">📭</p>
-            <p className="text-gray-300 font-semibold text-sm">No messages found in this stage.</p>
-            <p className="text-gray-500 text-xs mt-1">Try selecting a different filter or clearing search.</p>
+          <div
+            className="text-center py-16 rounded-2xl border border-dashed border-[var(--border-strong)]"
+            style={{ background: "var(--bg-surface)" }}
+          >
+            <FiInbox className="w-8 h-8 text-[var(--text-muted)] mx-auto mb-3" />
+            <p className="font-display text-base font-semibold text-[var(--text-primary)]">
+              No inquiries in this stage
+            </p>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
+              Try another stage filter or clear your search query.
+            </p>
           </div>
         ) : (
           filteredMessages.map((msg) => {
             const currentStage = getStageForMessage(msg);
             const stageInfo = STAGE_CONFIG[currentStage] || STAGE_CONFIG.new;
+            const isMenuOpen = openReplyMenuId === msg.id;
 
             return (
-              <div
+              <article
                 key={msg.id}
-                className={`p-5 sm:p-6 rounded-2xl border transition-all ${
-                  currentStage === 'new'
-                    ? 'bg-gray-900/90 border-indigo-500/40 shadow-[0_0_15px_rgba(99,102,241,0.08)]'
-                    : currentStage === 'hired'
-                    ? 'bg-emerald-950/20 border-emerald-800/40'
-                    : 'bg-gray-900/60 border-gray-800'
+                className={`p-5 sm:p-6 rounded-2xl border shadow-card transition-colors ${
+                  currentStage === "new"
+                    ? "border-[var(--accent-primary)]/45 border-l-[3px] border-l-[var(--accent-primary)]"
+                    : "border-[var(--border)]"
                 }`}
+                style={{ background: "var(--bg-surface)" }}
               >
-                {/* Header */}
-                <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
-                      <h3 className="text-base font-bold text-white">{msg.name}</h3>
+                {/* Top Meta Row */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+                        {msg.name}
+                      </h3>
 
-                      {/* Stage Selector Dropdown */}
                       <select
                         value={currentStage}
                         onChange={(e) => updateStage(msg.id, e.target.value as CrmStage)}
                         aria-label="Update CRM pipeline stage"
-                        className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border cursor-pointer focus:outline-none bg-gray-950 ${stageInfo.badge}`}
+                        className={`font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-lg border cursor-pointer focus:outline-none ${stageInfo.badgeClass}`}
+                        style={{ backgroundColor: "var(--bg-base)" }}
                       >
-                        <option value="new">📥 New Inquiry</option>
-                        <option value="in_discussion">💬 In Discussion</option>
-                        <option value="proposal_sent">📄 Proposal Sent</option>
-                        <option value="hired">🏆 Hired / Closed</option>
-                        <option value="archived">📦 Archived</option>
+                        <option value="new">New Inquiry</option>
+                        <option value="in_discussion">In Discussion</option>
+                        <option value="proposal_sent">Proposal Sent</option>
+                        <option value="hired">Hired / Closed</option>
+                        <option value="archived">Archived</option>
                       </select>
                     </div>
 
                     <a
                       href={`mailto:${msg.email}`}
-                      className="text-indigo-400 hover:text-indigo-300 text-xs font-mono flex items-center gap-1.5 transition"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent-primary)] hover:underline"
                     >
-                      <FaEnvelope className="w-3 h-3 opacity-80" />
+                      <FiMail className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{msg.email}</span>
                     </a>
                   </div>
 
-                  <div className="text-xs text-gray-500 font-medium whitespace-nowrap self-start sm:self-auto">
-                    {new Date(msg.created_at).toLocaleString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                      hour: '2-digit',
-                      minute: '2-digit',
+                  <span className="font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+                    {new Date(msg.created_at).toLocaleString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
                     })}
-                  </div>
+                  </span>
                 </div>
 
-                {/* Message Body */}
-                <div className="bg-gray-950/70 p-4 rounded-xl text-gray-200 text-xs sm:text-sm whitespace-pre-wrap break-words border border-gray-800/80 leading-relaxed font-sans">
+                {/* Body */}
+                <div
+                  className="p-4 rounded-xl border border-[var(--border)] text-xs sm:text-sm text-[var(--text-primary)] whitespace-pre-wrap break-words leading-relaxed"
+                  style={{ background: "var(--bg-base)" }}
+                >
                   {msg.message}
                 </div>
 
                 {/* Bottom Action Toolbar */}
-                <div className="mt-4 pt-3.5 border-t border-gray-800/80 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    {/* WhatsApp Button */}
+                <div className="mt-4 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => handleWhatsAppReply(msg)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 rounded-lg text-xs font-semibold transition active:scale-95"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 text-xs font-semibold transition-colors"
                     >
-                      <FaWhatsapp className="text-sm" />
-                      <span>WhatsApp Reply</span>
+                      <FaWhatsapp className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>WhatsApp</span>
                     </button>
 
-                    {/* Quick Email Templates Dropdown */}
-                    <div className="relative group">
+                    <div className="relative">
                       <button
                         type="button"
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition active:scale-95"
+                        onClick={() => setOpenReplyMenuId(isMenuOpen ? null : msg.id)}
+                        className="btn-primary px-3.5 py-1.5 text-xs"
                       >
-                        <FaPaperPlane className="text-xs" />
-                        <span>Reply Email ▾</span>
+                        <FiSend className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Reply Email</span>
+                        <FiChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
 
-                      {/* Dropdown Menu */}
-                      <div className="absolute left-0 bottom-full mb-1 hidden group-hover:block bg-gray-900 border border-gray-700 rounded-xl shadow-2xl p-1.5 w-60 z-20 space-y-1">
-                        <button
-                          type="button"
-                          onClick={() => handleEmailReply(msg, 'welcome')}
-                          className="w-full text-left px-3 py-1.5 rounded-lg text-xs text-gray-200 hover:bg-indigo-600 hover:text-white transition"
+                      {isMenuOpen && (
+                        <div
+                          className="absolute left-0 bottom-full mb-1.5 w-60 rounded-xl border border-[var(--border-strong)] shadow-xl p-1.5 z-20 space-y-1"
+                          style={{ background: "var(--bg-surface)" }}
                         >
-                          👋 Welcome & Acknowledge
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleEmailReply(msg, 'meeting')}
-                          className="w-full text-left px-3 py-1.5 rounded-lg text-xs text-gray-200 hover:bg-indigo-600 hover:text-white transition"
-                        >
-                          📅 Request 15-min Scope Call
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleEmailReply(msg, 'proposal')}
-                          className="w-full text-left px-3 py-1.5 rounded-lg text-xs text-gray-200 hover:bg-indigo-600 hover:text-white transition"
-                        >
-                          📄 Send Portfolio & Pricing
-                        </button>
-                      </div>
+                          <button
+                            type="button"
+                            onClick={() => handleEmailReply(msg, "welcome")}
+                            className="w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] transition-colors"
+                          >
+                            Welcome &amp; Acknowledge
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleEmailReply(msg, "meeting")}
+                            className="w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] transition-colors"
+                          >
+                            Request 15-min Scope Call
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleEmailReply(msg, "proposal")}
+                            className="w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] transition-colors"
+                          >
+                            Send Portfolio &amp; Proposal
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Mark / Delete Actions */}
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() =>
-                        currentStage === 'new'
-                          ? updateStage(msg.id, 'in_discussion')
-                          : updateStage(msg.id, 'new')
+                        currentStage === "new"
+                          ? updateStage(msg.id, "in_discussion")
+                          : updateStage(msg.id, "new")
                       }
-                      className="px-2.5 py-1.5 text-xs text-gray-400 hover:text-white bg-gray-800/80 hover:bg-gray-800 rounded-lg transition"
+                      className="btn-ghost px-3 py-1.5 text-xs"
                     >
-                      {currentStage === 'new' ? 'Mark Read' : 'Mark Unread'}
+                      {currentStage === "new" ? "Mark Read" : "Mark Unread"}
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleDelete(msg.id)}
                       disabled={isDeleting === msg.id}
-                      className="p-2 text-xs text-gray-500 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition"
                       title="Delete Message"
+                      className="p-2 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition-colors disabled:opacity-50"
                     >
-                      <FaTrash className="w-3.5 h-3.5" />
+                      <FiTrash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })
         )}

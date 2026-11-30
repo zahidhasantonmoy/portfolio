@@ -2,20 +2,18 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import {
-  FaDatabase,
-  FaCloudUploadAlt,
-  FaCloudDownloadAlt,
-  FaDownload,
-  FaUpload,
-  FaTimes,
-  FaCheckCircle,
-  FaExclamationTriangle,
-  FaShieldAlt,
-  FaSyncAlt,
-  FaFileCode,
-  FaSpinner,
-  FaLayerGroup,
-} from "react-icons/fa";
+  FiDatabase,
+  FiUploadCloud,
+  FiDownloadCloud,
+  FiDownload,
+  FiUpload,
+  FiX,
+  FiCheckCircle,
+  FiAlertTriangle,
+  FiShield,
+  FiRefreshCw,
+  FiFileText,
+} from "react-icons/fi";
 import toast from "react-hot-toast";
 
 interface CloudBackupItem {
@@ -55,24 +53,22 @@ interface BackupModalProps {
 export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: BackupModalProps) {
   const [activeTab, setActiveTab] = useState<"export" | "restore" | "cloud">("export");
 
-  // Cloudinary state
   const [cloudBackups, setCloudBackups] = useState<CloudBackupItem[]>([]);
   const [isCloudConfigured, setIsCloudConfigured] = useState<boolean>(true);
   const [isLoadingCloudList, setIsLoadingCloudList] = useState<boolean>(false);
   const [isSavingToCloud, setIsSavingToCloud] = useState<boolean>(false);
 
-  // Restore state
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [parsedJson, setParsedJson] = useState<any | null>(null);
   const [parseError, setParseError] = useState<string | null>(null);
-  const [restoreStrategy, setRestoreStrategy] = useState<"skip_existing" | "overwrite">("skip_existing");
+  const [restoreStrategy, setRestoreStrategy] = useState<"skip_existing" | "overwrite">(
+    "skip_existing"
+  );
   const [isRestoring, setIsRestoring] = useState<boolean>(false);
   const [restoreResult, setRestoreResult] = useState<RestoreSummary | null>(null);
-  const [cloudRestoreTarget, setCloudRestoreTarget] = useState<CloudBackupItem | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Load cloud backups when modal opens or cloud tab is clicked
   const fetchCloudBackups = async () => {
     setIsLoadingCloudList(true);
     try {
@@ -100,17 +96,14 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
 
   if (!isOpen) return null;
 
-  // Handle saving snapshot to Cloudinary
   const handleSaveToCloudinary = async () => {
     setIsSavingToCloud(true);
     const toastId = toast.loading("Creating database snapshot & uploading to Cloudinary...");
     try {
-      const res = await fetch("/api/admin/backup/cloud", {
-        method: "POST",
-      });
+      const res = await fetch("/api/admin/backup/cloud", { method: "POST" });
       const data = await res.json();
       if (res.ok && data.success) {
-        toast.success("✅ Cloud snapshot saved to Cloudinary!", { id: toastId });
+        toast.success("Cloud snapshot saved to Cloudinary!", { id: toastId });
         await fetchCloudBackups();
       } else {
         toast.error(data.error || "Cloud upload failed", { id: toastId });
@@ -123,7 +116,6 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
     }
   };
 
-  // Handle local JSON file selection
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -168,7 +160,6 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
     reader.readAsText(file);
   };
 
-  // Perform restore from local JSON
   const handleExecuteRestore = async () => {
     if (!parsedJson) {
       toast.error("Please select a valid backup JSON file first.");
@@ -178,7 +169,7 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
     if (
       restoreStrategy === "overwrite" &&
       !window.confirm(
-        "⚠️ WARNING: Overwrite mode will update existing records in your database with values from this backup file. Are you sure you want to proceed?"
+        "WARNING: Overwrite mode will update existing records in your database with values from this backup file. Are you sure you want to proceed?"
       )
     ) {
       return;
@@ -193,15 +184,12 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
       const res = await fetch("/api/admin/backup/restore", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          payload: parsedJson,
-          strategy: restoreStrategy,
-        }),
+        body: JSON.stringify({ payload: parsedJson, strategy: restoreStrategy }),
       });
 
       const data = await res.json();
       if (res.ok && data.success) {
-        toast.success("✅ Database restore completed!", { id: toastId });
+        toast.success("Database restore completed!", { id: toastId });
         setRestoreResult(data.summary);
         if (onRestoreSuccess) onRestoreSuccess();
       } else {
@@ -215,18 +203,17 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
     }
   };
 
-  // Perform restore directly from Cloudinary URL
   const handleCloudRestore = async (backupItem: CloudBackupItem) => {
     if (
       !window.confirm(
-        `Are you sure you want to restore from cloud snapshot:\n"${backupItem.name}"?\n\nThis will import missing data into your database.`
+        `Restore from cloud snapshot:\n"${backupItem.name}"?\n\nThis will import missing data into your database.`
       )
     ) {
       return;
     }
 
     setIsRestoring(true);
-    const toastId = toast.loading(`Fetching snapshot from Cloudinary & restoring...`);
+    const toastId = toast.loading("Fetching snapshot from Cloudinary & restoring...");
 
     try {
       const res = await fetch("/api/admin/backup/restore", {
@@ -234,15 +221,15 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           cloudinary_url: backupItem.secure_url,
-          strategy: "skip_existing", // Safe mode by default for cloud restore
+          strategy: "skip_existing",
         }),
       });
 
       const data = await res.json();
       if (res.ok && data.success) {
-        toast.success("✅ Cloud snapshot restored successfully!", { id: toastId });
+        toast.success("Cloud snapshot restored successfully!", { id: toastId });
         setRestoreResult(data.summary);
-        setActiveTab("restore"); // Switch to show summary report
+        setActiveTab("restore");
         if (onRestoreSuccess) onRestoreSuccess();
       } else {
         toast.error(data.error || "Cloud restore failed", { id: toastId });
@@ -263,34 +250,50 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
     return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
   };
 
-  // Quick stats from parsed JSON
   const parsedData = parsedJson?.data || parsedJson;
-  const postsCount = Array.isArray(parsedData?.posts) ? parsedData.posts.length : parsedJson?.stats?.total_posts || 0;
+  const postsCount = Array.isArray(parsedData?.posts)
+    ? parsedData.posts.length
+    : parsedJson?.stats?.total_posts || 0;
   const devLogsCount = Array.isArray(parsedData?.development_logs)
     ? parsedData.development_logs.length
     : Array.isArray(parsedData?.dev_logs)
-    ? parsedData.dev_logs.length
-    : parsedJson?.stats?.total_dev_logs || 0;
-  const projectsCount = Array.isArray(parsedData?.projects) ? parsedData.projects.length : parsedJson?.stats?.total_projects || 0;
-  const skillsCount = Array.isArray(parsedData?.skills) ? parsedData.skills.length : parsedJson?.stats?.total_skills || 0;
-  const categoriesCount = Array.isArray(parsedData?.categories) ? parsedData.categories.length : parsedJson?.stats?.total_categories || 0;
-  const tagsCount = Array.isArray(parsedData?.tags) ? parsedData.tags.length : parsedJson?.stats?.total_tags || 0;
+      ? parsedData.dev_logs.length
+      : parsedJson?.stats?.total_dev_logs || 0;
+  const projectsCount = Array.isArray(parsedData?.projects)
+    ? parsedData.projects.length
+    : parsedJson?.stats?.total_projects || 0;
+  const categoriesCount = Array.isArray(parsedData?.categories)
+    ? parsedData.categories.length
+    : parsedJson?.stats?.total_categories || 0;
+  const tagsCount = Array.isArray(parsedData?.tags)
+    ? parsedData.tags.length
+    : parsedJson?.stats?.total_tags || 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="bg-gray-900 border border-gray-800 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto"
+      onClick={onClose}
+    >
+      <div
+        className="rounded-3xl border border-[var(--border-strong)] w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto"
+        style={{ background: "var(--bg-surface)", color: "var(--text-primary)" }}
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-gray-800 flex items-center justify-between bg-gray-900/90 sticky top-0 z-10">
+        <div
+          className="px-6 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3 sticky top-0 z-10"
+          style={{ background: "var(--bg-base)" }}
+        >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg border border-indigo-500/20">
-              <FaDatabase />
+            <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center border border-[var(--accent-primary)]/30">
+              <FiDatabase className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
-                Database Backup &amp; Recovery Hub
+              <h2 className="font-display text-lg font-bold text-[var(--text-primary)] tracking-tight">
+                Database Backup &amp; Recovery
               </h2>
-              <p className="text-xs text-gray-400">
-                Export, restore, or store cloud snapshots to Cloudinary
+              <p className="text-xs text-[var(--text-secondary)]">
+                Export JSON, restore safely, or sync snapshots with Cloudinary
               </p>
             </div>
           </div>
@@ -298,159 +301,161 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"
+            aria-label="Close modal"
+            className="w-8 h-8 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center justify-center"
+            style={{ background: "var(--bg-surface)" }}
           >
-            <FaTimes className="text-sm" />
+            <FiX className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex border-b border-gray-800 px-6 bg-gray-950/40">
-          <button
-            type="button"
-            onClick={() => setActiveTab("export")}
-            className={`flex items-center gap-2 py-3 px-4 border-b-2 text-xs font-semibold transition ${
-              activeTab === "export"
-                ? "border-indigo-500 text-indigo-400"
-                : "border-transparent text-gray-400 hover:text-gray-200"
-            }`}
-          >
-            <FaDownload className="text-xs" />
-            <span>Export &amp; Cloud Snapshot</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("restore")}
-            className={`flex items-center gap-2 py-3 px-4 border-b-2 text-xs font-semibold transition ${
-              activeTab === "restore"
-                ? "border-indigo-500 text-indigo-400"
-                : "border-transparent text-gray-400 hover:text-gray-200"
-            }`}
-          >
-            <FaUpload className="text-xs" />
-            <span>Restore from File</span>
-            {restoreResult && (
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("cloud")}
-            className={`flex items-center gap-2 py-3 px-4 border-b-2 text-xs font-semibold transition ${
-              activeTab === "cloud"
-                ? "border-indigo-500 text-indigo-400"
-                : "border-transparent text-gray-400 hover:text-gray-200"
-            }`}
-          >
-            <FaCloudUploadAlt className="text-sm" />
-            <span>Cloudinary Backups</span>
-            {cloudBackups.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-indigo-950 text-indigo-300 text-[10px] font-mono border border-indigo-500/30">
-                {cloudBackups.length}
-              </span>
-            )}
-          </button>
+        {/* Tab Bar */}
+        <div
+          className="flex border-b border-[var(--border)] px-6 overflow-x-auto"
+          style={{ background: "var(--bg-base)" }}
+        >
+          {(
+            [
+              { key: "export", label: "Export & Snapshot", icon: FiDownload },
+              { key: "restore", label: "Restore from File", icon: FiUpload },
+              {
+                key: "cloud",
+                label: "Cloud Snapshots",
+                icon: FiUploadCloud,
+                count: cloudBackups.length,
+              },
+            ] as const
+          ).map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveTab(tab.key)}
+                className={`flex items-center gap-2 py-3 px-4 border-b-2 font-mono text-xs font-semibold whitespace-nowrap transition-colors ${
+                  active
+                    ? "border-[var(--accent-primary)] text-[var(--accent-primary)]"
+                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{tab.label}</span>
+                {"count" in tab && tab.count > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent-primary)] text-[10px]">
+                    {tab.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Body Content */}
+        {/* Body */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
-          {/* TAB 1: EXPORT & CLOUD SNAPSHOT */}
           {activeTab === "export" && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Local JSON Download Card */}
-                <div className="bg-gray-800/40 border border-gray-800 rounded-xl p-5 flex flex-col justify-between hover:border-gray-700 transition">
+                <div
+                  className="rounded-2xl border border-[var(--border)] p-5 flex flex-col justify-between gap-5"
+                  style={{ background: "var(--bg-base)" }}
+                >
                   <div className="space-y-2">
-                    <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-base mb-3">
-                      <FaDownload />
+                    <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] inline-flex items-center justify-center mb-1">
+                      <FiDownload className="w-4 h-4" />
                     </div>
-                    <h3 className="font-semibold text-white text-sm">Download Local JSON File</h3>
-                    <p className="text-xs text-gray-400">
-                      Instantly download an offline, human-readable JSON file containing all posts, categories, dev logs, projects, skills, and subscribers.
+                    <h3 className="font-display font-bold text-sm text-[var(--text-primary)]">
+                      Download Local JSON
+                    </h3>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      Export an offline JSON archive containing all posts, dev logs, projects, skills, and subscribers.
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-gray-800/80">
-                    <a
-                      href="/api/admin/backup"
-                      download="zahid-portfolio-backup.json"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20 transition active:scale-95"
-                    >
-                      <FaDownload className="text-xs" />
-                      <span>Download JSON Backup</span>
-                    </a>
-                  </div>
+                  <a
+                    href="/api/admin/backup"
+                    download="zahid-portfolio-backup.json"
+                    className="btn-primary w-full py-2.5 text-xs"
+                  >
+                    <FiDownload className="w-3.5 h-3.5" />
+                    <span>Download JSON Backup</span>
+                  </a>
                 </div>
 
-                {/* Cloudinary Raw Snapshot Card */}
-                <div className="bg-gray-800/40 border border-gray-800 rounded-xl p-5 flex flex-col justify-between hover:border-gray-700 transition">
+                <div
+                  className="rounded-2xl border border-[var(--border)] p-5 flex flex-col justify-between gap-5"
+                  style={{ background: "var(--bg-base)" }}
+                >
                   <div className="space-y-2">
-                    <div className="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-base mb-3">
-                      <FaCloudUploadAlt className="text-lg" />
+                    <div className="w-9 h-9 rounded-xl bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] inline-flex items-center justify-center mb-1">
+                      <FiUploadCloud className="w-4 h-4" />
                     </div>
-                    <h3 className="font-semibold text-white text-sm">Upload Snapshot to Cloudinary</h3>
-                    <p className="text-xs text-gray-400">
-                      Store a persistent raw snapshot file in your Cloudinary account under <code className="text-indigo-300 font-mono text-[11px]">portfolio_backups/</code> for cloud recovery anytime.
+                    <h3 className="font-display font-bold text-sm text-[var(--text-primary)]">
+                      Upload Snapshot to Cloudinary
+                    </h3>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      Store a persistent raw backup in{" "}
+                      <code className="font-mono text-[11px] text-[var(--accent-primary)]">
+                        portfolio_backups/
+                      </code>{" "}
+                      for instant cloud recovery.
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-gray-800/80">
-                    <button
-                      type="button"
-                      onClick={handleSaveToCloudinary}
-                      disabled={isSavingToCloud}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition active:scale-95 disabled:opacity-50"
-                    >
-                      {isSavingToCloud ? (
-                        <>
-                          <FaSpinner className="text-xs animate-spin" />
-                          <span>Uploading Snapshot...</span>
-                        </>
-                      ) : (
-                        <>
-                          <FaCloudUploadAlt className="text-sm" />
-                          <span>Save Snapshot to Cloudinary</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSaveToCloudinary}
+                    disabled={isSavingToCloud}
+                    className="btn-ghost w-full py-2.5 text-xs disabled:opacity-50"
+                  >
+                    <FiRefreshCw
+                      className={`w-3.5 h-3.5 ${isSavingToCloud ? "animate-spin" : ""}`}
+                    />
+                    <span>{isSavingToCloud ? "Uploading..." : "Save Cloud Snapshot"}</span>
+                  </button>
                 </div>
               </div>
 
-              {/* What gets backed up info */}
-              <div className="bg-gray-950/40 border border-gray-800/80 rounded-xl p-4 text-xs text-gray-400 space-y-2">
-                <div className="flex items-center gap-2 text-gray-300 font-semibold">
-                  <FaShieldAlt className="text-emerald-400" />
-                  <span>Snapshot Coverage</span>
+              <div
+                className="rounded-2xl border border-[var(--border)] p-4 text-xs space-y-3"
+                style={{ background: "var(--bg-base)" }}
+              >
+                <div className="flex items-center gap-2 font-mono font-bold text-[var(--text-primary)]">
+                  <FiShield className="w-4 h-4 text-[var(--accent-primary)]" />
+                  <span>Full Neon PostgreSQL Coverage</span>
                 </div>
-                <p>
-                  Every backup snapshot packages your entire Neon PostgreSQL database state:
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-gray-400 pt-1">
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Blog Posts &amp; Drafts</span>
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Dev Journal Logs</span>
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Categories &amp; Tags</span>
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Portfolio Projects</span>
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Skills &amp; Tech Stack</span>
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Newsletter Subscribers</span>
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Contact Inquiries</span>
-                  <span className="bg-gray-900 px-2 py-1 rounded border border-gray-800">✓ Cross-table Relations</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px] text-[var(--text-secondary)]">
+                  {[
+                    "Blog Posts & Drafts",
+                    "Dev Journal Logs",
+                    "Categories & Tags",
+                    "Portfolio Projects",
+                    "Skills & Tech Stack",
+                    "Subscribers",
+                    "Contact Inquiries",
+                    "Table Relations",
+                  ].map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] truncate"
+                      style={{ background: "var(--bg-surface)" }}
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 2: RESTORE FROM LOCAL JSON */}
           {activeTab === "restore" && (
             <div className="space-y-5">
-              {/* File Upload / Drag & Drop Area */}
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-gray-700 hover:border-indigo-500/60 bg-gray-950/50 hover:bg-gray-900/60 rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2 group"
+                className="border-2 border-dashed border-[var(--border-strong)] hover:border-[var(--accent-primary)] rounded-2xl p-7 text-center cursor-pointer transition-colors flex flex-col items-center gap-2"
+                style={{ background: "var(--bg-base)" }}
               >
                 <input
                   type="file"
@@ -459,67 +464,78 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
                   accept=".json"
                   className="hidden"
                 />
-                <div className="w-12 h-12 rounded-xl bg-gray-800 group-hover:bg-indigo-600/20 text-gray-400 group-hover:text-indigo-400 flex items-center justify-center text-xl transition">
-                  <FaUpload />
+                <div className="w-11 h-11 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                  <FiUpload className="w-5 h-5" />
                 </div>
-                <p className="text-sm font-semibold text-white">
-                  {selectedFile ? selectedFile.name : "Click or drag & drop a JSON backup file here"}
+                <p className="font-display text-sm font-bold text-[var(--text-primary)]">
+                  {selectedFile
+                    ? selectedFile.name
+                    : "Click or drag & drop a JSON backup file"}
                 </p>
-                <p className="text-xs text-gray-500">
-                  Accepts files exported from this dashboard (.json)
+                <p className="text-xs text-[var(--text-muted)]">
+                  Accepts .json backups exported from Studio CMS
                 </p>
               </div>
 
               {parseError && (
-                <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-2">
-                  <FaExclamationTriangle className="flex-shrink-0 text-sm" />
+                <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs flex items-center gap-2">
+                  <FiAlertTriangle className="w-4 h-4 flex-shrink-0" />
                   <span>{parseError}</span>
                 </div>
               )}
 
-              {/* Parsed Inspection Card */}
               {parsedJson && (
-                <div className="bg-gray-800/40 border border-gray-800 rounded-xl p-4 space-y-3">
+                <div
+                  className="rounded-2xl border border-[var(--border)] p-5 space-y-4"
+                  style={{ background: "var(--bg-base)" }}
+                >
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <FaFileCode className="text-indigo-400 text-sm" />
-                      <span className="text-xs font-semibold text-white">Backup Contents Detected</span>
-                    </div>
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--text-primary)]">
+                      <FiFileText className="w-4 h-4 text-[var(--accent-primary)]" />
+                      <span>Backup Contents Verified</span>
+                    </span>
                     {parsedJson.exported_at && (
-                      <span className="text-[10px] text-gray-400 font-mono" suppressHydrationWarning>
+                      <span
+                        className="font-mono text-[10px] text-[var(--text-muted)]"
+                        suppressHydrationWarning
+                      >
                         Exported: {new Date(parsedJson.exported_at).toLocaleDateString()}
                       </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                    <div className="bg-gray-900/80 p-2.5 rounded-lg border border-gray-800/80">
-                      <p className="text-[10px] text-gray-400 uppercase">Posts</p>
-                      <p className="text-sm font-bold text-white">{postsCount}</p>
-                    </div>
-                    <div className="bg-gray-900/80 p-2.5 rounded-lg border border-gray-800/80">
-                      <p className="text-[10px] text-gray-400 uppercase">Dev Logs</p>
-                      <p className="text-sm font-bold text-white">{devLogsCount}</p>
-                    </div>
-                    <div className="bg-gray-900/80 p-2.5 rounded-lg border border-gray-800/80">
-                      <p className="text-[10px] text-gray-400 uppercase">Projects</p>
-                      <p className="text-sm font-bold text-white">{projectsCount}</p>
-                    </div>
-                    <div className="bg-gray-900/80 p-2.5 rounded-lg border border-gray-800/80">
-                      <p className="text-[10px] text-gray-400 uppercase">Categories &amp; Tags</p>
-                      <p className="text-sm font-bold text-white">{categoriesCount + tagsCount}</p>
-                    </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {[
+                      { label: "Posts", count: postsCount },
+                      { label: "Dev Logs", count: devLogsCount },
+                      { label: "Projects", count: projectsCount },
+                      { label: "Taxonomies", count: categoriesCount + tagsCount },
+                    ].map((s) => (
+                      <div
+                        key={s.label}
+                        className="p-3 rounded-xl border border-[var(--border)]"
+                        style={{ background: "var(--bg-surface)" }}
+                      >
+                        <p className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
+                          {s.label}
+                        </p>
+                        <p className="font-display text-lg font-bold text-[var(--text-primary)]">
+                          {s.count}
+                        </p>
+                      </div>
+                    ))}
                   </div>
 
-                  {/* Restore Strategy Selection */}
-                  <div className="pt-3 border-t border-gray-800 space-y-2">
-                    <p className="text-xs font-semibold text-gray-300">Restore Mode:</p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="pt-3 border-t border-[var(--border)] space-y-2.5">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                      Restore Strategy
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       <label
-                        className={`p-3 rounded-xl border flex items-start gap-2.5 cursor-pointer transition ${
+                        className={`p-3.5 rounded-xl border flex items-start gap-2.5 cursor-pointer transition-colors ${
                           restoreStrategy === "skip_existing"
-                            ? "bg-indigo-950/40 border-indigo-500/50 text-white"
-                            : "bg-gray-900/60 border-gray-800 text-gray-400 hover:border-gray-700"
+                            ? "border-[var(--accent-primary)] bg-[var(--accent-soft)]"
+                            : "border-[var(--border)]"
                         }`}
                       >
                         <input
@@ -531,18 +547,20 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
                           className="mt-0.5"
                         />
                         <div>
-                          <p className="font-semibold text-emerald-400">Safe Mode (Skip existing)</p>
-                          <p className="text-[11px] text-gray-400 mt-0.5">
-                            Recommended. Imports missing items. Leaves existing posts/logs untouched.
+                          <p className="font-semibold text-[var(--accent-primary)]">
+                            Safe Mode (Skip Existing)
+                          </p>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                            Imports missing entries and leaves existing data untouched.
                           </p>
                         </div>
                       </label>
 
                       <label
-                        className={`p-3 rounded-xl border flex items-start gap-2.5 cursor-pointer transition ${
+                        className={`p-3.5 rounded-xl border flex items-start gap-2.5 cursor-pointer transition-colors ${
                           restoreStrategy === "overwrite"
-                            ? "bg-amber-950/40 border-amber-500/50 text-white"
-                            : "bg-gray-900/60 border-gray-800 text-gray-400 hover:border-gray-700"
+                            ? "border-amber-500 bg-amber-500/10"
+                            : "border-[var(--border)]"
                         }`}
                       >
                         <input
@@ -554,141 +572,107 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
                           className="mt-0.5"
                         />
                         <div>
-                          <p className="font-semibold text-amber-400">Overwrite Existing</p>
-                          <p className="text-[11px] text-gray-400 mt-0.5">
-                            Updates records with matching slugs/IDs with the data in this backup file.
+                          <p className="font-semibold text-amber-500">Overwrite Existing</p>
+                          <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                            Updates matching records with values from this backup file.
                           </p>
                         </div>
                       </label>
                     </div>
                   </div>
 
-                  {/* Execute Button */}
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={handleExecuteRestore}
-                      disabled={isRestoring}
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition active:scale-95 disabled:opacity-50"
-                    >
-                      {isRestoring ? (
-                        <>
-                          <FaSpinner className="text-xs animate-spin" />
-                          <span>Restoring Database...</span>
-                        </>
-                      ) : (
-                        <>
-                          <FaShieldAlt className="text-xs" />
-                          <span>Start Database Restore</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleExecuteRestore}
+                    disabled={isRestoring}
+                    className="btn-primary w-full py-2.5 text-xs disabled:opacity-50"
+                  >
+                    <FiShield className="w-3.5 h-3.5" />
+                    <span>{isRestoring ? "Restoring Database..." : "Start Database Restore"}</span>
+                  </button>
                 </div>
               )}
 
-              {/* Restore Execution Summary Report */}
               {restoreResult && (
-                <div className="bg-gray-950 border border-emerald-500/30 rounded-xl p-4 space-y-3 animate-fade-in">
-                  <div className="flex items-center gap-2 text-emerald-400 font-semibold text-xs">
-                    <FaCheckCircle className="text-sm" />
-                    <span>Restore Execution Summary ({restoreResult.strategy})</span>
+                <div
+                  className="rounded-2xl border border-[var(--accent-primary)]/40 p-4 space-y-3"
+                  style={{ background: "var(--bg-base)" }}
+                >
+                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-[var(--accent-primary)]">
+                    <FiCheckCircle className="w-4 h-4" />
+                    <span>Restore Summary ({restoreResult.strategy})</span>
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs font-mono">
+                    <table className="w-full text-left font-mono text-xs">
                       <thead>
-                        <tr className="border-b border-gray-800 text-gray-500 text-[10px] uppercase">
-                          <th className="py-1.5 px-2">Entity</th>
-                          <th className="py-1.5 px-2 text-right text-emerald-400">Inserted</th>
-                          <th className="py-1.5 px-2 text-right text-amber-400">Updated</th>
-                          <th className="py-1.5 px-2 text-right text-gray-400">Skipped</th>
+                        <tr className="border-b border-[var(--border)] text-[10px] uppercase text-[var(--text-muted)]">
+                          <th className="py-2 px-2">Entity</th>
+                          <th className="py-2 px-2 text-right text-emerald-500">Inserted</th>
+                          <th className="py-2 px-2 text-right text-amber-500">Updated</th>
+                          <th className="py-2 px-2 text-right">Skipped</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-gray-800/40 text-[11px]">
-                        <tr>
-                          <td className="py-1.5 px-2 text-white">Categories</td>
-                          <td className="py-1.5 px-2 text-right text-emerald-400">{restoreResult.counts.categories.inserted}</td>
-                          <td className="py-1.5 px-2 text-right text-amber-400">{restoreResult.counts.categories.updated}</td>
-                          <td className="py-1.5 px-2 text-right text-gray-400">{restoreResult.counts.categories.skipped}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-1.5 px-2 text-white">Tags</td>
-                          <td className="py-1.5 px-2 text-right text-emerald-400">{restoreResult.counts.tags.inserted}</td>
-                          <td className="py-1.5 px-2 text-right text-amber-400">{restoreResult.counts.tags.updated}</td>
-                          <td className="py-1.5 px-2 text-right text-gray-400">{restoreResult.counts.tags.skipped}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-1.5 px-2 text-white">Posts &amp; Blogs</td>
-                          <td className="py-1.5 px-2 text-right text-emerald-400">{restoreResult.counts.posts.inserted}</td>
-                          <td className="py-1.5 px-2 text-right text-amber-400">{restoreResult.counts.posts.updated}</td>
-                          <td className="py-1.5 px-2 text-right text-gray-400">{restoreResult.counts.posts.skipped}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-1.5 px-2 text-white">Dev Journal Logs</td>
-                          <td className="py-1.5 px-2 text-right text-emerald-400">{restoreResult.counts.development_logs.inserted}</td>
-                          <td className="py-1.5 px-2 text-right text-amber-400">{restoreResult.counts.development_logs.updated}</td>
-                          <td className="py-1.5 px-2 text-right text-gray-400">{restoreResult.counts.development_logs.skipped}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-1.5 px-2 text-white">Projects</td>
-                          <td className="py-1.5 px-2 text-right text-emerald-400">{restoreResult.counts.projects.inserted}</td>
-                          <td className="py-1.5 px-2 text-right text-amber-400">{restoreResult.counts.projects.updated}</td>
-                          <td className="py-1.5 px-2 text-right text-gray-400">{restoreResult.counts.projects.skipped}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-1.5 px-2 text-white">Skills</td>
-                          <td className="py-1.5 px-2 text-right text-emerald-400">{restoreResult.counts.skills.inserted}</td>
-                          <td className="py-1.5 px-2 text-right text-amber-400">{restoreResult.counts.skills.updated}</td>
-                          <td className="py-1.5 px-2 text-right text-gray-400">{restoreResult.counts.skills.skipped}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-1.5 px-2 text-white">Subscribers</td>
-                          <td className="py-1.5 px-2 text-right text-emerald-400">{restoreResult.counts.subscribers.inserted}</td>
-                          <td className="py-1.5 px-2 text-right text-amber-400">{restoreResult.counts.subscribers.updated}</td>
-                          <td className="py-1.5 px-2 text-right text-gray-400">{restoreResult.counts.subscribers.skipped}</td>
-                        </tr>
+                      <tbody className="divide-y divide-[var(--border)] text-[11px]">
+                        {(
+                          [
+                            ["Categories", restoreResult.counts.categories],
+                            ["Tags", restoreResult.counts.tags],
+                            ["Posts & Blogs", restoreResult.counts.posts],
+                            ["Dev Journals", restoreResult.counts.development_logs],
+                            ["Projects", restoreResult.counts.projects],
+                            ["Skills", restoreResult.counts.skills],
+                            ["Subscribers", restoreResult.counts.subscribers],
+                          ] as const
+                        ).map(([label, counts]) => (
+                          <tr key={label}>
+                            <td className="py-1.5 px-2 text-[var(--text-primary)]">{label}</td>
+                            <td className="py-1.5 px-2 text-right text-emerald-500">
+                              {counts.inserted}
+                            </td>
+                            <td className="py-1.5 px-2 text-right text-amber-500">
+                              {counts.updated}
+                            </td>
+                            <td className="py-1.5 px-2 text-right text-[var(--text-muted)]">
+                              {counts.skipped}
+                            </td>
+                          </tr>
+                        ))}
                       </tbody>
                     </table>
                   </div>
-
-                  {restoreResult.errors && restoreResult.errors.length > 0 && (
-                    <div className="p-2.5 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300 text-[11px] space-y-1">
-                      <p className="font-semibold">Noted non-fatal notices during restore:</p>
-                      <ul className="list-disc list-inside space-y-0.5">
-                        {restoreResult.errors.slice(0, 5).map((e, idx) => (
-                          <li key={idx}>{e}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                 </div>
               )}
             </div>
           )}
 
-          {/* TAB 3: CLOUDINARY BACKUPS LIST */}
           {activeTab === "cloud" && (
             <div className="space-y-4">
-              <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/20 flex items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-                  <div>
-                    <p className="text-white font-medium text-[11px]">
-                      Automated Weekly Backup Active
-                    </p>
-                    <p className="text-[10px] text-gray-400">
-                      Runs automatically every 7 days (Sundays at 00:00 UTC) via Vercel Cron with Telegram notifications.
-                    </p>
-                  </div>
+              <div
+                className="p-3.5 rounded-xl border border-[var(--accent-primary)]/30 flex items-center gap-3 text-xs"
+                style={{ background: "var(--accent-soft)" }}
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
+                <div>
+                  <p className="font-semibold text-[var(--text-primary)]">
+                    Automated Weekly Backup Active
+                  </p>
+                  <p className="text-[11px] text-[var(--text-secondary)]">
+                    Runs every Sunday at 00:00 UTC via Vercel Cron with Telegram confirmation.
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-semibold text-white text-sm">Stored Cloud Snapshots</h3>
-                  <p className="text-xs text-gray-400">
-                    Snapshots stored in Cloudinary folder <code className="text-indigo-300 font-mono text-[11px]">portfolio_backups/</code>
+                  <h3 className="font-display font-bold text-sm text-[var(--text-primary)]">
+                    Stored Cloud Snapshots
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Cloudinary folder{" "}
+                    <code className="font-mono text-[11px] text-[var(--accent-primary)]">
+                      portfolio_backups/
+                    </code>
                   </p>
                 </div>
 
@@ -697,49 +681,50 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
                     type="button"
                     onClick={fetchCloudBackups}
                     disabled={isLoadingCloudList}
-                    className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white text-xs transition"
                     title="Refresh snapshots"
+                    className="btn-ghost p-2"
                   >
-                    <FaSyncAlt className={isLoadingCloudList ? "animate-spin" : ""} />
+                    <FiRefreshCw
+                      className={`w-3.5 h-3.5 ${isLoadingCloudList ? "animate-spin" : ""}`}
+                    />
                   </button>
                   <button
                     type="button"
                     onClick={handleSaveToCloudinary}
                     disabled={isSavingToCloud}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition disabled:opacity-50"
+                    className="btn-primary px-3.5 py-2 text-xs disabled:opacity-50"
                   >
-                    <FaCloudUploadAlt />
+                    <FiUploadCloud className="w-3.5 h-3.5" />
                     <span>{isSavingToCloud ? "Creating..." : "New Snapshot"}</span>
                   </button>
                 </div>
               </div>
 
               {!isCloudConfigured ? (
-                <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs space-y-2">
+                <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs space-y-2">
                   <div className="flex items-center gap-2 font-semibold">
-                    <FaExclamationTriangle />
+                    <FiAlertTriangle className="w-4 h-4" />
                     <span>Cloudinary Credentials Missing</span>
                   </div>
-                  <p className="text-[11px] text-gray-400">
-                    To enable automatic cloud backup storage, make sure your environment has:
-                  </p>
-                  <pre className="p-2 rounded bg-black/50 text-[11px] font-mono text-gray-300">
-                    NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=...
-                    {"\n"}CLOUDINARY_BACKUP_KEY=... (or CLOUDINARY_API_KEY)
-                    {"\n"}CLOUDINARY_BACKUP_SECRET=... (or CLOUDINARY_API_SECRET)
+                  <pre className="p-3 rounded-lg bg-black/80 text-white text-[11px] font-mono overflow-x-auto">
+                    {`NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=...\nCLOUDINARY_BACKUP_KEY=...\nCLOUDINARY_BACKUP_SECRET=...`}
                   </pre>
                 </div>
               ) : isLoadingCloudList ? (
-                <div className="py-12 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-                  <FaSpinner className="text-lg animate-spin text-indigo-400" />
-                  <span>Loading cloud snapshots from Cloudinary...</span>
+                <div className="py-12 text-center font-mono text-xs text-[var(--text-muted)]">
+                  Loading cloud snapshots...
                 </div>
               ) : cloudBackups.length === 0 ? (
-                <div className="py-10 text-center text-gray-500 text-xs bg-gray-950/40 border border-gray-800 rounded-xl p-6">
-                  <FaCloudUploadAlt className="text-3xl mx-auto mb-2 text-gray-600" />
-                  <p className="font-semibold text-gray-400">No cloud snapshots found yet.</p>
-                  <p className="text-[11px] mt-1 text-gray-500">
-                    Click &ldquo;New Snapshot&rdquo; above to create and store your first database backup in Cloudinary!
+                <div
+                  className="py-10 text-center rounded-2xl border border-dashed border-[var(--border-strong)] p-6 space-y-1"
+                  style={{ background: "var(--bg-base)" }}
+                >
+                  <FiUploadCloud className="w-7 h-7 mx-auto mb-2 text-[var(--text-muted)]" />
+                  <p className="font-display text-sm font-bold text-[var(--text-primary)]">
+                    No cloud snapshots yet
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Click &ldquo;New Snapshot&rdquo; above to upload your first database backup.
                   </p>
                 </div>
               ) : (
@@ -747,19 +732,28 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
                   {cloudBackups.map((b) => (
                     <div
                       key={b.public_id}
-                      className="p-3.5 rounded-xl bg-gray-800/40 border border-gray-800 hover:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition"
+                      className="p-3.5 rounded-xl border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                      style={{ background: "var(--bg-base)" }}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <FaFileCode className="text-indigo-400 flex-shrink-0" />
-                          <span className="font-semibold text-white truncate font-mono text-[11px]">
+                          <FiFileText className="w-3.5 h-3.5 text-[var(--accent-primary)] flex-shrink-0" />
+                          <span className="font-mono font-semibold text-[var(--text-primary)] truncate text-[11px]">
                             {b.name}
                           </span>
                         </div>
-                        <div className="flex items-center gap-3 text-[11px] text-gray-500 mt-1 font-mono">
+                        <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)] mt-1 font-mono">
                           <span>{formatBytes(b.bytes)}</span>
-                          <span>•</span>
-                          <span suppressHydrationWarning>{new Date(b.created_at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+                          <span>&middot;</span>
+                          <span suppressHydrationWarning>
+                            {new Date(b.created_at).toLocaleDateString([], {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}
+                          </span>
                         </div>
                       </div>
 
@@ -768,10 +762,9 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
                           href={b.secure_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white text-[11px] font-medium transition"
-                          title="Download from Cloudinary"
+                          className="btn-ghost px-3 py-1.5 text-[11px]"
                         >
-                          <FaDownload className="text-[10px]" />
+                          <FiDownload className="w-3 h-3" />
                           <span>Download</span>
                         </a>
 
@@ -779,10 +772,9 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
                           type="button"
                           onClick={() => handleCloudRestore(b)}
                           disabled={isRestoring}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 text-[11px] font-semibold transition active:scale-95 disabled:opacity-50"
-                          title="Restore this snapshot into Neon database"
+                          className="btn-primary px-3 py-1.5 text-[11px] disabled:opacity-50"
                         >
-                          <FaCloudDownloadAlt className="text-xs" />
+                          <FiDownloadCloud className="w-3.5 h-3.5" />
                           <span>Restore</span>
                         </button>
                       </div>
@@ -795,17 +787,16 @@ export default function BackupModal({ isOpen, onClose, onRestoreSuccess }: Backu
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-gray-800 bg-gray-950/60 flex items-center justify-between text-xs text-gray-500">
-          <div className="flex items-center gap-1.5">
-            <FaShieldAlt className="text-emerald-400 text-xs" />
+        <div
+          className="px-6 py-3.5 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]"
+          style={{ background: "var(--bg-base)" }}
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <FiShield className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
             <span>PostgreSQL &amp; Cloudinary Engine</span>
-          </div>
+          </span>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white font-medium transition"
-          >
+          <button type="button" onClick={onClose} className="btn-ghost px-4 py-1.5 text-xs">
             Close
           </button>
         </div>

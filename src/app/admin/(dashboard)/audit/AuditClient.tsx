@@ -4,21 +4,15 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import {
-  FaSearch,
-  FaSyncAlt,
-  FaCheckCircle,
-  FaExclamationTriangle,
-  FaTimesCircle,
-  FaExternalLinkAlt,
-  FaPen,
-  FaGlobe,
-  FaImage,
-  FaLanguage,
-  FaClock,
-  FaFilter,
-  FaLink,
-} from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi2";
+  FiSearch,
+  FiRefreshCw,
+  FiCheckCircle,
+  FiAlertTriangle,
+  FiXCircle,
+  FiExternalLink,
+  FiEdit2,
+  FiLink,
+} from "react-icons/fi";
 import type { LinkCheckResult } from "@/app/api/admin/audit/links/route";
 
 export interface PostAuditItem {
@@ -61,11 +55,9 @@ export default function AuditClient({
   const [seoFilter, setSeoFilter] = useState<"all" | "issues_only">("all");
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Single test URL input
   const [customTestUrl, setCustomTestUrl] = useState("");
   const [testingCustomUrl, setTestingCustomUrl] = useState(false);
 
-  // Run full link scan
   const handleScanLinks = async () => {
     setScanningLinks(true);
     const toastId = toast.loading("Crawling articles & projects for broken links...");
@@ -92,7 +84,6 @@ export default function AuditClient({
     }
   };
 
-  // Test custom link
   const handleTestCustomUrl = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customTestUrl.trim()) return;
@@ -133,52 +124,60 @@ export default function AuditClient({
     }
   };
 
-  // SEO Health Diagnostics for each post
   const analyzedPosts = useMemo(() => {
     const sixMonthsAgo = Date.now() - 1000 * 60 * 60 * 24 * 180;
 
     return initialPosts.map((post) => {
       const issues: { type: "error" | "warning"; message: string }[] = [];
 
-      // 1. Title Length Check
       const titleLen = post.title_en.trim().length;
       if (titleLen === 0) issues.push({ type: "error", message: "Missing English Title" });
-      else if (titleLen < 30) issues.push({ type: "warning", message: `Title too short (${titleLen} chars, ideal: 40-70)` });
-      else if (titleLen > 75) issues.push({ type: "warning", message: `Title too long (${titleLen} chars, may truncate in SERP)` });
+      else if (titleLen < 30)
+        issues.push({ type: "warning", message: `Title too short (${titleLen} chars, ideal: 40-70)` });
+      else if (titleLen > 75)
+        issues.push({ type: "warning", message: `Title too long (${titleLen} chars, may truncate in SERP)` });
 
-      // 2. Meta Description Check
       const descLen = (post.excerpt_en || "").trim().length;
-      if (descLen === 0) issues.push({ type: "error", message: "Missing Meta Description / Excerpt" });
-      else if (descLen < 100) issues.push({ type: "warning", message: `Description too short (${descLen} chars, ideal: 120-165)` });
+      if (descLen === 0)
+        issues.push({ type: "error", message: "Missing Meta Description / Excerpt" });
+      else if (descLen < 100)
+        issues.push({
+          type: "warning",
+          message: `Description too short (${descLen} chars, ideal: 120-165)`,
+        });
 
-      // 3. Cover Image Check
       if (!post.cover_image_url || !post.cover_image_url.trim()) {
         issues.push({ type: "warning", message: "Missing Cover / OG Image" });
       }
 
-      // 4. Bangla Localization Check
-      if (!post.title_bn || !post.title_bn.trim() || !post.content_bn || post.content_bn.trim().length < 20) {
+      if (
+        !post.title_bn ||
+        !post.title_bn.trim() ||
+        !post.content_bn ||
+        post.content_bn.trim().length < 20
+      ) {
         issues.push({ type: "warning", message: "Missing Bengali (বাংলা) Translation" });
       }
 
-      // 5. Stale Content Check (>6 months without update)
       const lastUpdate = new Date(post.updated_at || post.published_at || "").getTime();
       if (lastUpdate && lastUpdate < sixMonthsAgo && post.status === "published") {
-        issues.push({ type: "warning", message: "Stale Content (>6 months old, review for freshness)" });
+        issues.push({
+          type: "warning",
+          message: "Stale Content (>6 months old, review for freshness)",
+        });
       }
 
-      const score = Math.max(20, 100 - issues.filter((i) => i.type === "error").length * 30 - issues.filter((i) => i.type === "warning").length * 15);
+      const score = Math.max(
+        20,
+        100 -
+          issues.filter((i) => i.type === "error").length * 30 -
+          issues.filter((i) => i.type === "warning").length * 15
+      );
 
-      return {
-        ...post,
-        issues,
-        score,
-        hasIssues: issues.length > 0,
-      };
+      return { ...post, issues, score, hasIssues: issues.length > 0 };
     });
   }, [initialPosts]);
 
-  // Overall System Health Score
   const healthStats = useMemo(() => {
     const totalPosts = analyzedPosts.length;
     const cleanPosts = analyzedPosts.filter((p) => !p.hasIssues).length;
@@ -186,7 +185,10 @@ export default function AuditClient({
     const missingCovers = analyzedPosts.filter((p) => !p.cover_image_url).length;
     const missingTranslations = analyzedPosts.filter((p) => !p.title_bn || !p.content_bn).length;
 
-    const postQualityAvg = totalPosts > 0 ? Math.round(analyzedPosts.reduce((acc, p) => acc + p.score, 0) / totalPosts) : 100;
+    const postQualityAvg =
+      totalPosts > 0
+        ? Math.round(analyzedPosts.reduce((acc, p) => acc + p.score, 0) / totalPosts)
+        : 100;
     const overallScore = Math.max(10, Math.min(100, postQualityAvg - brokenLinks * 5));
 
     return {
@@ -200,7 +202,6 @@ export default function AuditClient({
     };
   }, [analyzedPosts, linkResults]);
 
-  // Filtered views
   const filteredPosts = useMemo(() => {
     return analyzedPosts.filter((post) => {
       if (seoFilter === "issues_only" && !post.hasIssues) return false;
@@ -225,269 +226,262 @@ export default function AuditClient({
   }, [linkResults, linkFilter, searchQuery]);
 
   return (
-    <div className="max-w-7xl space-y-8 pb-16">
-      {/* Header & Score Row */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div className="max-w-7xl space-y-6 pb-12">
+      {/* Header */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[var(--border)]">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Site SEO &amp; Broken Link Diagnostic Audit
-            </h1>
+          <div className="flex flex-wrap items-center gap-2.5 mb-2">
+            <span className="section-eyebrow">Overview / Diagnostics</span>
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+              className={`font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
                 healthStats.overallScore >= 85
-                  ? "bg-emerald-950/70 border border-emerald-500/40 text-emerald-400"
+                  ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/35"
                   : healthStats.overallScore >= 70
-                  ? "bg-amber-950/70 border border-amber-500/40 text-amber-400"
-                  : "bg-red-950/70 border border-red-500/40 text-red-400"
+                    ? "bg-amber-500/15 text-amber-500 border-amber-500/35"
+                    : "bg-rose-500/15 text-rose-500 border-rose-500/35"
               }`}
             >
-              <HiSparkles className="text-xs" />
               {healthStats.overallScore}/100 Health Score
             </span>
           </div>
-          <p className="text-gray-400 text-sm mt-1">
-            Automated crawler detecting 404 broken links, search snippet readability, missing translations, and image assets.
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            SEO &amp; Broken Link Audit
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)] mt-1">
+            Automated crawler checking external links, snippet readability, localization, and media coverage.
           </p>
         </div>
 
-        {/* Global Action */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleScanLinks}
-            disabled={scanningLinks}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-red-600 via-rose-600 to-indigo-600 hover:opacity-95 text-white shadow-md shadow-rose-900/30 transition active:scale-95 disabled:opacity-50"
-          >
-            <FaSyncAlt className={`text-xs ${scanningLinks ? "animate-spin" : ""}`} />
-            <span>{scanningLinks ? "Scanning All Links..." : "🕷️ Run Full Link Crawler"}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleScanLinks}
+          disabled={scanningLinks}
+          className="btn-primary px-4 py-2.5 text-xs self-start lg:self-auto disabled:opacity-50"
+        >
+          <FiRefreshCw className={`w-3.5 h-3.5 ${scanningLinks ? "animate-spin" : ""}`} />
+          <span>{scanningLinks ? "Scanning All Links..." : "Run Full Link Crawler"}</span>
+        </button>
       </div>
 
-      {/* KPI Diagnostic Cards */}
+      {/* Diagnostic KPI Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        {/* Broken Links */}
-        <div className="bg-gray-900/80 border border-gray-800 rounded-2xl p-4 shadow-sm space-y-1">
-          <p className="text-xs font-medium text-gray-400">Broken External Links</p>
-          <p
-            className={`text-2xl font-bold ${
-              healthStats.brokenLinks > 0 ? "text-red-400" : "text-emerald-400"
-            }`}
+        {[
+          {
+            label: "Broken Links",
+            value: String(healthStats.brokenLinks),
+            sub:
+              healthStats.scannedLinksCount > 0
+                ? `of ${healthStats.scannedLinksCount} checked`
+                : "Not scanned yet",
+            color: healthStats.brokenLinks > 0 ? "#F43F5E" : "var(--accent-primary)",
+          },
+          {
+            label: "SEO Clean Posts",
+            value: `${healthStats.cleanPosts} / ${healthStats.totalPosts}`,
+            sub: "Zero checklist issues",
+            color: "var(--accent-primary)",
+          },
+          {
+            label: "Missing Covers",
+            value: String(healthStats.missingCovers),
+            sub: "Social OG thumbnails",
+            color: healthStats.missingCovers > 0 ? "#F59E0B" : "var(--text-primary)",
+          },
+          {
+            label: "Missing বাংলা",
+            value: String(healthStats.missingTranslations),
+            sub: "Bilingual coverage",
+            color:
+              healthStats.missingTranslations > 0
+                ? "var(--accent-secondary)"
+                : "var(--text-primary)",
+          },
+          {
+            label: "DB Projects",
+            value: String(initialProjects.length),
+            sub: "Tracked entries",
+            color: "var(--text-primary)",
+          },
+        ].map((kpi) => (
+          <div
+            key={kpi.label}
+            className="rounded-2xl border border-[var(--border)] p-4 shadow-card space-y-1"
+            style={{ background: "var(--bg-surface)" }}
           >
-            {healthStats.brokenLinks}
-          </p>
-          <p className="text-[11px] text-gray-500">
-            {healthStats.scannedLinksCount > 0
-              ? `out of ${healthStats.scannedLinksCount} checked`
-              : "Click crawler to scan"}
-          </p>
-        </div>
-
-        {/* Clean Posts */}
-        <div className="bg-gray-900/80 border border-gray-800 rounded-2xl p-4 shadow-sm space-y-1">
-          <p className="text-xs font-medium text-gray-400">100% SEO Ready Posts</p>
-          <p className="text-2xl font-bold text-emerald-400">
-            {healthStats.cleanPosts} / {healthStats.totalPosts}
-          </p>
-          <p className="text-[11px] text-gray-500">Passed all SEO checklists</p>
-        </div>
-
-        {/* Missing Covers */}
-        <div className="bg-gray-900/80 border border-gray-800 rounded-2xl p-4 shadow-sm space-y-1">
-          <p className="text-xs font-medium text-gray-400">Missing Cover Images</p>
-          <p
-            className={`text-2xl font-bold ${
-              healthStats.missingCovers > 0 ? "text-amber-400" : "text-gray-300"
-            }`}
-          >
-            {healthStats.missingCovers}
-          </p>
-          <p className="text-[11px] text-gray-500">Need thumbnail for social sharing</p>
-        </div>
-
-        {/* Missing Translations */}
-        <div className="bg-gray-900/80 border border-gray-800 rounded-2xl p-4 shadow-sm space-y-1">
-          <p className="text-xs font-medium text-gray-400">Missing Bangla Content</p>
-          <p
-            className={`text-2xl font-bold ${
-              healthStats.missingTranslations > 0 ? "text-purple-400" : "text-gray-300"
-            }`}
-          >
-            {healthStats.missingTranslations}
-          </p>
-          <p className="text-[11px] text-gray-500">Regional audience discovery</p>
-        </div>
-
-        {/* Total Projects */}
-        <div className="bg-gray-900/80 border border-gray-800 rounded-2xl p-4 shadow-sm space-y-1">
-          <p className="text-xs font-medium text-gray-400">Live Projects</p>
-          <p className="text-2xl font-bold text-indigo-400">{initialProjects.length}</p>
-          <p className="text-[11px] text-gray-500">Portfolios &amp; Case Studies</p>
-        </div>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+              {kpi.label}
+            </p>
+            <p className="font-display text-2xl font-bold" style={{ color: kpi.color }}>
+              {kpi.value}
+            </p>
+            <p className="text-[11px] text-[var(--text-secondary)]">{kpi.sub}</p>
+          </div>
+        ))}
       </div>
 
-      {/* Manual Quick Link Tester Bar */}
+      {/* Single URL Tester */}
       <form
         onSubmit={handleTestCustomUrl}
-        className="bg-gray-900/90 border border-gray-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-3"
+        className="rounded-2xl border border-[var(--border)] p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shadow-card"
+        style={{ background: "var(--bg-surface)" }}
       >
-        <div className="flex items-center gap-2 text-xs font-semibold text-gray-300 shrink-0">
-          <FaLink className="text-indigo-400" />
-          <span>Quick Single Link Test:</span>
+        <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-secondary)] flex-shrink-0">
+          <FiLink className="w-4 h-4 text-[var(--accent-primary)]" />
+          <span>Quick URL Test:</span>
         </div>
         <input
           type="url"
           required
           value={customTestUrl}
           onChange={(e) => setCustomTestUrl(e.target.value)}
-          placeholder="https://example.com/demo or https://github.com/..."
-          className="flex-1 w-full bg-gray-950 border border-gray-800 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 font-mono"
+          placeholder="https://example.com or https://github.com/..."
+          className="input-field font-mono text-xs flex-1 py-2"
         />
         <button
           type="submit"
           disabled={testingCustomUrl}
-          className="px-4 py-2 rounded-xl text-xs font-semibold bg-gray-800 hover:bg-gray-700 text-white transition active:scale-95 shrink-0 disabled:opacity-50"
+          className="btn-ghost px-4 py-2 text-xs flex-shrink-0 disabled:opacity-50"
         >
           {testingCustomUrl ? "Testing..." : "Test URL"}
         </button>
       </form>
 
-      {/* Tab Selectors & Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-3">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setActiveTab("seo")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
-              activeTab === "seo"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800"
-            }`}
-          >
-            📝 Blog SEO Health ({analyzedPosts.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("links")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
-              activeTab === "links"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800"
-            }`}
-          >
-            <span>🔗 Scanned Links</span>
-            {healthStats.brokenLinks > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-red-500 text-white font-bold">
-                {healthStats.brokenLinks}
-              </span>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("projects")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
-              activeTab === "projects"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800"
-            }`}
-          >
-            🚀 Projects Portfolio ({initialProjects.length})
-          </button>
+      {/* Tabs + Search */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { key: "seo", label: `Blog SEO (${analyzedPosts.length})` },
+              {
+                key: "links",
+                label: `Scanned Links (${linkResults.length})`,
+                badge: healthStats.brokenLinks,
+              },
+              { key: "projects", label: `Projects (${initialProjects.length})` },
+            ] as const
+          ).map((tab) => {
+            const active = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveTab(tab.key)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border transition-all ${
+                  active
+                    ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)] border-transparent font-bold shadow-sm"
+                    : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <span>{tab.label}</span>
+                {"badge" in tab && tab.badge > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-bold">
+                    {tab.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Search */}
-        <div className="relative max-w-xs w-full">
-          <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs" />
+        <div className="relative w-full sm:w-64">
+          <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] w-3.5 h-3.5 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter by title or URL..."
-            className="w-full bg-gray-950 border border-gray-800 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition"
+            className="input-field pl-9 py-2 text-xs"
           />
         </div>
       </div>
 
-      {/* Tab 1: Blog SEO Health Diagnostics */}
+      {/* Tab 1: Blog SEO */}
       {activeTab === "seo" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs">
-              <button
-                onClick={() => setSeoFilter("all")}
-                className={`px-3 py-1 rounded-lg transition ${
-                  seoFilter === "all" ? "bg-gray-800 text-white font-medium" : "text-gray-400 hover:text-white"
-                }`}
-              >
-                All Articles ({analyzedPosts.length})
-              </button>
-              <button
-                onClick={() => setSeoFilter("issues_only")}
-                className={`px-3 py-1 rounded-lg transition ${
-                  seoFilter === "issues_only" ? "bg-amber-950/60 text-amber-300 font-semibold border border-amber-500/30" : "text-gray-400 hover:text-white"
-                }`}
-              >
-                Needs Optimization ({analyzedPosts.filter((p) => p.hasIssues).length})
-              </button>
-            </div>
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <button
+              type="button"
+              onClick={() => setSeoFilter("all")}
+              className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                seoFilter === "all"
+                  ? "bg-[var(--bg-surface)] border-[var(--border-strong)] text-[var(--text-primary)] font-semibold"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              All Articles ({analyzedPosts.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSeoFilter("issues_only")}
+              className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                seoFilter === "issues_only"
+                  ? "bg-amber-500/15 border-amber-500/35 text-amber-500 font-semibold"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              Needs Attention ({analyzedPosts.filter((p) => p.hasIssues).length})
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5">
+          <div className="space-y-3">
             {filteredPosts.map((post) => (
               <div
                 key={post.id}
-                className="bg-gray-900/90 border border-gray-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 hover:border-gray-700 transition"
+                className="rounded-2xl border border-[var(--border)] p-5 shadow-card space-y-3"
+                style={{ background: "var(--bg-surface)" }}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                        className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border ${
                           post.score >= 80
-                            ? "bg-emerald-950 text-emerald-400 border border-emerald-500/30"
+                            ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
                             : post.score >= 60
-                            ? "bg-amber-950 text-amber-400 border border-amber-500/30"
-                            : "bg-red-950 text-red-400 border border-red-500/30"
+                              ? "bg-amber-500/15 text-amber-500 border-amber-500/30"
+                              : "bg-rose-500/15 text-rose-500 border-rose-500/30"
                         }`}
                       >
                         {post.score}% Score
                       </span>
-                      <span className="text-xs text-gray-500 font-mono">/{post.slug}</span>
+                      <span className="font-mono text-xs text-[var(--text-muted)] truncate">
+                        /{post.slug}
+                      </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-white">{post.title_en}</h3>
+                    <h3 className="font-display text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                      {post.title_en}
+                    </h3>
                   </div>
 
                   <Link
                     href={`/admin/posts/${post.id}/edit`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition self-start sm:self-auto shrink-0 shadow-sm"
+                    className="btn-primary px-3.5 py-1.5 text-xs self-start sm:self-auto flex-shrink-0"
                   >
+                    <FiEdit2 className="w-3.5 h-3.5" />
                     <span>Fix in Editor</span>
-                    <FaPen className="text-[10px]" />
                   </Link>
                 </div>
 
-                {/* Issues List or Clean Badge */}
                 {post.issues.length === 0 ? (
-                  <div className="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-950/30 border border-emerald-500/20 px-3 py-2 rounded-xl">
-                    <FaCheckCircle className="text-xs" />
-                    <span>All SEO checks passed! Optimal title length, rich description, and localized content.</span>
+                  <div className="flex items-center gap-2 text-xs text-emerald-500 bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-2 rounded-xl">
+                    <FiCheckCircle className="w-4 h-4 flex-shrink-0" />
+                    <span>All SEO checks passed — optimal title, meta description &amp; localization.</span>
                   </div>
                 ) : (
-                  <div className="space-y-1.5 pt-1">
+                  <div className="space-y-1.5">
                     {post.issues.map((issue, i) => (
                       <div
                         key={i}
-                        className={`flex items-center gap-2 text-xs px-3 py-1.5 rounded-xl border ${
+                        className={`flex items-center gap-2 text-xs px-3.5 py-2 rounded-xl border ${
                           issue.type === "error"
-                            ? "bg-red-950/40 border-red-500/30 text-red-300"
-                            : "bg-amber-950/40 border-amber-500/30 text-amber-300"
+                            ? "bg-rose-500/10 border-rose-500/30 text-rose-500"
+                            : "bg-amber-500/10 border-amber-500/30 text-amber-500"
                         }`}
                       >
                         {issue.type === "error" ? (
-                          <FaTimesCircle className="text-xs shrink-0" />
+                          <FiXCircle className="w-3.5 h-3.5 flex-shrink-0" />
                         ) : (
-                          <FaExclamationTriangle className="text-xs shrink-0" />
+                          <FiAlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
                         )}
                         <span>{issue.message}</span>
                       </div>
@@ -500,52 +494,51 @@ export default function AuditClient({
         </div>
       )}
 
-      {/* Tab 2: Scanned Links Report */}
+      {/* Tab 2: Scanned Links */}
       {activeTab === "links" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs">
+          <div className="flex items-center gap-2 font-mono text-xs">
+            {(
+              [
+                { key: "all", label: `All (${linkResults.length})` },
+                { key: "broken", label: `Broken (${linkResults.filter((l) => !l.ok).length})` },
+                { key: "ok", label: `Healthy (${linkResults.filter((l) => l.ok).length})` },
+              ] as const
+            ).map((f) => (
               <button
-                onClick={() => setLinkFilter("all")}
-                className={`px-3 py-1 rounded-lg transition ${
-                  linkFilter === "all" ? "bg-gray-800 text-white font-medium" : "text-gray-400 hover:text-white"
+                key={f.key}
+                type="button"
+                onClick={() => setLinkFilter(f.key)}
+                className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                  linkFilter === f.key
+                    ? "bg-[var(--bg-surface)] border-[var(--border-strong)] text-[var(--text-primary)] font-semibold"
+                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
-                All Links ({linkResults.length})
+                {f.label}
               </button>
-              <button
-                onClick={() => setLinkFilter("broken")}
-                className={`px-3 py-1 rounded-lg transition ${
-                  linkFilter === "broken" ? "bg-red-950/60 text-red-300 font-semibold border border-red-500/30" : "text-gray-400 hover:text-white"
-                }`}
-              >
-                Broken Only ({linkResults.filter((l) => !l.ok).length})
-              </button>
-              <button
-                onClick={() => setLinkFilter("ok")}
-                className={`px-3 py-1 rounded-lg transition ${
-                  linkFilter === "ok" ? "bg-emerald-950/60 text-emerald-300 font-semibold border border-emerald-500/30" : "text-gray-400 hover:text-white"
-                }`}
-              >
-                Healthy Only ({linkResults.filter((l) => l.ok).length})
-              </button>
-            </div>
+            ))}
           </div>
 
           {linkResults.length === 0 ? (
-            <div className="py-20 text-center bg-gray-900/30 border border-gray-800 rounded-2xl space-y-3">
-              <FaLink className="text-4xl text-gray-600 mx-auto" />
-              <h3 className="text-sm font-semibold text-gray-300">No links scanned yet</h3>
-              <p className="text-xs text-gray-500 max-w-md mx-auto">
-                Click the &ldquo;Run Full Link Crawler&rdquo; button above to automatically test all external GitHub, live demo, and blog citation links.
+            <div
+              className="py-16 text-center rounded-2xl border border-dashed border-[var(--border-strong)] space-y-3"
+              style={{ background: "var(--bg-surface)" }}
+            >
+              <FiLink className="w-8 h-8 text-[var(--text-muted)] mx-auto" />
+              <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+                No links crawled yet
+              </h3>
+              <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
+                Run the crawler to verify every external GitHub, live demo, and article citation link.
               </p>
               <button
                 type="button"
                 onClick={handleScanLinks}
                 disabled={scanningLinks}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition"
+                className="btn-primary px-4 py-2 text-xs"
               >
-                Start Crawler Now 🚀
+                Start Link Crawler
               </button>
             </div>
           ) : (
@@ -553,45 +546,48 @@ export default function AuditClient({
               {filteredLinks.map((l, idx) => (
                 <div
                   key={idx}
-                  className={`bg-gray-900/90 border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition ${
-                    l.ok ? "border-gray-800/80" : "border-red-500/40 bg-red-950/10"
+                  className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
+                    l.ok ? "border-[var(--border)]" : "border-rose-500/40"
                   }`}
+                  style={{ background: "var(--bg-surface)" }}
                 >
                   <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-md font-mono uppercase ${
+                        className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border ${
                           l.ok
-                            ? "bg-emerald-950 text-emerald-400 border border-emerald-500/30"
-                            : "bg-red-950 text-red-400 border border-red-500/30"
+                            ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
+                            : "bg-rose-500/15 text-rose-500 border-rose-500/30"
                         }`}
                       >
                         {l.status > 0 ? `HTTP ${l.status}` : "FAILED"}
                       </span>
-                      <span className="text-gray-400 font-medium truncate">
+                      <span className="text-[var(--text-secondary)] font-medium truncate">
                         Source: {l.sourceTitle}
                       </span>
-                      <span className="text-[10px] text-gray-500 font-mono">({l.latencyMs}ms)</span>
+                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                        {l.latencyMs}ms
+                      </span>
                     </div>
 
-                    <p className="font-mono text-gray-300 text-xs break-all" title={l.url}>
+                    <p className="font-mono text-xs text-[var(--text-primary)] break-all">
                       {l.url}
                     </p>
 
                     {!l.ok && l.error && (
-                      <p className="text-[11px] text-red-400 font-medium">Error: {l.error}</p>
+                      <p className="text-[11px] text-rose-500 font-medium">Error: {l.error}</p>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+                  <div className="flex items-center gap-2 flex-shrink-0">
                     <a
                       href={l.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition"
-                      title="Open target URL in new tab"
+                      className="btn-ghost p-2"
+                      title="Open URL"
                     >
-                      <FaExternalLinkAlt className="text-xs" />
+                      <FiExternalLink className="w-3.5 h-3.5" />
                     </a>
                     <Link
                       href={
@@ -599,7 +595,7 @@ export default function AuditClient({
                           ? "/admin/projects"
                           : `/admin/posts/${l.sourceId}/edit`
                       }
-                      className="px-3 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-indigo-400 hover:text-indigo-300 transition font-medium"
+                      className="btn-ghost px-3 py-2 text-xs"
                     >
                       Edit Source
                     </Link>
@@ -611,7 +607,7 @@ export default function AuditClient({
         </div>
       )}
 
-      {/* Tab 3: Projects Portfolio Audit */}
+      {/* Tab 3: Projects Health */}
       {activeTab === "projects" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {initialProjects.map((prj) => {
@@ -622,56 +618,53 @@ export default function AuditClient({
             return (
               <div
                 key={prj.id}
-                className="bg-gray-900/90 border border-gray-800 rounded-2xl p-5 shadow-sm space-y-3"
+                className="rounded-2xl border border-[var(--border)] p-5 shadow-card space-y-3"
+                style={{ background: "var(--bg-surface)" }}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h4 className="text-base font-bold text-white">{prj.title}</h4>
-                    <p className="text-xs text-gray-400 line-clamp-2 mt-1">{prj.description}</p>
+                  <div className="min-w-0">
+                    <h4 className="font-display text-base font-bold text-[var(--text-primary)] truncate">
+                      {prj.title}
+                    </h4>
+                    <p className="text-xs text-[var(--text-secondary)] line-clamp-2 mt-1">
+                      {prj.description}
+                    </p>
                   </div>
                   <Link
                     href="/admin/projects"
-                    className="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition shrink-0"
+                    className="btn-ghost p-2 flex-shrink-0"
                     title="Edit in Projects Manager"
                   >
-                    <FaPen className="text-xs" />
+                    <FiEdit2 className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
-                {/* Health Check Badges */}
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-gray-800/80 text-[11px]">
-                  <div
-                    className={`flex items-center gap-1.5 p-2 rounded-xl border ${
-                      hasLive
-                        ? "bg-emerald-950/30 border-emerald-500/20 text-emerald-400"
-                        : "bg-red-950/30 border-red-500/20 text-red-400"
-                    }`}
-                  >
-                    {hasLive ? <FaCheckCircle /> : <FaTimesCircle />}
-                    <span>Live Demo</span>
-                  </div>
-
-                  <div
-                    className={`flex items-center gap-1.5 p-2 rounded-xl border ${
-                      hasGithub
-                        ? "bg-emerald-950/30 border-emerald-500/20 text-emerald-400"
-                        : "bg-amber-950/30 border-amber-500/20 text-amber-400"
-                    }`}
-                  >
-                    {hasGithub ? <FaCheckCircle /> : <FaExclamationTriangle />}
-                    <span>GitHub Code</span>
-                  </div>
-
-                  <div
-                    className={`flex items-center gap-1.5 p-2 rounded-xl border ${
-                      hasImage
-                        ? "bg-emerald-950/30 border-emerald-500/20 text-emerald-400"
-                        : "bg-red-950/30 border-red-500/20 text-red-400"
-                    }`}
-                  >
-                    {hasImage ? <FaCheckCircle /> : <FaTimesCircle />}
-                    <span>Hero Image</span>
-                  </div>
+                <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--border)] font-mono text-[11px]">
+                  {[
+                    { ok: hasLive, label: "Live Demo", warn: false },
+                    { ok: hasGithub, label: "GitHub", warn: true },
+                    { ok: hasImage, label: "Thumbnail", warn: false },
+                  ].map((chk) => (
+                    <div
+                      key={chk.label}
+                      className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl border ${
+                        chk.ok
+                          ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-500"
+                          : chk.warn
+                            ? "bg-amber-500/10 border-amber-500/25 text-amber-500"
+                            : "bg-rose-500/10 border-rose-500/25 text-rose-500"
+                      }`}
+                    >
+                      {chk.ok ? (
+                        <FiCheckCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                      ) : chk.warn ? (
+                        <FiAlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
+                      ) : (
+                        <FiXCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                      )}
+                      <span className="truncate">{chk.label}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             );

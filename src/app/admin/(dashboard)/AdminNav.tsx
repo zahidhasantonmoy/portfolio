@@ -111,7 +111,13 @@ export default function AdminNav({
       {/* Mobile Top Bar */}
       <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[var(--glass-bg)] backdrop-blur-xl border-b border-[var(--border)] flex items-center justify-between px-4 z-40">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)] flex-shrink-0" />
+          <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-[var(--border-strong)] flex-shrink-0">
+            <img
+              src="/images/portrait-cafe.jpg"
+              alt="Zahid Studio CMS"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <div className="min-w-0">
             <p className="font-display font-bold text-sm text-[var(--text-primary)] leading-tight">
               Studio CMS
@@ -160,7 +166,13 @@ export default function AdminNav({
       >
         <div className="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
           <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)] flex-shrink-0" />
+            <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-[var(--border-strong)] flex-shrink-0">
+              <img
+                src="/images/portrait-cafe.jpg"
+                alt="Zahid Studio CMS"
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="min-w-0">
               <p className="font-display font-bold text-sm text-[var(--text-primary)] leading-tight">
                 Studio CMS

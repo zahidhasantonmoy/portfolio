@@ -2,10 +2,16 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { FiSend, FiEye, FiCode } from "react-icons/fi";
 
-export default function CampaignSender({ activeSubscribersCount }: { activeSubscribersCount: number }) {
+export default function CampaignSender({
+  activeSubscribersCount,
+}: {
+  activeSubscribersCount: number;
+}) {
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
+  const [previewMode, setPreviewMode] = useState(false);
   const [sending, setSending] = useState(false);
 
   async function handleSend(e: React.FormEvent) {
@@ -20,7 +26,9 @@ export default function CampaignSender({ activeSubscribersCount }: { activeSubsc
       return;
     }
 
-    const confirmSend = window.confirm(`Are you sure you want to send this to ${activeSubscribersCount} subscribers?`);
+    const confirmSend = window.confirm(
+      `Are you sure you want to send this to ${activeSubscribersCount} subscribers?`
+    );
     if (!confirmSend) return;
 
     setSending(true);
@@ -39,8 +47,6 @@ export default function CampaignSender({ activeSubscribersCount }: { activeSubsc
       toast.success(`Successfully sent to ${data.sentCount} subscribers!`);
       setSubject("");
       setBody("");
-      
-      // Refresh the page to show the new campaign in history
       window.location.reload();
     } catch (err: any) {
       toast.error(err.message);
@@ -51,38 +57,97 @@ export default function CampaignSender({ activeSubscribersCount }: { activeSubsc
   }
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-8">
-      <h2 className="text-xl font-bold text-white mb-4">Compose Newsletter</h2>
+    <div
+      className="rounded-2xl border border-[var(--border-strong)] p-6 sm:p-7 shadow-card"
+      style={{ background: "var(--bg-surface)" }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)] mb-5">
+        <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+          Compose Broadcast
+        </h2>
+        <div
+          className="inline-flex items-center p-1 rounded-xl border border-[var(--border)]"
+          style={{ background: "var(--bg-base)" }}
+        >
+          <button
+            type="button"
+            onClick={() => setPreviewMode(false)}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold transition-colors ${
+              !previewMode
+                ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <FiCode className="w-3 h-3" />
+            <span>HTML</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPreviewMode(true)}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold transition-colors ${
+              previewMode
+                ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <FiEye className="w-3 h-3" />
+            <span>Preview</span>
+          </button>
+        </div>
+      </div>
+
       <form onSubmit={handleSend} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Subject</label>
+          <label className="block font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
+            Subject Line *
+          </label>
           <input
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="New tutorial available!"
-            className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-indigo-500"
+            placeholder="New engineering article published!"
+            className="input-field"
             required
           />
         </div>
+
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1">Message (HTML supported)</label>
-          <textarea
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
-            placeholder="<p>Hello! Check out my latest blog post...</p>"
-            rows={8}
-            className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white font-mono text-sm focus:outline-none focus:border-indigo-500"
-            required
-          />
+          <label className="block font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
+            Message Body (HTML supported) *
+          </label>
+
+          {previewMode ? (
+            <div
+              className="min-h-[200px] p-5 rounded-xl border border-[var(--border)] prose prose-sm max-w-none text-[var(--text-primary)]"
+              style={{ background: "var(--bg-base)" }}
+              dangerouslySetInnerHTML={{
+                __html: body || "<p><em>Nothing to preview yet...</em></p>",
+              }}
+            />
+          ) : (
+            <textarea
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              placeholder="<p>Hello! Check out my latest architecture write-up...</p>"
+              rows={8}
+              className="input-field font-mono text-xs resize-y"
+              required
+            />
+          )}
         </div>
-        <button
-          type="submit"
-          disabled={sending || activeSubscribersCount === 0}
-          className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg transition-colors disabled:opacity-50"
-        >
-          {sending ? "Sending..." : `Send to ${activeSubscribersCount} Subscribers`}
-        </button>
+
+        <div className="pt-2 flex justify-end">
+          <button
+            type="submit"
+            disabled={sending || activeSubscribersCount === 0}
+            className="btn-primary px-6 py-2.5 text-xs sm:text-sm disabled:opacity-50"
+          >
+            <FiSend className="w-4 h-4" aria-hidden="true" />
+            <span>
+              {sending ? "Dispatching..." : `Send to ${activeSubscribersCount} Subscribers`}
+            </span>
+          </button>
+        </div>
       </form>
     </div>
   );
