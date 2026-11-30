@@ -140,4 +140,7 @@
   9. **Services & Hire Me (`6206841`):** Rebuilt `ServicesView.tsx` and `MiniContactForm.tsx` (EN & বাংলা) with 8/4 masthead, 2×2 capabilities grid, 4-step workflow, engagement models, and scope-tagged inquiry studio.
   10. **Blog Reading Room (`39ef43e`):** Unified all 7 subcomponents (`ArticleCTA.tsx`, `AuthorMiniCard.tsx`, `BlogInteractions.tsx`, `PostNavigation.tsx`, `RelatedPosts.tsx`, `ShareButtons.tsx`, `SidebarRelatedPosts.tsx`) with Obsidian Signal & Warm Editorial Paper tokens and real author portrait.
   11. **Floating `Ask AI` Assistant & Resume Lead Drawer:** Redesigned `ResumeChatBot.tsx` and `ResumeLeadDrawer.tsx` to replace legacy purple/indigo gradients with cohesive Obsidian/Paper glass styling while keeping voice input, TTS, `/api/chat`, and `/api/contact` lead flows intact.
-- **Verification:** `npx tsc --noEmit` PASS (0 errors). Ready for final `npm run build` check once local `:3000` dev server is stopped.
+- **Verification:**
+  - `npx tsc --noEmit`: PASS (0 errors)
+  - `npm run build`: PASS (exit code 0, all 52/52 routes compiled cleanly including `/`, `/work`, `/work/jerseyvault`, `/bn/work/jerseyvault`, `/services`, `/bn/services`, `/blog`, `/bn/blog`, `/links`, `/journal`, `/newsletter`, and all `/admin/*` routes; shared First Load JS: `89.1 kB`).
+  - Removed deprecated `images.domains` warning in `next.config.js` in favor of `images.remotePatterns`.
