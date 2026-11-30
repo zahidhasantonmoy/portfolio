@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaEye, FaHeart } from 'react-icons/fa';
-import { PiHandsClappingFill } from 'react-icons/pi';
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiEye } from "react-icons/fi";
+import { PiHandsClappingFill } from "react-icons/pi";
 
 interface BlogInteractionsProps {
   slug: string;
@@ -30,9 +30,7 @@ export default function BlogInteractions({
   const pendingClapsRef = useRef(0);
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Load stats and record view on mount
   useEffect(() => {
-    // 1. Fetch live stats
     fetch(`/api/blog/${slug}/stats`)
       .then((res) => res.json())
       .then((data) => {
@@ -41,11 +39,10 @@ export default function BlogInteractions({
       })
       .catch(() => {});
 
-    // 2. Increment view once per session
     const viewedKey = `viewed_post_${slug}`;
     if (!sessionStorage.getItem(viewedKey)) {
-      sessionStorage.setItem(viewedKey, '1');
-      fetch(`/api/blog/${slug}/view`, { method: 'POST' })
+      sessionStorage.setItem(viewedKey, "1");
+      fetch(`/api/blog/${slug}/view`, { method: "POST" })
         .then((res) => res.json())
         .then((data) => {
           if (data.views) setViews(data.views);
@@ -53,7 +50,6 @@ export default function BlogInteractions({
         .catch(() => {});
     }
 
-    // 3. Load user's previous claps
     const storedClaps = localStorage.getItem(`claps_${slug}`);
     if (storedClaps) {
       setUserClaps(parseInt(storedClaps, 10));
@@ -61,31 +57,29 @@ export default function BlogInteractions({
   }, [slug]);
 
   const handleClap = () => {
-    if (userClaps >= 20) return; // max 20 claps per reader
+    if (userClaps >= 20) return;
 
     const newClapCount = userClaps + 1;
     setUserClaps(newClapCount);
     setLikes((prev) => prev + 1);
     localStorage.setItem(`claps_${slug}`, String(newClapCount));
 
-    // Particle burst
     const newParticle: Particle = {
       id: Date.now() + Math.random(),
-      x: (Math.random() - 0.5) * 50,
-      y: -50 - Math.random() * 30,
-      icon: ['👏', '❤️', '🔥', '✨'][Math.floor(Math.random() * 4)],
+      x: (Math.random() - 0.5) * 44,
+      y: -45 - Math.random() * 25,
+      icon: ["👏", "✨", "⚡"][Math.floor(Math.random() * 3)],
     };
     setParticles((prev) => [...prev.slice(-8), newParticle]);
 
-    // Debounce network call
     pendingClapsRef.current += 1;
     if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
     debounceTimerRef.current = setTimeout(() => {
       const countToSend = pendingClapsRef.current;
       pendingClapsRef.current = 0;
       fetch(`/api/blog/${slug}/like`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ count: countToSend }),
       })
         .then((res) => res.json())
@@ -97,38 +91,43 @@ export default function BlogInteractions({
   };
 
   return (
-    <div className="flex items-center gap-4 select-none">
-      {/* Views count badge */}
-      <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700/60 text-xs font-medium text-gray-600 dark:text-gray-300">
-        <FaEye className="text-gray-400 dark:text-gray-400 text-sm" />
+    <div className="flex items-center gap-3 select-none">
+      {/* Views Badge */}
+      <div
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] font-mono text-xs text-[var(--text-secondary)]"
+        style={{ background: "var(--bg-surface)" }}
+      >
+        <FiEye className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
         <span>{views.toLocaleString()} views</span>
       </div>
 
-      {/* Clapper / Like button */}
+      {/* Applaud / Like Button */}
       <div className="relative">
-        <motion.button
+        <button
+          type="button"
           onClick={handleClap}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.92 }}
-          className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold transition shadow-sm border ${
+          style={{
+            background: userClaps > 0 ? "var(--accent-soft)" : "var(--bg-surface)",
+          }}
+          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold transition-all border cursor-pointer active:scale-95 focus-ring ${
             userClaps > 0
-              ? 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
-              : 'bg-gray-100 dark:bg-gray-800/80 border-gray-200 dark:border-gray-700/60 text-gray-700 dark:text-gray-300 hover:border-rose-400/50'
+              ? "border-[var(--accent-primary)]/40 text-[var(--accent-primary)]"
+              : "border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
           }`}
           aria-label="Applaud this post"
         >
           <PiHandsClappingFill
             className={`text-base transition-transform ${
-              userClaps > 0 ? 'text-rose-500 scale-110' : 'text-gray-500'
+              userClaps > 0 ? "text-[var(--accent-primary)] scale-110" : "text-[var(--text-secondary)]"
             }`}
           />
           <span>{likes.toLocaleString()}</span>
           {userClaps > 0 && (
-            <span className="text-[10px] bg-rose-500 text-white rounded-full px-1.5 py-0.2 font-bold ml-0.5">
+            <span className="text-[10px] bg-[var(--accent-primary)] text-[var(--accent-on-primary)] rounded-md px-1.5 py-0.5 font-bold">
               +{userClaps}
             </span>
           )}
-        </motion.button>
+        </button>
 
         {/* Floating particles */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -137,10 +136,10 @@ export default function BlogInteractions({
               <motion.span
                 key={p.id}
                 initial={{ opacity: 1, scale: 0.8, x: 0, y: 0 }}
-                animate={{ opacity: 0, scale: 1.4, x: p.x, y: p.y }}
+                animate={{ opacity: 0, scale: 1.3, x: p.x, y: p.y }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="absolute text-lg font-bold"
+                transition={{ duration: 0.75, ease: "easeOut" }}
+                className="absolute text-base font-bold"
               >
                 {p.icon}
               </motion.span>

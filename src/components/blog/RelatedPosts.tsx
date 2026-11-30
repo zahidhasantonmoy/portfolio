@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FiArrowUpRight, FiClock } from "react-icons/fi";
 import type { Post } from "@/types/blog";
 
 interface RelatedPostsProps {
@@ -9,28 +10,44 @@ interface RelatedPostsProps {
 export default function RelatedPosts({ posts, lang = "en" }: RelatedPostsProps) {
   if (!posts || posts.length === 0) return null;
 
+  const isBn = lang === "bn";
+
   return (
     <div>
-      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
-        Related Articles
-      </h3>
+      <div className="flex items-center gap-3 mb-6">
+        <span className="section-eyebrow">
+          {isBn ? "আরও পড়ুন" : "Continue Reading"}
+        </span>
+        <span className="h-px flex-1 bg-[var(--border)]" />
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {posts.map((post) => {
-          const title = lang === "bn" && post.title_bn ? post.title_bn : post.title_en;
-          const href = lang === "bn" ? `/bn/blog/${post.slug}` : `/blog/${post.slug}`;
+          const title = isBn && post.title_bn ? post.title_bn : post.title_en;
+          const href = isBn ? `/bn/blog/${post.slug}` : `/blog/${post.slug}`;
 
           return (
             <Link
               key={post.id}
               href={href}
-              className="group p-5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition"
+              className="group p-5 rounded-2xl border border-[var(--border)] hover:border-[var(--accent-primary)]/50 transition-all shadow-card flex flex-col justify-between gap-4"
+              style={{ background: "var(--bg-surface)" }}
             >
-              <h4 className="font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition line-clamp-2 mb-2 text-sm">
+              <h4 className="font-display font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors line-clamp-2 text-sm sm:text-[15px] leading-snug">
                 {title}
               </h4>
-              <p className="text-xs text-gray-500">
-                {post.read_time_min} min read
-              </p>
+              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)] pt-3 border-t border-[var(--border)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <FiClock className="w-3 h-3" aria-hidden="true" />
+                  <span>
+                    {post.read_time_min} {isBn ? "মিনিট" : "min read"}
+                  </span>
+                </span>
+                <FiArrowUpRight
+                  className="w-3.5 h-3.5 text-[var(--accent-primary)] opacity-60 group-hover:opacity-100 transition-opacity"
+                  aria-hidden="true"
+                />
+              </div>
             </Link>
           );
         })}
