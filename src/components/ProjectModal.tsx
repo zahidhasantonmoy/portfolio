@@ -1,148 +1,170 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaTimes } from 'react-icons/fa';
-import Image from 'next/image';
+import React, { useState, useEffect } from "react";
+import { FaGithub, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 
 interface Project {
-    id: string;
-    title: string;
-    description: string;
-    images: string[];
-    githubUrl: string;
-    liveUrl: string;
-    category: string;
-    technologies?: string[];
+  id: string;
+  title: string;
+  description: string;
+  images: string[];
+  githubUrl: string;
+  liveUrl: string;
+  category: string;
+  technologies?: string[];
 }
 
 interface ProjectModalProps {
-    project: Project | null;
-    isOpen: boolean;
-    onClose: () => void;
+  project: Project | null;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
 const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
-    if (!project || !isOpen) return null;
+  const [activeImgIndex, setActiveImgIndex] = useState(0);
 
-    return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-            onClick={onClose}
+  useEffect(() => {
+    setActiveImgIndex(0);
+  }, [project?.id]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!project || !isOpen) return null;
+
+  const images = project.images?.length ? project.images : ["/images/og-image.jpg"];
+  const activeSrc = encodeURI(images[activeImgIndex] || images[0]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#03045E]/70 backdrop-blur-md"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+    >
+      <div
+        className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-ocean-lg relative"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close project details"
+          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#03045E]/80 text-white hover:bg-[#00B4D8] hover:text-[#03045E] inline-flex items-center justify-center transition-colors"
         >
-            <motion.div
-                layoutId={`project-${project.id}`}
-                className="bg-white dark:bg-gray-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl relative scrollbar-hide"
-                onClick={(e) => e.stopPropagation()}
+          <FaTimes size={16} />
+        </button>
+
+        {/* Active Image Showcase */}
+        <div className="relative w-full h-56 sm:h-72 md:h-96 bg-[#03045E] overflow-hidden">
+          <img
+            src={activeSrc}
+            alt={project.title}
+            className="w-full h-full object-contain bg-[#020520]"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#03045E] to-transparent pointer-events-none" />
+          <div className="absolute bottom-5 left-5 sm:left-8 right-12 text-white">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#00B4D8] text-[#03045E] mb-2">
+              {project.category}
+            </span>
+            <h2
+              id="project-modal-title"
+              className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"
             >
-                {/* Close Button */}
+              {project.title}
+            </h2>
+          </div>
+        </div>
+
+        {/* Content Body */}
+        <div className="p-6 sm:p-8 space-y-6">
+          {/* Multi-image thumbnail strip */}
+          {images.length > 1 && (
+            <div className="flex gap-2.5 overflow-x-auto pb-2">
+              {images.slice(0, 10).map((img, idx) => (
                 <button
-                    onClick={onClose}
-                    className="absolute top-4 right-4 z-20 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors"
+                  key={`${img}-${idx}`}
+                  type="button"
+                  onClick={() => setActiveImgIndex(idx)}
+                  className={`relative w-20 h-14 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${
+                    idx === activeImgIndex
+                      ? "border-[#00B4D8] ring-2 ring-[#00B4D8]/30"
+                      : "border-[var(--border)] opacity-70 hover:opacity-100"
+                  }`}
                 >
-                    <FaTimes size={20} />
+                  <img
+                    src={encodeURI(img)}
+                    alt={`${project.title} preview ${idx + 1}`}
+                    className="w-full h-full object-cover"
+                  />
                 </button>
+              ))}
+            </div>
+          )}
 
-                {/* Image Header */}
-                <div className="relative w-full h-52 sm:h-64 md:h-96">
-                    <Image
-                        src={project.images[0]}
-                        alt={project.title}
-                        fill
-                        className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-85" />
-                    <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-8 md:left-8 text-white pr-4">
-                        <motion.span
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-block px-3 py-1 bg-blue-600 rounded-full text-xs font-semibold mb-2 sm:mb-3 border border-blue-400/30 shadow-sm"
-                        >
-                            {project.category}
-                        </motion.span>
-                        <motion.h2
-                            layoutId={`title-${project.id}`}
-                            className="text-2xl sm:text-3xl md:text-5xl font-bold break-words leading-tight"
-                        >
-                            {project.title}
-                        </motion.h2>
-                    </div>
-                </div>
+          <div>
+            <h3 className="font-display text-lg font-bold text-[var(--text-primary)] mb-2">
+              Project Overview
+            </h3>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap">
+              {project.description}
+            </p>
+          </div>
 
-                {/* Content */}
-                <div className="p-4 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
+          {project.technologies && project.technologies.length > 0 && (
+            <div>
+              <h3 className="font-display text-lg font-bold text-[var(--text-primary)] mb-3">
+                Tech Stack
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#CAF0F8]/70 text-[#03045E] border border-[#90E0EF] dark:bg-[#0077B6]/25 dark:text-[#CAF0F8] dark:border-[#00B4D8]/35"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
-                    {/* Description */}
-                    <div>
-                        <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">About the Project</h3>
-                        <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed whitespace-pre-wrap break-words">
-                            {project.description}
-                        </p>
-                    </div>
-
-                    {/* Tech Stack */}
-                    {project.technologies && (
-                        <div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Technologies Used</h3>
-                            <div className="flex flex-wrap gap-2">
-                                {project.technologies.map((tech) => (
-                                    <span key={tech} className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium border border-gray-200 dark:border-gray-700">
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Gallery (Simple Grid for now, could be slider) */}
-                    {project.images.length > 1 && (
-                        <div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Gallery</h3>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                {project.images.slice(1).map((img, idx) => (
-                                    <div key={idx} className="relative h-48 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-                                        <Image
-                                            src={img}
-                                            alt={`${project.title} screenshot ${idx + 2}`}
-                                            fill
-                                            className="object-cover hover:scale-105 transition-transform duration-500"
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Actions */}
-                    <div className="flex flex-col sm:flex-row gap-4 pt-6 md:pt-8 border-t border-gray-200 dark:border-gray-800">
-                        {project.liveUrl && (
-                            <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
-                            >
-                                <FaExternalLinkAlt /> Live Demo
-                            </a>
-                        )}
-                        {project.githubUrl && (
-                            <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-2 border border-gray-200 dark:border-gray-700"
-                            >
-                                <FaGithub size={20} /> View Source
-                            </a>
-                        )}
-                    </div>
-                </div>
-            </motion.div>
-        </motion.div>
-    );
+          <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[var(--border)]">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary flex-1 text-sm"
+              >
+                <FaExternalLinkAlt size={14} />
+                <span>Launch Live Demo</span>
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost flex-1 text-sm"
+              >
+                <FaGithub size={16} />
+                <span>Inspect Source Code</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default ProjectModal;

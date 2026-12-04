@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from "framer-motion";
 
 const ScrollProgress = () => {
-    const { scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
-    const scaleX = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
-        restDelta: 0.001
-    });
-
-    return (
-        <motion.div
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 origin-left z-[9999]"
-            style={{ scaleX }}
-        />
-    );
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#03045E] via-[#0077B6] to-[#00B4D8] origin-left z-[9999]"
+      style={{ scaleX }}
+    />
+  );
 };
 
 export default ScrollProgress;

@@ -1,128 +1,156 @@
 "use client";
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaStar } from 'react-icons/fa';
+
+import React, { useState } from "react";
+import { FaStar, FaCheckCircle } from "react-icons/fa";
 
 const ReviewForm = () => {
-    const [rating, setRating] = useState(0);
-    const [hover, setHover] = useState(0);
-    const [name, setName] = useState('');
-    const [comment, setComment] = useState('');
-    const [submitted, setSubmitted] = useState(false);
+  const [rating, setRating] = useState(5);
+  const [hover, setHover] = useState(0);
+  const [name, setName] = useState("");
+  const [comment, setComment] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Simulate submission
-        setTimeout(() => {
-            setSubmitted(true);
-            setRating(0);
-            setName('');
-            setComment('');
-        }, 1000);
-    };
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !comment.trim()) return;
+    setSubmitting(true);
+    try {
+      await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: "review@zahidhasantonmoy.vercel.app",
+          message: `[PORTFOLIO REVIEW · ${rating}/5 Stars]\n${comment.trim()}`,
+        }),
+      }).catch(() => {});
+      setSubmitted(true);
+      setName("");
+      setComment("");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-    return (
-        <section id="review" className="py-16 sm:py-20 transition-colors duration-300" style={{ background: 'var(--bg-surface)' }}>
-            <div className="container mx-auto px-4 sm:px-6">
-                <motion.h2
-                    className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 gradient-text"
-                    initial={{ opacity: 0, y: -50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7 }}
-                    viewport={{ once: true }}
-                >
-                    Leave a Review
-                </motion.h2>
+  return (
+    <section
+      id="review"
+      className="py-20 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)]"
+    >
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <span className="ocean-pill mb-3">07 · Feedback</span>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] mb-2">
+            Worked together? Leave a quick review.
+          </h2>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+            Client &amp; collaborator notes help others understand how I build and communicate.
+          </p>
+        </div>
 
-                <motion.div
-                    className="max-w-2xl mx-auto p-5 sm:p-6 md:p-8 rounded-xl shadow-lg"
-                    style={{ background: 'var(--bg-base)', border: '1px solid var(--border)' }}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
-                >
-                    {submitted ? (
-                        <div className="text-center py-12">
-                            <h3 className="text-2xl font-bold mb-4" style={{ color: 'var(--success)' }}>Thank You!</h3>
-                            <p style={{ color: 'var(--text-secondary)' }}>Your feedback has been submitted successfully.</p>
-                            <button
-                                onClick={() => setSubmitted(false)}
-                                className="mt-6 hover:underline"
-                                style={{ color: 'var(--accent-primary)' }}
-                            >
-                                Submit another review
-                            </button>
-                        </div>
-                    ) : (
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            <div>
-                                <label className="block mb-2 font-medium" style={{ color: 'var(--text-secondary)' }}>Rating</label>
-                                <div className="flex gap-2">
-                                    {[...Array(5)].map((_, index) => {
-                                        const ratingValue = index + 1;
-                                        return (
-                                            <label key={index}>
-                                                <input
-                                                    type="radio"
-                                                    name="rating"
-                                                    value={ratingValue}
-                                                    onClick={() => setRating(ratingValue)}
-                                                    className="hidden"
-                                                />
-                                                <FaStar
-                                                    className="cursor-pointer transition-colors duration-200"
-                                                    color={ratingValue <= (hover || rating) ? "#ffc107" : "var(--border)"}
-                                                    size={30}
-                                                    onMouseEnter={() => setHover(ratingValue)}
-                                                    onMouseLeave={() => setHover(0)}
-                                                />
-                                            </label>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-
-                            <div>
-                                <label htmlFor="name" className="block mb-2 font-medium" style={{ color: 'var(--text-secondary)' }}>Name</label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    required
-                                    className="w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 transition-colors"
-                                    style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', color: 'var(--text-primary)', '--tw-ring-color': 'var(--accent-primary)' } as any}
-                                    placeholder="Your Name"
-                                />
-                            </div>
-
-                            <div>
-                                <label htmlFor="comment" className="block mb-2 font-medium" style={{ color: 'var(--text-secondary)' }}>Comment</label>
-                                <textarea
-                                    id="comment"
-                                    value={comment}
-                                    onChange={(e) => setComment(e.target.value)}
-                                    required
-                                    rows={4}
-                                    className="w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 transition-colors"
-                                    style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', color: 'var(--text-primary)', '--tw-ring-color': 'var(--accent-primary)' } as any}
-                                    placeholder="Share your experience..."
-                                ></textarea>
-                            </div>
-
-                            <button
-                                type="submit"
-                                className="btn-primary w-full py-4 rounded-lg text-base"
-                            >
-                                Submit Review
-                            </button>
-                        </form>
-                    )}
-                </motion.div>
+        <div className="ocean-card rounded-3xl p-6 sm:p-8">
+          {submitted ? (
+            <div className="text-center py-8 space-y-3">
+              <div className="w-14 h-14 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/30 text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center mx-auto">
+                <FaCheckCircle size={28} />
+              </div>
+              <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                Thank you for your review!
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)]">
+                Your feedback has been received and appreciated.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="btn-ghost text-sm mt-2"
+              >
+                Submit another review
+              </button>
             </div>
-        </section>
-    );
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <span className="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                  Your Rating
+                </span>
+                <div className="flex items-center gap-2">
+                  {[1, 2, 3, 4, 5].map((val) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setRating(val)}
+                      onMouseEnter={() => setHover(val)}
+                      onMouseLeave={() => setHover(0)}
+                      aria-label={`Rate ${val} out of 5 stars`}
+                      className="p-1 transition-transform hover:scale-110 focus-ring rounded-lg"
+                    >
+                      <FaStar
+                        size={26}
+                        className={
+                          val <= (hover || rating)
+                            ? "text-[#00B4D8]"
+                            : "text-[var(--border-strong)]"
+                        }
+                      />
+                    </button>
+                  ))}
+                  <span className="ml-2 font-mono text-xs font-semibold text-[var(--accent-primary)]">
+                    {rating}/5
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="review-name"
+                  className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5"
+                >
+                  Name
+                </label>
+                <input
+                  id="review-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name or company"
+                  className="w-full px-4 py-3 rounded-xl text-sm bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] border border-[var(--border-strong)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)] transition"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="review-comment"
+                  className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5"
+                >
+                  Review
+                </label>
+                <textarea
+                  id="review-comment"
+                  required
+                  rows={4}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  placeholder="Share your experience collaborating..."
+                  className="w-full px-4 py-3 rounded-xl text-sm bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] border border-[var(--border-strong)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)] transition"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn-primary w-full py-3.5 text-sm disabled:opacity-60"
+              >
+                {submitting ? "Submitting..." : "Submit Review"}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default ReviewForm;

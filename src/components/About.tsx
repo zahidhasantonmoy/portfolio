@@ -1,98 +1,184 @@
 "use client";
-import React from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+
+import React, { useState } from "react";
+import {
+  CpuChipIcon,
+  CodeBracketSquareIcon,
+  RocketLaunchIcon,
+  PlayCircleIcon,
+  AcademicCapIcon,
+  MapPinIcon,
+} from "@heroicons/react/24/outline";
 
 interface AboutProps {
   aboutMe: string;
 }
 
+const pillars = [
+  {
+    title: "Full-Stack Architecture",
+    desc: "Clean Next.js, React, Node.js, and PostgreSQL/Supabase platforms engineered for speed and concurrency.",
+    icon: CodeBracketSquareIcon,
+  },
+  {
+    title: "Applied AI & Data",
+    desc: "Machine learning models, data pipelines, and practical LLM agent integrations grounded in real datasets.",
+    icon: CpuChipIcon,
+  },
+  {
+    title: "Product Execution",
+    desc: "Mobile apps, PWA security suites, SEO/GEO visibility, and end-to-end deployment on edge infrastructure.",
+    icon: RocketLaunchIcon,
+  },
+];
+
 const About = ({ aboutMe }: AboutProps) => {
-  // Split text into lines for "code" feel, or just wrap it
-  const bioLines = aboutMe.split('\n').filter(line => line.length > 0);
+  const [showIntroVideo, setShowIntroVideo] = useState(false);
+  const paragraphs = aboutMe
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
 
   return (
-    <section id="about" className="py-16 sm:py-20 md:py-24 transition-colors duration-300" style={{ background: 'var(--bg-base)' }}>
-      <div className="container mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-5xl mx-auto"
-        >
-          <div className="flex items-center gap-4 mb-12 justify-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>
-              About Me
-              <span className="gradient-text">.ts</span>
-            </h2>
-          </div>
+    <section
+      id="about"
+      className="py-20 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)] relative overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Heading */}
+        <div className="max-w-2xl mb-12">
+          <span className="ocean-pill mb-3">01 · About Me</span>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            Engineering with clarity, curiosity &amp; measurable craft.
+          </h2>
+        </div>
 
-          {/* VS Code Window */}
-          <div className="rounded-xl overflow-hidden shadow-2xl font-mono text-xs sm:text-sm md:text-base" style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)' }}>
-            {/* Window Header */}
-            <div className="px-4 py-2 flex items-center gap-2" style={{ background: 'var(--bg-surface-hover)', borderBottom: '1px solid var(--border)' }}>
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                <div className="w-3 h-3 rounded-full bg-green-500" />
-              </div>
-              <div className="ml-4 text-xs text-center flex-1" style={{ color: 'var(--text-secondary)' }}>
-                zahid_portfolio.tsx
+        {/* 12-Column Ocean Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left 7 Cols: Narrative + Pillars */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="ocean-card rounded-3xl p-6 sm:p-8 space-y-4">
+              {paragraphs.map((para, idx) => (
+                <p
+                  key={idx}
+                  className={`leading-relaxed ${
+                    idx === 0
+                      ? "text-base sm:text-lg font-medium text-[var(--text-primary)]"
+                      : "text-sm sm:text-base text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {para}
+                </p>
+              ))}
+
+              <div className="pt-4 border-t border-[var(--border)] flex flex-wrap gap-3">
+                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--bg-surface-soft)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)]">
+                  <AcademicCapIcon className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
+                  B.Sc in CSE · BUBT
+                </span>
+                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--bg-surface-soft)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)]">
+                  <MapPinIcon className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
+                  Mirpur, Dhaka, Bangladesh
+                </span>
               </div>
             </div>
 
-            {/* Editor Content */}
-            <div className="p-3 sm:p-4 md:p-8 flex overflow-x-auto">
-              {/* Line Numbers */}
-              <div className="text-right pr-4 select-none mr-4 font-mono" style={{ color: 'var(--text-secondary)', borderRight: '1px solid var(--border)' }}>
-                {Array.from({ length: 12 + bioLines.length }).map((_, i) => (
-                  <div key={i} className="leading-relaxed">{i + 1}</div>
-                ))}
-              </div>
-
-              {/* Code */}
-              <div className="flex-1 leading-relaxed font-mono whitespace-pre-wrap break-words" style={{ color: 'var(--text-secondary)' }}>
-                <div>
-                  <span className="text-purple-400">const</span> <span style={{ color: 'var(--accent-primary)' }}>developer</span> <span style={{ color: 'var(--text-primary)' }}>=</span> <span className="text-yellow-400">{'{'}</span>
-                </div>
-                <div className="pl-4">
-                  <span style={{ color: 'var(--accent-secondary)' }}>name</span>: <span className="text-[#ce9178]">"Zahid Hasan Tonmoy"</span>,
-                </div>
-                <div className="pl-4">
-                  <span style={{ color: 'var(--accent-secondary)' }}>role</span>: <span className="text-[#ce9178]">"Web Developer & AI Enthusiast"</span>,
-                </div>
-                <div className="pl-4">
-                  <span style={{ color: 'var(--accent-secondary)' }}>location</span>: <span className="text-[#ce9178]">"Dhaka, Bangladesh"</span>,
-                </div>
-                <div className="pl-4">
-                  <span style={{ color: 'var(--accent-secondary)' }}>skills</span>: <span className="text-yellow-400">['React', 'Next.js', 'Python', 'AI Agents']</span>,
-                </div>
-                <div className="pl-4">
-                  <span style={{ color: 'var(--accent-secondary)' }}>bio</span>: <span className="text-yellow-400">`</span>
-                </div>
-                {bioLines.map((line, idx) => (
-                  <div key={idx} className="pl-8" style={{ color: 'var(--accent-primary)' }}>
-                    {line}
+            {/* 3 Engineering Pillars */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="ocean-card rounded-2xl p-5 flex flex-col justify-between"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#CAF0F8] dark:bg-[#0077B6]/30 text-[#03045E] dark:text-[#90E0EF] flex items-center justify-center mb-4">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-display font-bold text-base text-[var(--text-primary)] mb-1.5">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                        {pillar.desc}
+                      </p>
+                    </div>
                   </div>
-                ))}
-                <div className="pl-4">
-                  <span className="text-yellow-400">`</span>,
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right 5 Cols: Visual Portraits & Intro Video Card */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            {/* Dual Portrait Mosaic */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="ocean-card rounded-3xl overflow-hidden aspect-[4/5] relative group">
+                <img
+                  src="/images/portrait-cafe.jpg"
+                  alt="Zahid Hasan Tonmoy working at a cafe"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#03045E]/85 to-transparent">
+                  <span className="font-mono text-[11px] text-[#CAF0F8]">
+                    Deep Work · Dhaka
+                  </span>
                 </div>
-                <div className="pl-4">
-                  <span style={{ color: 'var(--accent-secondary)' }}>contact</span>: <span className="text-[#ce9178]">"Via the paper plane below ✈️"</span>,
-                </div>
-                <div>
-                  <span className="text-yellow-400">{'}'}</span>;
-                </div>
-                <br />
-                <div>
-                  <span className="text-purple-400">export default</span> <span style={{ color: 'var(--accent-primary)' }}>developer</span>;
+              </div>
+              <div className="ocean-card rounded-3xl overflow-hidden aspect-[4/5] relative group">
+                <img
+                  src="/images/portrait-street.jpg"
+                  alt="Zahid Hasan Tonmoy outdoors in Dhaka"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#03045E]/85 to-transparent">
+                  <span className="font-mono text-[11px] text-[#CAF0F8]">
+                    Builder Mindset
+                  </span>
                 </div>
               </div>
             </div>
+
+            {/* Intro Video Card */}
+            <div className="ocean-card rounded-3xl overflow-hidden relative flex-1 min-h-[210px] bg-[#03045E]">
+              {showIntroVideo ? (
+                <video
+                  src="/videos/intro.mp4"
+                  poster="/images/intro-poster.jpg"
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full h-full object-cover min-h-[220px]"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowIntroVideo(true)}
+                  className="w-full h-full min-h-[220px] relative group text-left block focus-ring"
+                  aria-label="Play 30-second video introduction"
+                >
+                  <img
+                    src="/images/intro-poster.jpg"
+                    alt="Zahid Hasan Tonmoy video introduction preview"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/90 via-[#03045E]/40 to-[#0077B6]/20" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                    <span className="w-14 h-14 rounded-full bg-[#00B4D8] text-[#03045E] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform mb-3">
+                      <PlayCircleIcon className="w-8 h-8" aria-hidden="true" />
+                    </span>
+                    <p className="font-display font-bold text-white text-base sm:text-lg">
+                      Watch Personal Intro
+                    </p>
+                    <p className="font-mono text-xs text-[#90E0EF] mt-1">
+                      Quick hello &amp; engineering overview
+                    </p>
+                  </div>
+                </button>
+              )}
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,12 +1,16 @@
-'use client';
+"use client";
 
-import React, { useRef } from 'react';
-import Link from 'next/link';
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import Image from 'next/image';
+import React from "react";
+import Link from "next/link";
+import { ArrowTopRightOnSquareIcon, CodeBracketIcon, DocumentMagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 const CASE_STUDY_MAP: Record<string, string> = {
   jerseyvault: "jerseyvault",
+  flexpath: "flexpath",
+  goldpricepredictor: "gold-price-predictor",
+  curiouscartbd: "curious-cart-bd",
+  localdroppro: "localdrop-pro",
+  vortexshield: "vortex-shield",
 };
 
 interface ProjectCardProps {
@@ -16,196 +20,126 @@ interface ProjectCardProps {
   technologies: string[];
   liveUrl: string;
   githubUrl: string;
+  category?: string;
   onClick: () => void;
 }
 
-const ProjectCard = ({ title, description, images, technologies, liveUrl, githubUrl, onClick }: ProjectCardProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const normalizedKey = title.toLowerCase().replace(/[^a-z0-9]/g, '');
+const ProjectCard = ({
+  title,
+  description,
+  images,
+  technologies,
+  liveUrl,
+  githubUrl,
+  category,
+  onClick,
+}: ProjectCardProps) => {
+  const normalizedKey = title.toLowerCase().replace(/[^a-z0-9]/g, "");
   const caseStudySlug = CASE_STUDY_MAP[normalizedKey];
-
-  // Motion values for the tilt effect
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  // Smooth out the motion
-  const xSpring = useSpring(x, { stiffness: 300, damping: 30 });
-  const ySpring = useSpring(y, { stiffness: 300, damping: 30 });
-
-  // Transform mouse x/y to rotation degrees
-  const rotateX = useTransform(ySpring, [-0.5, 0.5], ["12deg", "-12deg"]);
-  const rotateY = useTransform(xSpring, [-0.5, 0.5], ["-12deg", "12deg"]);
-
-  // Dynamic scale on hover
-  const scale = useSpring(1, { stiffness: 300, damping: 30 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-
-    const rect = ref.current.getBoundingClientRect();
-
-    const width = rect.width;
-    const height = rect.height;
-
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-    scale.set(1);
-  };
-
-  const handleMouseEnter = () => {
-    scale.set(1.02);
-  }
-
-  // Glare effect gradient position
-  const diagonalMovement = useTransform<number, number>(
-    [rotateX, rotateY],
-    ([newRotateX, newRotateY]) => {
-      const position: number = newRotateX + newRotateY;
-      return position;
-    }
-  );
-
-  const glareOpacity = useTransform(scale, [1, 1.02], [0, 0.4]);
-  const glareX = useTransform(xSpring, [-0.5, 0.5], ['0%', '100%']);
-  const glareY = useTransform(ySpring, [-0.5, 0.5], ['0%', '100%']);
+  const rawCover = images?.[0] || "/images/og-image.jpg";
+  const coverSrc = encodeURI(rawCover);
 
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onMouseEnter={handleMouseEnter}
-      style={{
-        rotateX,
-        rotateY,
-        scale,
-        transformStyle: "preserve-3d",
-      }}
-      className="relative rounded-xl rounded-tr-[30px] overflow-hidden shadow-xl cursor-pointer group perspective-1000 transform-gpu hover:shadow-glow-sm transition-shadow duration-300"
+    <article
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className="ocean-card rounded-3xl overflow-hidden flex flex-col h-full cursor-pointer group focus-ring"
     >
-      {/* Card background via inline style for token support */}
-      <div className="absolute inset-0" style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)' }} />
-
-      {/* Glare brightness layer */}
-      <motion.div
-        style={{
-          opacity: glareOpacity,
-          background: `radial-gradient(circle at ${50}% ${50}%, rgba(255,255,255,0.8), transparent 60%)`,
-          left: glareX,
-          top: glareY,
-          translateX: '-50%',
-          translateY: '-50%',
-          position: 'absolute',
-          width: '200%',
-          height: '200%',
-          zIndex: 20,
-          pointerEvents: 'none',
-          mixBlendMode: 'overlay'
-        }}
-      />
-
-      <div className="relative h-48 w-full overflow-hidden translate-z-20">
-        <Image
-          src={images[0]}
+      {/* Visual Stage — Direct encoded <img> for instant 0ms rendering */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#03045E]/10 dark:bg-[#020520]">
+        <img
+          src={coverSrc}
           alt={title}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4 translate-z-30">
-          <h3 className="text-xl font-bold text-white shadow-sm">{title}</h3>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/85 via-[#03045E]/15 to-transparent" />
+
+        {category && (
+          <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#03045E]/80 text-[#CAF0F8] border border-[#90E0EF]/35 backdrop-blur-md">
+            {category}
+          </span>
+        )}
+
+        <div className="absolute bottom-3.5 left-4 right-4">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-white leading-snug">
+            {title}
+          </h3>
         </div>
       </div>
 
-      <div className="p-6 relative z-10" style={{ background: 'var(--bg-surface)' }}>
-        <p className="mb-4 line-clamp-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
+      {/* Card Body */}
+      <div className="p-5 sm:p-6 flex flex-col flex-1">
+        <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3 mb-4">
           {description}
         </p>
 
-        {/* Tech tags — uniform bg-accent-primary/10 text-accent-primary */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {technologies.slice(0, 3).map((tech) => (
+        {/* Tech Pills */}
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          {technologies.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="px-2 py-1 rounded-md text-xs font-mono"
-              style={{
-                background: 'rgba(59, 130, 246, 0.1)',
-                color: 'var(--accent-primary)',
-                border: '1px solid rgba(59, 130, 246, 0.2)',
-              }}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-[#CAF0F8]/70 text-[#03045E] border border-[#90E0EF]/80 dark:bg-[#0077B6]/25 dark:text-[#CAF0F8] dark:border-[#00B4D8]/30"
             >
               {tech}
             </span>
           ))}
-          {technologies.length > 3 && (
-            <span className="px-2 py-1 text-xs rounded-md" style={{ background: 'var(--bg-surface-hover)', color: 'var(--text-secondary)' }}>+{technologies.length - 3}</span>
+          {technologies.length > 4 && (
+            <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-[var(--text-muted)] bg-[var(--bg-surface-soft)]">
+              +{technologies.length - 4}
+            </span>
           )}
         </div>
 
-        {/* Button hierarchy fix (per user spec):
-            - Live Demo → ONLY filled button (accent-primary)
-            - Case Study → outline/ghost button with accent-primary border and text
-            - Code → subtle secondary ghost button (text-secondary, subtle border)
-        */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-2">
-          {caseStudySlug && (
-            <Link
-              href={`/work/${caseStudySlug}`}
-              onClick={(e) => e.stopPropagation()}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-all hover:scale-105 hover:bg-blue-500/10"
-              style={{
-                background: 'transparent',
-                color: 'var(--accent-primary)',
-                border: '1px solid var(--accent-primary)',
-              }}
-            >
-              Case Study
-            </Link>
-          )}
-          <div className="flex items-center gap-2 ml-auto">
+        {/* Action Footer */}
+        <div className="mt-auto pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
             {liveUrl && (
-              <motion.a
+              <a
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-primary px-3 py-2 text-xs rounded-lg"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0077B6] text-white hover:bg-[#03045E] dark:bg-[#00B4D8] dark:text-[#020520] dark:hover:bg-[#90E0EF] transition-colors"
               >
-                Live Demo
-              </motion.a>
+                <span>Live</span>
+                <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             )}
             {githubUrl && (
-              <motion.a
+              <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-ghost px-3 py-2 text-xs rounded-lg"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--bg-surface-soft)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
               >
-                Code
-              </motion.a>
+                <CodeBracketIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Code</span>
+              </a>
             )}
           </div>
+
+          {caseStudySlug && (
+            <Link
+              href={`/work/${caseStudySlug}`}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+            >
+              <DocumentMagnifyingGlassIcon className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Case Study</span>
+            </Link>
+          )}
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 };
 

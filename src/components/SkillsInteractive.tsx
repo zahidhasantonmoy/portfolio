@@ -1,218 +1,142 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import TagCloud from 'TagCloud';
-import { motion } from 'framer-motion';
-import { useFilter } from '@/context/FilterContext';
-import { FaCode, FaLaptopCode, FaDatabase, FaBullhorn, FaLayerGroup } from 'react-icons/fa';
+import React from "react";
+import { useFilter } from "@/context/FilterContext";
+import {
+  FaCode,
+  FaLaptopCode,
+  FaDatabase,
+  FaBullhorn,
+  FaLayerGroup,
+} from "react-icons/fa";
+import { XMarkIcon, FunnelIcon } from "@heroicons/react/24/outline";
 
 interface SkillCategory {
-    category: string;
-    items: string[];
+  category: string;
+  items: string[];
 }
 
 interface SkillsInteractiveProps {
-    skills: SkillCategory[];
+  skills: SkillCategory[];
 }
 
-// Icon mapping helper
 const getCategoryIcon = (category: string) => {
-    const lower = category.toLowerCase();
-    if (lower.includes('web')) return <FaCode />;
-    if (lower.includes('framework') || lower.includes('program')) return <FaLaptopCode />;
-    if (lower.includes('data') || lower.includes('ai')) return <FaDatabase />;
-    if (lower.includes('marketing')) return <FaBullhorn />;
-    return <FaLayerGroup />;
+  const lower = category.toLowerCase();
+  if (lower.includes("web") || lower.includes("front")) return <FaCode />;
+  if (lower.includes("framework") || lower.includes("program") || lower.includes("lang"))
+    return <FaLaptopCode />;
+  if (lower.includes("data") || lower.includes("ai") || lower.includes("ml"))
+    return <FaDatabase />;
+  if (lower.includes("marketing") || lower.includes("seo")) return <FaBullhorn />;
+  return <FaLayerGroup />;
 };
 
-// Color mapping using accent tokens
-const getCategoryGradient = (index: number) => {
-    const gradients = [
-        'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-        'linear-gradient(135deg, var(--accent-secondary), var(--accent-primary))',
-        'linear-gradient(135deg, var(--success), var(--accent-secondary))',
-        'linear-gradient(135deg, var(--accent-primary), var(--success))',
-    ];
-    return gradients[index % gradients.length];
-};
+const accentBands = [
+  "from-[#03045E] to-[#0077B6]",
+  "from-[#0077B6] to-[#00B4D8]",
+  "from-[#00B4D8] to-[#0077B6]",
+  "from-[#03045E] to-[#00B4D8]",
+];
 
 const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const { setSelectedSkill, selectedSkill } = useFilter();
-    // Keep a ref to selectedSkill so the click handler always reads the latest value
-    const selectedSkillRef = useRef(selectedSkill);
-    selectedSkillRef.current = selectedSkill;
-    const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const { setSelectedSkill, selectedSkill } = useFilter();
 
-    useEffect(() => {
-        if (!containerRef.current) return;
+  const handleToggleSkill = (skill: string) => {
+    const next = selectedSkill === skill ? null : skill;
+    setSelectedSkill(next);
+  };
 
-        containerRef.current.innerHTML = '';
-
-        const allSkills = skills.flatMap(c => c.items);
-        const texts = allSkills.length > 0 ? allSkills : ['HTML', 'CSS', 'JS', 'React', 'Node'];
-
-        const options = {
-            radius: typeof window !== 'undefined' && window.innerWidth < 640 ? 120 : typeof window !== 'undefined' && window.innerWidth < 1024 ? 200 : 300,
-            maxSpeed: 'normal',
-            initSpeed: 'normal',
-            direction: 135,
-            keep: true,
-            useContainerInlineStyles: false,
-            containerClass: 'tagcloud-container',
-            itemClass: 'tagcloud-item',
-        };
-
-        let clickHandler: ((e: Event) => void) | null = null;
-        let tagContainer: Element | null = null;
-
-        try {
-            // @ts-ignore
-            TagCloud(containerRef.current, texts, options);
-
-            tagContainer = containerRef.current.querySelector('.tagcloud-container');
-            if (tagContainer) {
-                clickHandler = (e: Event) => {
-                    const target = e.target as HTMLElement;
-                    if (target.classList.contains('tagcloud-item')) {
-                        const text = target.innerText;
-                        setSelectedSkill(selectedSkillRef.current === text ? null : text);
-                    }
-                };
-                tagContainer.addEventListener('click', clickHandler);
-            }
-        } catch (error) {
-            console.error("TagCloud init failed:", error);
-        }
-
-        return () => {
-            if (tagContainer && clickHandler) {
-                tagContainer.removeEventListener('click', clickHandler);
-            }
-        };
-    }, [skills]);
-
-    return (
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 min-h-[400px] lg:min-h-[600px] py-6 sm:py-10">
-
-            {/* Left Side: Categories & List */}
-            <div className="w-full lg:w-1/2 space-y-4 sm:space-y-8">
-                <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="glass-card rounded-2xl p-5 sm:p-8"
-                >
-                    <div className="flex justify-between items-center mb-6">
-                        <h3 className="text-xl sm:text-2xl font-bold gradient-text">
-                            Technical Expertise
-                        </h3>
-                        {selectedSkill && (
-                            <button
-                                onClick={() => setSelectedSkill(null)}
-                                className="text-xs font-semibold"
-                                style={{ color: '#EF4444' }}
-                            >
-                                Clear Filter: {selectedSkill}
-                            </button>
-                        )}
-                    </div>
-
-                    <div className="space-y-6">
-                        {skills.map((skillGroup, idx) => (
-                            <motion.div
-                                key={skillGroup.category}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: idx * 0.1 }}
-                                onMouseEnter={() => setActiveCategory(skillGroup.category)}
-                                onMouseLeave={() => setActiveCategory(null)}
-                                className="p-4 rounded-xl transition-all duration-300 border relative overflow-hidden group"
-                                style={{
-                                    background: activeCategory === skillGroup.category ? 'rgba(59, 130, 246, 0.05)' : 'transparent',
-                                    borderColor: activeCategory === skillGroup.category ? 'rgba(59, 130, 246, 0.3)' : 'transparent',
-                                }}
-                            >
-                                <div className="flex items-center gap-4 mb-3 relative z-10">
-                                    <div
-                                        className="p-2 rounded-lg text-white shadow-lg"
-                                        style={{ background: getCategoryGradient(idx) }}
-                                    >
-                                        {getCategoryIcon(skillGroup.category)}
-                                    </div>
-                                    <h4 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
-                                        {skillGroup.category}
-                                    </h4>
-                                </div>
-
-                                <div className="flex flex-wrap gap-2 pl-14 relative z-10">
-                                    {skillGroup.items.map((item) => (
-                                        <button
-                                            key={item}
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                setSelectedSkill(selectedSkill === item ? null : item);
-                                            }}
-                                            className="px-3 py-1 text-sm rounded-full transition-all duration-200"
-                                            style={{
-                                                background: selectedSkill === item ? 'var(--accent-primary)' : 'var(--bg-surface-hover)',
-                                                color: selectedSkill === item ? 'white' : 'var(--text-secondary)',
-                                                transform: selectedSkill === item ? 'scale(1.05)' : 'scale(1)',
-                                                boxShadow: selectedSkill === item ? '0 4px 12px var(--glow-primary)' : 'none',
-                                            }}
-                                        >
-                                            {item}
-                                        </button>
-                                    ))}
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-            </div>
-
-            {/* Right Side: 3D Sphere */}
-            <div className="w-full lg:w-1/2 flex items-center justify-center">
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8 }}
-                    className="relative"
-                >
-                    {/* Glowing background effect */}
-                    <div
-                        className="absolute inset-0 blur-[100px] rounded-full animate-pulse transition-colors duration-500"
-                        style={{ backgroundColor: 'var(--accent-primary)', opacity: 0.15 }}
-                    />
-
-                    <div
-                        ref={containerRef}
-                        className="relative z-10 text-lg font-bold cursor-pointer transition-colors duration-500"
-                        style={{ color: 'var(--text-secondary)' }}
-                    />
-                </motion.div>
-            </div>
-
-            <style jsx global>{`
-        .tagcloud-container {
-          font-family: 'Inter', sans-serif;
-        }
-        .tagcloud-item {
-          display: inline-block;
-          will-change: transform, opacity;
-          cursor: pointer;
-          transition: color 0.2s ease;
-        }
-        .tagcloud-item:hover {
-          color: var(--accent-primary) !important;
-          transform: scale(1.2);
-        }
-        .tagcloud-item {
-            color: inherit; 
-        }
-      `}</style>
+  return (
+    <div className="space-y-6">
+      {/* Interactive Filter Hint Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)]">
+        <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+          <FunnelIcon className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0" aria-hidden="true" />
+          <span>
+            Click any skill tag to highlight matching builds in the Projects showcase above.
+          </span>
         </div>
-    );
+
+        {selectedSkill && (
+          <div className="flex items-center gap-2">
+            <a
+              href="#projects"
+              className="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+            >
+              Jump to Projects ↑
+            </a>
+            <button
+              type="button"
+              onClick={() => setSelectedSkill(null)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#03045E] text-white dark:bg-[#00B4D8] dark:text-[#020520]"
+            >
+              <span>Filter: {selectedSkill}</span>
+              <XMarkIcon className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Domain Capability Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {skills.map((group, idx) => (
+          <div
+            key={group.category}
+            className="ocean-card rounded-3xl p-6 sm:p-7 relative overflow-hidden"
+          >
+            <div
+              className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${
+                accentBands[idx % accentBands.length]
+              }`}
+              aria-hidden="true"
+            />
+            <div className="flex items-center justify-between gap-4 mb-5">
+              <div className="flex items-center gap-3.5">
+                <div
+                  className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${
+                    accentBands[idx % accentBands.length]
+                  } text-white flex items-center justify-center shadow-ocean-sm`}
+                >
+                  {getCategoryIcon(group.category)}
+                </div>
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)]">
+                    {group.category}
+                  </h3>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    {group.items.length} capabilities
+                  </p>
+                </div>
+              </div>
+              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--bg-surface-soft)] text-[var(--accent-primary)] border border-[var(--border)]">
+                0{idx + 1}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {group.items.map((item) => {
+                const isSelected = selectedSkill === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => handleToggleSkill(item)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 focus-ring ${
+                      isSelected
+                        ? "bg-[#0077B6] text-white dark:bg-[#00B4D8] dark:text-[#020520] shadow-ocean-sm scale-[1.03]"
+                        : "bg-[var(--bg-surface-soft)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:bg-[#CAF0F8]/70 dark:hover:bg-[#0077B6]/30"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 };
 
 export default SkillsInteractive;
