@@ -199,7 +199,7 @@ export default async function BlogPostPage({
         />
       )}
 
-      <main className="min-h-screen bg-gray-50 dark:bg-[#0a0a0a]">
+      <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
         {/* Premium Hero Section */}
         <div className="relative w-full h-[60vh] min-h-[400px] flex items-end justify-center overflow-hidden">
           {post.cover_image_url ? (
@@ -220,7 +220,7 @@ export default async function BlogPostPage({
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
             </>
           ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-900 to-purple-900"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7]"></div>
           )}
           
           <div className="relative z-10 max-w-4xl w-full px-6 pb-16 mx-auto text-center">

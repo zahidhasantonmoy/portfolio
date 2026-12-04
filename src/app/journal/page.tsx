@@ -47,7 +47,7 @@ export default async function JournalPage() {
   const entries = await getJournalEntries(30);
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -66,19 +66,15 @@ export default async function JournalPage() {
         }}
       />
       {/* Header */}
-      <section className="bg-gradient-to-br from-gray-900 via-emerald-950 to-gray-900 py-20 px-4">
+      <section className="pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7] text-white">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm mb-6">
-            <span>📓</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-[#90E0EF]/40 text-[#CAF0F8] text-xs font-mono uppercase tracking-wider mb-5">
             <span>Development Journal</span>
           </div>
-          <h1 className="text-4xl font-bold text-white mb-4">
-            Daily Learning{" "}
-            <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
-              Journal
-            </span>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
+            Daily Learning <span className="text-[#90E0EF]">Journal</span>
           </h1>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto">
+          <p className="text-[#CAF0F8]/90 text-base sm:text-lg max-w-xl mx-auto">
             Raw, honest notes from my daily coding journey — what I learned, what broke, and what clicked.
           </p>
         </div>
@@ -105,7 +101,7 @@ export default async function JournalPage() {
                 <Link
                   key={entry.id}
                   href={`/journal/${entry.log_date}`}
-                  className="group block p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-emerald-300 dark:hover:border-emerald-700 transition-all"
+                  className="ocean-card group block p-6 rounded-3xl"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">

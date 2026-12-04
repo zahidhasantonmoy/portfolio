@@ -49,8 +49,8 @@ export default function MiniContactForm({
   if (sent) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
-        <div className="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-          <FaCheck className="text-emerald-400 text-xl" />
+        <div className="w-14 h-14 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 border border-[#90E0EF] flex items-center justify-center">
+          <FaCheck className="text-[#0077B6] dark:text-[#00B4D8] text-xl" />
         </div>
         <p className="font-bold" style={{ color: 'var(--text-primary)' }}>{tx.formSent}</p>
       </div>

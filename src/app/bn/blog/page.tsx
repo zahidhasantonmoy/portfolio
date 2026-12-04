@@ -56,28 +56,25 @@ export default async function BnBlogPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-gray-900 via-indigo-950 to-gray-900 py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm mb-6">
-            <span>🇧🇩</span>
+      <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7] text-white overflow-hidden">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-[#90E0EF]/40 text-[#CAF0F8] text-xs font-mono uppercase tracking-wider mb-5">
             <span>বাংলা ইঞ্জিনিয়ারিং ব্লগ</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
             প্রযুক্তি ও ইঞ্জিনিয়ারিং{" "}
-            <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-              নোটস
-            </span>
+            <span className="text-[#90E0EF]">নোটস</span>
           </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-6">
+          <p className="text-[#CAF0F8]/90 text-base sm:text-lg max-w-2xl mx-auto mb-6">
             MERN স্ট্যাক, Next.js, AI এজেন্টস, পাইথন মেশিন লার্নিং ও স্কেলেবল ওয়েব আর্কিটেকচার — বাস্তব প্রজেক্টের অভিজ্ঞতা বাংলায়।
           </p>
           <Link
             href="/blog"
-            className="text-sm text-gray-500 hover:text-gray-300 transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold text-white border border-white/25 transition"
           >
-            🇬🇧 Read in English →
+            Read in English →
           </Link>
         </div>
       </section>

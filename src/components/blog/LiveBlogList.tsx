@@ -159,9 +159,8 @@ export default function LiveBlogList({
     <div className="space-y-8">
       {/* Search Bar & Stats Bar */}
       <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
-        {/* Real-time Search Input */}
         <div className="relative flex-1 group">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500 transition-colors">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--text-muted)] group-focus-within:text-[var(--accent-primary)] transition-colors">
             <FiSearch className="w-5 h-5" />
           </div>
           <input
@@ -169,15 +168,15 @@ export default function LiveBlogList({
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="w-full pl-11 pr-10 py-3 rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 dark:focus:border-indigo-400 shadow-sm hover:border-gray-300 dark:hover:border-gray-600 transition-all"
+            className="w-full pl-11 pr-10 py-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--glow-primary)] focus:border-[var(--accent-primary)] shadow-ocean-sm transition-all"
           />
           {searchQuery && (
             <button
               onClick={handleClearSearch}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
               title="Clear search"
             >
-              <div className="w-5 h-5 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600">
+              <div className="w-5 h-5 rounded-full bg-[var(--bg-surface-soft)] flex items-center justify-center">
                 <FiX className="w-3.5 h-3.5" />
               </div>
             </button>
@@ -185,8 +184,8 @@ export default function LiveBlogList({
         </div>
 
         {/* Live Count Pill */}
-        <div className="flex items-center gap-2 self-end md:self-auto text-xs font-medium px-3.5 py-2 rounded-xl bg-gray-100/80 dark:bg-gray-800/60 text-gray-600 dark:text-gray-400 border border-gray-200/50 dark:border-gray-700/50 whitespace-nowrap">
-          <FiFilter className="w-3.5 h-3.5 text-indigo-500" />
+        <div className="flex items-center gap-2 self-end md:self-auto text-xs font-medium px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border)] whitespace-nowrap">
+          <FiFilter className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
           <span>{t.showing(filteredPosts.length, basePosts.length)}</span>
         </div>
       </div>
@@ -196,10 +195,10 @@ export default function LiveBlogList({
         {/* All Pill */}
         <button
           onClick={() => handleCategoryClick("")}
-          className={`relative px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border ${
+          className={`relative px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border ${
             !selectedCategory
-              ? "bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/20 scale-[1.02]"
-              : "bg-white dark:bg-gray-800/90 border-gray-200 dark:border-gray-700/80 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/60"
+              ? "bg-[#0077B6] border-[#0077B6] text-white dark:bg-[#00B4D8] dark:border-[#00B4D8] dark:text-[#020520] shadow-ocean-sm"
+              : "bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
           }`}
         >
           <span>{t.all}</span>
@@ -225,10 +224,10 @@ export default function LiveBlogList({
             <button
               key={cat.id}
               onClick={() => handleCategoryClick(cat.slug)}
-              className={`relative px-3.5 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-200 flex items-center gap-2 border ${
+              className={`relative px-3.5 py-2 rounded-xl text-xs md:text-sm font-medium transition-all duration-200 flex items-center gap-2 border ${
                 isSelected
-                  ? "bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/20 scale-[1.02]"
-                  : "bg-white dark:bg-gray-800/90 border-gray-200 dark:border-gray-700/80 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/60"
+                  ? "bg-[#0077B6] border-[#0077B6] text-white dark:bg-[#00B4D8] dark:border-[#00B4D8] dark:text-[#020520] shadow-ocean-sm"
+                  : "bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {/* Category Color Dot */}
@@ -266,7 +265,7 @@ export default function LiveBlogList({
           </div>
           <Link
             href={lang === "bn" ? `/bn/blog/${featured.slug}` : `/blog/${featured.slug}`}
-            className="group block bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-indigo-950/40 dark:via-gray-800/60 dark:to-purple-950/40 border border-indigo-100 dark:border-indigo-900/50 rounded-3xl overflow-hidden hover:border-indigo-300 dark:hover:border-indigo-600 transition-all duration-300 hover:shadow-xl dark:hover:shadow-indigo-950/30"
+            className="ocean-card group block rounded-3xl overflow-hidden"
           >
             <div className="p-7 md:p-9 flex flex-col md:flex-row gap-6 items-center">
               {featured.cover_image_url && (
@@ -347,7 +346,7 @@ export default function LiveBlogList({
             </p>
             <button
               onClick={handleResetAll}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all hover:scale-105 active:scale-95"
+              className="btn-primary text-sm"
             >
               <FiX className="w-4 h-4" />
               <span>{t.resetFilters}</span>

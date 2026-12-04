@@ -63,7 +63,7 @@ export default async function BlogPage({
   ]);
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -82,21 +82,18 @@ export default async function BlogPage({
         }}
       />
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-gray-900 via-indigo-950 to-gray-900 py-14 sm:py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm mb-6">
-            <span>✍️</span>
-            <span>Engineering & AI Blog</span>
+      <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7] text-white overflow-hidden">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-[#90E0EF]/40 text-[#CAF0F8] text-xs font-mono uppercase tracking-wider mb-5">
+            <span>Engineering &amp; AI Blog</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
             Thoughts, Tutorials &amp;{" "}
-            <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-              Dev Notes
-            </span>
+            <span className="text-[#90E0EF]">Dev Notes</span>
           </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="text-[#CAF0F8]/90 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Practical insights on MERN Stack, Next.js, AI Agents, Python ML, and scalable web architecture — everything I&apos;m building and learning as an engineer. Also available in{" "}
-            <Link href="/bn/blog" className="text-indigo-400 hover:text-indigo-300 underline underline-offset-4">
+            <Link href="/bn/blog" className="text-white font-semibold underline underline-offset-4 hover:text-[#90E0EF]">
               বাংলা
             </Link>
             .
@@ -115,15 +112,12 @@ export default async function BlogPage({
         />
 
         {/* Journal CTA */}
-        <div className="mt-16 p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
-          <p className="text-gray-600 dark:text-gray-400 mb-3">
-            Looking for daily learning notes? Check my Development Journal.
+        <div className="mt-16 p-7 ocean-card rounded-3xl text-center">
+          <p className="text-[var(--text-secondary)] mb-4 text-sm sm:text-base">
+            Looking for daily learning notes? Explore my Development Journal.
           </p>
-          <Link
-            href="/journal"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
-          >
-            📓 View Dev Journal →
+          <Link href="/journal" className="btn-ghost text-sm">
+            View Dev Journal →
           </Link>
         </div>
       </div>

@@ -22,11 +22,10 @@ export default function BlogCard({ post, lang = "en" }: BlogCardProps) {
   return (
     <Link
       href={href}
-      className="group flex flex-col bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-lg dark:hover:shadow-indigo-900/20 transition-all duration-200"
+      className="ocean-card group flex flex-col rounded-3xl overflow-hidden h-full focus-ring"
     >
-      {/* Cover Image */}
       {post.cover_image_url ? (
-        <div className="h-44 overflow-hidden bg-gray-100 dark:bg-gray-700">
+        <div className="h-44 overflow-hidden bg-[var(--bg-surface-soft)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.cover_image_url}
@@ -35,38 +34,33 @@ export default function BlogCard({ post, lang = "en" }: BlogCardProps) {
           />
         </div>
       ) : (
-        <div className="h-44 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/40 dark:to-purple-950/40 flex items-center justify-center text-5xl">
-          📝
+        <div className="h-44 bg-gradient-to-br from-[#CAF0F8] via-[#90E0EF]/60 to-[#00B4D8]/30 dark:from-[#03045E] dark:to-[#0077B6]/50 flex items-center justify-center">
+          <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-white/70 dark:bg-[#03045E]/70 text-[#03045E] dark:text-[#CAF0F8] font-bold">
+            Article
+          </span>
         </div>
       )}
 
       <div className="flex flex-col flex-1 p-5">
-        {/* Category */}
         {post.categories && (
-          <span
-            className="self-start text-xs px-2.5 py-0.5 rounded-full text-white font-medium mb-3"
-            style={{ backgroundColor: post.categories.color }}
-          >
+          <span className="self-start font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#CAF0F8] text-[#03045E] dark:bg-[#0077B6]/35 dark:text-[#CAF0F8] font-semibold mb-3">
             {lang === "bn" && post.categories.name_bn
               ? post.categories.name_bn
               : post.categories.name_en}
           </span>
         )}
 
-        {/* Title */}
-        <h2 className="font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition line-clamp-2 mb-2 leading-snug">
+        <h2 className="font-display font-bold text-lg text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition line-clamp-2 mb-2 leading-snug">
           {title}
         </h2>
 
-        {/* Excerpt */}
         {excerpt && (
-          <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 flex-1 mb-4">
+          <p className="text-sm text-[var(--text-secondary)] line-clamp-2 flex-1 mb-4">
             {excerpt}
           </p>
         )}
 
-        {/* Footer meta */}
-        <div className="flex items-center justify-between text-xs text-gray-400 dark:text-gray-500 mt-auto">
+        <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] pt-3 border-t border-[var(--border)] mt-auto">
           <span>{publishDate}</span>
           <span>{post.read_time_min} min read</span>
         </div>

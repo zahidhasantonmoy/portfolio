@@ -101,7 +101,7 @@ export default async function JournalEntryPage({
   };
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] pt-24 pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -173,7 +173,7 @@ export default async function JournalEntryPage({
         <div className="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700">
           <Link
             href="/journal"
-            className="inline-flex items-center gap-2 text-sm text-indigo-500 hover:text-indigo-400 transition"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-primary)] hover:underline transition"
           >
             ← All Journal Entries
           </Link>

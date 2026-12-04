@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { EnvelopeIcon, CheckCircleIcon, SparklesIcon } from "@heroicons/react/24/outline";
 
 export default function NewsletterPage() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [result, setResult] = useState<{ type: "success" | "error"; message: string } | null>(
+    null
+  );
 
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
@@ -36,83 +39,85 @@ export default function NewsletterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center px-4 py-20">
-      <div className="max-w-lg w-full text-center">
-        {/* Icon */}
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-3xl mb-6">
-          📬
-        </div>
-
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
-          Stay in the Loop
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400 mb-8 text-lg">
-          Get notified when I publish new articles about Laravel, React, PostgreSQL,
-          and my development journey.
-        </p>
-
-        {/* What you&apos;ll get */}
-        <ul className="text-left space-y-3 mb-8 bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-          {[
-            "📝 New technical blog posts (English & বাংলা)",
-            "📓 Weekly dev journal highlights",
-            "🔧 Laravel, React & PostgreSQL tutorials",
-            "🚫 No spam, unsubscribe anytime",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-              <span className="mt-0.5">{item.split(" ")[0]}</span>
-              <span>{item.slice(item.indexOf(" ") + 1)}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* Form */}
-        {result?.type === "success" ? (
-          <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-8">
-            <div className="text-4xl mb-3">🎉</div>
-            <p className="text-emerald-700 dark:text-emerald-400 font-semibold text-lg">
-              {result.message}
-            </p>
-            <p className="text-emerald-600 dark:text-emerald-500 text-sm mt-2">
-              I&apos;ll notify you when the next article drops!
-            </p>
+    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex items-center justify-center px-4 pt-28 pb-20 relative overflow-hidden">
+      <div className="absolute inset-0 ocean-grid-bg opacity-50 pointer-events-none" aria-hidden="true" />
+      <div className="max-w-lg w-full relative z-10">
+        <div className="ocean-card rounded-3xl p-8 sm:p-10 text-center">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 text-[#03045E] dark:text-[#90E0EF] mb-5">
+            <EnvelopeIcon className="w-7 h-7" aria-hidden="true" />
           </div>
-        ) : (
-          <form onSubmit={handleSubscribe} className="space-y-4">
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name (optional)"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-600 transition text-sm"
-            />
-            <div className="flex gap-3">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="flex-1 px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-600 transition text-sm"
-              />
-              <button
-                type="submit"
-                disabled={loading}
-                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white font-medium rounded-xl transition text-sm whitespace-nowrap"
+
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] mb-3">
+            Engineering Dispatches
+          </h1>
+          <p className="text-[var(--text-secondary)] mb-7 text-sm sm:text-base leading-relaxed">
+            Get notified when I publish new case studies, Next.js/MERN deep dives, PostgreSQL architecture notes, and applied AI guides.
+          </p>
+
+          <ul className="text-left space-y-2.5 mb-8 bg-[var(--bg-surface-soft)] rounded-2xl p-5 border border-[var(--border)]">
+            {[
+              "Technical blog posts in English & বাংলা",
+              "Weekly engineering journal highlights",
+              "Full-stack, PostgreSQL & AI architecture guides",
+              "Zero spam — one-click unsubscribe anytime",
+            ].map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
               >
-                {loading ? "..." : "Subscribe"}
-              </button>
+                <SparklesIcon className="w-4 h-4 text-[var(--accent-primary)] mt-0.5 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          {result?.type === "success" ? (
+            <div className="bg-[#CAF0F8]/60 dark:bg-[#0077B6]/25 border border-[#00B4D8]/40 rounded-2xl p-6 space-y-2">
+              <CheckCircleIcon className="w-10 h-10 text-[#0077B6] dark:text-[#00B4D8] mx-auto" />
+              <p className="font-display font-bold text-lg text-[var(--text-primary)]">
+                {result.message}
+              </p>
+              <p className="text-xs text-[var(--text-secondary)]">
+                You&apos;re on the list for the next engineering article.
+              </p>
             </div>
+          ) : (
+            <form onSubmit={handleSubscribe} className="space-y-3.5 text-left">
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name (optional)"
+                aria-label="Your name"
+                className="w-full px-4 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)] text-sm"
+              />
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  aria-label="Email address"
+                  className="flex-1 px-4 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)] text-sm"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary text-sm whitespace-nowrap disabled:opacity-60"
+                >
+                  {loading ? "Joining..." : "Subscribe"}
+                </button>
+              </div>
 
-            {result?.type === "error" && (
-              <p className="text-red-500 text-sm">{result.message}</p>
-            )}
-
-            <p className="text-xs text-gray-400">
-              No spam, ever. Unsubscribe with one click anytime.
-            </p>
-          </form>
-        )}
+              {result?.type === "error" && (
+                <p className="text-rose-600 dark:text-rose-400 text-xs font-medium">
+                  {result.message}
+                </p>
+              )}
+            </form>
+          )}
+        </div>
       </div>
     </main>
   );

@@ -110,33 +110,20 @@ export default function ServicesView({ lang }: ServicesViewProps) {
             <div className="absolute -top-20 right-0 w-[400px] h-[400px] rounded-full blur-[100px] opacity-15" style={{ background: 'var(--accent-secondary)' }} />
           </div>
           <div className="relative z-10 max-w-4xl mx-auto text-center">
-            {/* Language Switcher Link (Crawlable SSR link) */}
             <Link
               href={tx.switchHref}
               id="lang-switch-btn"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all mb-5 shadow-sm hover:border-blue-500"
-              style={{
-                background: "var(--bg-surface)",
-                border: "1px solid var(--border)",
-                color: "var(--text-secondary)",
-              }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all mb-5 shadow-sm border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
               title={isBn ? "Switch to English" : "বাংলা সংস্করণে যান"}
             >
               <FaLanguage className="text-sm" /> {tx.switchLang}
             </Link>
 
             {/* Availability Badge */}
-            <div
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-semibold mb-6 shadow-sm border"
-              style={{
-                background: "rgba(34, 197, 94, 0.1)",
-                borderColor: "rgba(34, 197, 94, 0.3)",
-                color: "var(--success)",
-              }}
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            <div className="ocean-pill mb-6 ml-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00B4D8] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0077B6] dark:bg-[#00B4D8]" />
               </span>
               {tx.badge}
             </div>
@@ -163,7 +150,7 @@ export default function ServicesView({ lang }: ServicesViewProps) {
                     color: "var(--text-secondary)",
                   }}
                 >
-                  <Icon className="text-sm text-blue-500" />
+                  <Icon className="text-sm text-[var(--accent-primary)]" />
                   {label}
                 </span>
               ))}
@@ -207,11 +194,7 @@ export default function ServicesView({ lang }: ServicesViewProps) {
               return (
                 <article
                   key={d.title}
-                  className="relative rounded-3xl border p-8 shadow-sm transition-all duration-300 group backdrop-blur-sm hover:border-blue-500/50 hover:shadow-glow-sm"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border)",
-                  }}
+                  className="ocean-card relative rounded-3xl p-8 group"
                 >
                   <div
                     className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 shadow-sm group-hover:scale-110 transition-transform duration-300 border"
@@ -238,7 +221,7 @@ export default function ServicesView({ lang }: ServicesViewProps) {
                         className="flex items-start gap-2 text-sm"
                         style={{ color: "var(--text-primary)" }}
                       >
-                        <FaCheckCircle className="flex-shrink-0 mt-0.5 text-xs text-blue-500" />
+                        <FaCheckCircle className="flex-shrink-0 mt-0.5 text-xs text-[var(--accent-primary)]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -305,11 +288,7 @@ export default function ServicesView({ lang }: ServicesViewProps) {
             {tx.pricingTiers.map((tier) => (
               <div
                 key={tier.label}
-                className="p-6 rounded-2xl text-left border shadow-sm transition-all hover:border-blue-500/50"
-                style={{
-                  background: "var(--bg-surface)",
-                  borderColor: "var(--border)",
-                }}
+                className="ocean-card p-6 rounded-2xl text-left"
               >
                 <p className="font-bold text-sm mb-2" style={{ color: "var(--text-primary)" }}>{tier.label}</p>
                 <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
