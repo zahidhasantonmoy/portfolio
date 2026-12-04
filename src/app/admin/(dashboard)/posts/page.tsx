@@ -3,6 +3,8 @@ import Link from "next/link";
 import PostStatusToggle from "./PostStatusToggle";
 import { FaEye, FaHeart } from "react-icons/fa";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPostsPage({
   searchParams,
 }: {
@@ -10,138 +12,154 @@ export default async function AdminPostsPage({
 }) {
   const { status } = await searchParams;
 
-  let posts;
-  if (status) {
-    posts = await sql`
-      SELECT p.id, p.title_en, p.slug, p.status, p.post_type, p.published_at, p.created_at,
-             COALESCE(p.views, 0) as views, COALESCE(p.likes, 0) as likes, p.read_time_min,
-             c.name_en as cat_name
-      FROM posts p
-      LEFT JOIN categories c ON p.category_id = c.id
-      WHERE p.status = ${status}
-      ORDER BY p.created_at DESC
-    `;
-  } else {
-    posts = await sql`
-      SELECT p.id, p.title_en, p.slug, p.status, p.post_type, p.published_at, p.created_at,
-             COALESCE(p.views, 0) as views, COALESCE(p.likes, 0) as likes, p.read_time_min,
-             c.name_en as cat_name
-      FROM posts p
-      LEFT JOIN categories c ON p.category_id = c.id
-      ORDER BY p.created_at DESC
-    `;
-  }
+  const posts = status
+    ? await sql`
+        SELECT p.id, p.title_en, p.slug, p.status, p.post_type, p.published_at, p.created_at,
+               COALESCE(p.views, 0) as views, COALESCE(p.likes, 0) as likes, p.read_time_min,
+               c.name_en as cat_name
+        FROM posts p
+        LEFT JOIN categories c ON p.category_id = c.id
+        WHERE p.status = ${status}
+        ORDER BY p.created_at DESC
+      `.catch(() => [])
+    : await sql`
+        SELECT p.id, p.title_en, p.slug, p.status, p.post_type, p.published_at, p.created_at,
+               COALESCE(p.views, 0) as views, COALESCE(p.likes, 0) as likes, p.read_time_min,
+               c.name_en as cat_name
+        FROM posts p
+        LEFT JOIN categories c ON p.category_id = c.id
+        ORDER BY p.created_at DESC
+      `.catch(() => []);
 
   return (
     <div className="max-w-5xl">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-white">Blog Posts</h1>
-          <p className="text-gray-400 text-sm mt-1">{posts?.length ?? 0} total</p>
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+            Blog Posts
+          </h1>
+          <p className="text-[var(--text-muted)] text-sm mt-1">
+            {posts?.length ?? 0} total articles
+          </p>
         </div>
-        <Link
-          href="/admin/posts/new"
-          className="self-start sm:self-auto px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-lg transition active:scale-95"
-        >
+        <Link href="/admin/posts/new" className="btn-primary text-sm self-start sm:self-auto">
           + New Post
         </Link>
       </div>
 
-      {/* Filter tabs */}
-      <div className="flex gap-2 mb-6 overflow-x-auto pb-1 scrollbar-none">
-        {["all", "published", "draft", "scheduled"].map((s) => (
-          <Link
-            key={s}
-            href={s === "all" ? "/admin/posts" : `/admin/posts?status=${s}`}
-            className={`px-3 py-1.5 rounded-lg text-sm capitalize whitespace-nowrap transition ${
-              (s === "all" ? !status : status === s)
-                ? "bg-indigo-600 text-white"
-                : "bg-gray-800 text-gray-400 hover:text-white"
-            }`}
-          >
-            {s}
-          </Link>
-        ))}
+      <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
+        {["all", "published", "draft", "scheduled"].map((s) => {
+          const active = s === "all" ? !status : status === s;
+          return (
+            <Link
+              key={s}
+              href={s === "all" ? "/admin/posts" : `/admin/posts?status=${s}`}
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold capitalize whitespace-nowrap transition border ${
+                active
+                  ? "bg-[#0077B6] border-[#0077B6] text-white dark:bg-[#00B4D8] dark:border-[#00B4D8] dark:text-[#020520]"
+                  : "bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)]"
+              }`}
+            >
+              {s}
+            </Link>
+          );
+        })}
       </div>
 
-      {/* Posts Table */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+      <div className="ocean-card rounded-3xl overflow-hidden">
         {(posts ?? []).length === 0 ? (
           <div className="py-16 text-center">
-            <p className="text-4xl mb-3">📝</p>
-            <p className="text-gray-400">No posts yet</p>
-            <Link href="/admin/posts/new" className="mt-3 inline-block text-sm text-indigo-400 hover:text-indigo-300">
+            <p className="text-[var(--text-secondary)] font-medium">No posts yet</p>
+            <Link
+              href="/admin/posts/new"
+              className="mt-3 inline-block text-sm font-semibold text-[var(--accent-primary)] hover:underline"
+            >
               Create your first post →
             </Link>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
-            <thead>
-              <tr className="border-b border-gray-800">
-                <th className="text-left px-6 py-3 text-xs text-gray-500 font-medium uppercase">Title</th>
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase">Type</th>
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase">Status</th>
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase">Engagement</th>
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase">Date</th>
-                <th className="px-4 py-3"></th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-800">
-              {(posts ?? []).map((post: any) => (
-                <tr key={post.id} className="hover:bg-gray-800/50 transition">
-                  <td className="px-6 py-4">
-                    <p className="text-sm text-white font-medium">{post.title_en}</p>
-                    <p className="text-xs text-gray-500 mt-0.5">/blog/{post.slug}</p>
-                  </td>
-                  <td className="px-4 py-4">
-                    <span className="text-xs text-gray-400 capitalize">{post.post_type}</span>
-                  </td>
-                  <td className="px-4 py-4">
-                    <PostStatusToggle postId={post.id} initialStatus={post.status} />
-                  </td>
-                  <td className="px-4 py-4">
-                    <div className="flex items-center gap-3 text-xs text-gray-400">
-                      <span className="flex items-center gap-1">
-                        <FaEye className="text-indigo-400 text-[11px]" />
-                        {post.views}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <FaHeart className="text-rose-400 text-[11px]" />
-                        {post.likes}
-                      </span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4">
-                    <span className="text-xs text-gray-500">
-                      {post.published_at
-                        ? new Date(post.published_at).toLocaleDateString("en-BD")
-                        : new Date(post.created_at).toLocaleDateString("en-BD")}
-                    </span>
-                  </td>
-                  <td className="px-4 py-4 text-right">
-                    <div className="flex items-center justify-end gap-3">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        target="_blank"
-                        className="text-xs text-gray-500 hover:text-gray-300"
-                      >
-                        View ↗
-                      </Link>
-                      <Link
-                        href={`/admin/posts/${post.id}/edit`}
-                        className="text-xs text-indigo-400 hover:text-indigo-300"
-                      >
-                        Edit
-                      </Link>
-                    </div>
-                  </td>
+              <thead>
+                <tr className="border-b border-[var(--border)] bg-[var(--bg-surface-soft)]">
+                  <th className="text-left px-6 py-3.5 text-xs font-mono text-[var(--text-muted)] uppercase">
+                    Title
+                  </th>
+                  <th className="text-left px-4 py-3.5 text-xs font-mono text-[var(--text-muted)] uppercase">
+                    Type
+                  </th>
+                  <th className="text-left px-4 py-3.5 text-xs font-mono text-[var(--text-muted)] uppercase">
+                    Status
+                  </th>
+                  <th className="text-left px-4 py-3.5 text-xs font-mono text-[var(--text-muted)] uppercase">
+                    Engagement
+                  </th>
+                  <th className="text-left px-4 py-3.5 text-xs font-mono text-[var(--text-muted)] uppercase">
+                    Date
+                  </th>
+                  <th className="px-4 py-3.5" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                {(posts ?? []).map((post: any) => (
+                  <tr key={post.id} className="hover:bg-[var(--bg-surface-soft)] transition">
+                    <td className="px-6 py-4">
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">
+                        {post.title_en}
+                      </p>
+                      <p className="text-xs font-mono text-[var(--text-muted)] mt-0.5">
+                        /blog/{post.slug}
+                      </p>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span className="text-xs text-[var(--text-secondary)] capitalize">
+                        {post.post_type}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4">
+                      <PostStatusToggle postId={post.id} initialStatus={post.status} />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
+                        <span className="flex items-center gap-1">
+                          <FaEye className="text-[var(--accent-primary)] text-[11px]" />
+                          {post.views}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <FaHeart className="text-rose-500 text-[11px]" />
+                          {post.likes}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span className="text-xs font-mono text-[var(--text-muted)]">
+                        {post.published_at
+                          ? new Date(post.published_at).toLocaleDateString("en-BD")
+                          : new Date(post.created_at).toLocaleDateString("en-BD")}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 text-right">
+                      <div className="flex items-center justify-end gap-3">
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          target="_blank"
+                          className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                        >
+                          View ↗
+                        </Link>
+                        <Link
+                          href={`/admin/posts/${post.id}/edit`}
+                          className="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                        >
+                          Edit
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

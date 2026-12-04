@@ -357,3 +357,57 @@ img {
   fill: #90E0EF !important;
   font-weight: 600 !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ADMIN OCEAN CONTROL STUDIO THEME BRIDGE
+   Harmonizes all dashboard views inside <main> across Light & Dark modes
+   ═══════════════════════════════════════════════════════════════════ */
+.admin-ocean main .bg-gray-950,
+.admin-ocean main .bg-gray-900\/80 {
+  background-color: var(--bg-base) !important;
+}
+.admin-ocean main .bg-gray-900,
+.admin-ocean main .bg-gray-900\/90,
+.admin-ocean main .bg-gray-900\/70 {
+  background-color: var(--bg-surface) !important;
+}
+.admin-ocean main .bg-gray-800,
+.admin-ocean main .bg-gray-800\/80,
+.admin-ocean main .bg-gray-800\/50 {
+  background-color: var(--bg-surface-soft) !important;
+}
+.admin-ocean main .border-gray-800,
+.admin-ocean main .border-gray-700,
+.admin-ocean main .border-gray-800\/80 {
+  border-color: var(--border) !important;
+}
+.admin-ocean main .divide-gray-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border) !important;
+}
+.admin-ocean main .text-white:not(.btn-primary):not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-rose-600):not(.bg-red-600) {
+  color: var(--text-primary);
+}
+.admin-ocean main .text-gray-300,
+.admin-ocean main .text-gray-400 {
+  color: var(--text-secondary) !important;
+}
+.admin-ocean main .text-gray-500 {
+  color: var(--text-muted) !important;
+}
+.admin-ocean main .bg-indigo-600 {
+  background-color: var(--accent-primary) !important;
+  color: var(--accent-contrast) !important;
+}
+.admin-ocean main .bg-indigo-600:hover,
+.admin-ocean main .hover\:bg-indigo-500:hover {
+  background-color: var(--accent-primary-hover) !important;
+}
+.admin-ocean main .text-indigo-400,
+.admin-ocean main .text-indigo-300 {
+  color: var(--accent-primary) !important;
+}
+.admin-ocean main .border-indigo-500,
+.admin-ocean main .focus\:border-indigo-500:focus {
+  border-color: var(--accent-primary) !important;
+}
+
