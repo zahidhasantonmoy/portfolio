@@ -1,57 +1,43 @@
 "use client";
 
-import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
-import { SunIcon, MoonIcon } from '@heroicons/react/24/solid';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { SunIcon, MoonIcon } from "@heroicons/react/24/solid";
 
 const ThemeSwitcher = () => {
-    const [mounted, setMounted] = useState(false);
-    const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-    if (!mounted) {
-        return null;
-    }
-
-    const isDark = theme === 'dark';
-
+  if (!mounted) {
     return (
-        <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            className="relative p-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all duration-300 focus-ring"
-            aria-label="Toggle Theme"
-        >
-            <AnimatePresence mode="wait" initial={false}>
-                {isDark ? (
-                    <motion.div
-                        key="sun"
-                        initial={{ rotate: -90, opacity: 0, scale: 0 }}
-                        animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                        exit={{ rotate: 90, opacity: 0, scale: 0 }}
-                        transition={{ duration: 0.2 }}
-                    >
-                        <SunIcon className="w-5 h-5 text-amber-400" />
-                    </motion.div>
-                ) : (
-                    <motion.div
-                        key="moon"
-                        initial={{ rotate: 90, opacity: 0, scale: 0 }}
-                        animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                        exit={{ rotate: -90, opacity: 0, scale: 0 }}
-                        transition={{ duration: 0.2 }}
-                    >
-                        <MoonIcon className="w-5 h-5" />
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.button>
+      <div
+        className="w-10 h-10 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]"
+        aria-hidden="true"
+      />
     );
+  }
+
+  const isDark = resolvedTheme === "dark";
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--accent-primary)] transition-all duration-200 focus-ring active:scale-95"
+      aria-label={isDark ? "Switch to Arctic Light Mode" : "Switch to Abyssal Dark Mode"}
+      title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+    >
+      {isDark ? (
+        <SunIcon className="w-5 h-5 text-[#90E0EF]" aria-hidden="true" />
+      ) : (
+        <MoonIcon className="w-5 h-5 text-[#03045E]" aria-hidden="true" />
+      )}
+    </button>
+  );
 };
 
 export default ThemeSwitcher;

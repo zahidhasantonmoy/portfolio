@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono" });
+const outfit = Outfit({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700", "800"],
+});
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zahidhasantonmoy.vercel.app"),
@@ -83,7 +98,10 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: '#030712',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F4FBFE' },
+    { media: '(prefers-color-scheme: dark)', color: '#03045E' },
+  ],
 };
 
 import Providers from "./providers";
@@ -98,7 +116,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         {/* PWA & Mobile Web App Meta Tags */}
-        <meta name="theme-color" content="#030712" />
+        <meta name="theme-color" content="#0077B6" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Zahid Tonmoy" />
@@ -127,7 +145,7 @@ export default function RootLayout({
         {/* Dynamic RSS 2.0 Feed for Blog Syndication & Readers */}
         <link rel="alternate" type="application/rss+xml" title="Zahid Hasan Tonmoy's Blog" href="https://zahidhasantonmoy.vercel.app/rss.xml" />
       </head>
-      <body className={`${inter.className} ${jetbrainsMono.variable}`} style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }} suppressHydrationWarning>
+      <body className={`${plusJakarta.className} ${plusJakarta.variable} ${outfit.variable} ${jetbrainsMono.variable}`} style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }} suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -460,7 +478,7 @@ export default function RootLayout({
               "inLanguage": "en",
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://zahidhasantonmoy.vercel.app/#projects?q={search_term_string}",
+                "target": "https://zahidhasantonmoy.vercel.app/blog?search={search_term_string}",
                 "query-input": "required name=search_term_string"
               }
             })

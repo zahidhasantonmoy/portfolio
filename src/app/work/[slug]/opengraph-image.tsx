@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
-import { getCaseStudyBySlug, getAllCaseStudies } from "@/lib/case-studies";
+import { getCaseStudyBySlug } from "@/lib/case-studies";
+
+export const dynamic = "force-dynamic";
 
 export const size = {
   width: 1200,
@@ -7,11 +9,6 @@ export const size = {
 };
 
 export const contentType = "image/png";
-
-export async function generateStaticParams() {
-  const all = await getAllCaseStudies({ status: "published" });
-  return all.map((cs) => ({ slug: cs.slug }));
-}
 
 export default async function Image({
   params,
@@ -35,7 +32,7 @@ export default async function Image({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "65px 75px",
-          background: "linear-gradient(135deg, #050814 0%, #0c1222 50%, #151a3a 100%)",
+          background: "linear-gradient(135deg, #020520 0%, #03045E 55%, #0077B6 100%)",
           fontFamily: "sans-serif",
           color: "white",
         }}
@@ -50,9 +47,9 @@ export default async function Image({
                 gap: "8px",
                 padding: "8px 20px",
                 borderRadius: "9999px",
-                backgroundColor: "rgba(99, 102, 241, 0.2)",
-                border: "1px solid rgba(99, 102, 241, 0.45)",
-                color: "#a5b4fc",
+                backgroundColor: "rgba(0, 180, 216, 0.18)",
+                border: "1px solid rgba(144, 224, 239, 0.45)",
+                color: "#CAF0F8",
                 fontSize: "18px",
                 fontWeight: 700,
                 letterSpacing: "1px",
@@ -91,7 +88,7 @@ export default async function Image({
               style={{
                 fontSize: "40px",
                 fontWeight: 800,
-                color: "#38bdf8",
+                color: "#90E0EF",
                 letterSpacing: "-0.5px",
               }}
             >
@@ -150,7 +147,7 @@ export default async function Image({
                 width: "56px",
                 height: "56px",
                 borderRadius: "9999px",
-                background: "linear-gradient(135deg, #4f46e5, #06b6d4)",
+                background: "linear-gradient(135deg, #0077B6, #00B4D8)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
