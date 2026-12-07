@@ -287,6 +287,48 @@ h3,
   animation: ocean-pulse-beat 2.2s ease-in-out infinite;
 }
 
+/* Hero CTA specular ocean light sweep (GPU transform only) */
+.ocean-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.ocean-btn-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(202, 240, 248, 0.32) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.65s var(--ease-silk);
+  pointer-events: none;
+}
+
+.ocean-btn-sheen:hover::before {
+  transform: translateX(260%) skewX(-18deg);
+}
+
+/* Gentle bottom scroll cue drift */
+@keyframes ocean-scroll-cue {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.ocean-scroll-cue {
+  animation: ocean-scroll-cue 2.4s ease-in-out infinite;
+}
+
 .glow-border::after {
   content: '';
   position: absolute;
