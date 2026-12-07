@@ -266,7 +266,7 @@ export default function ResumeChatBot() {
   return (
     <aside
       aria-label="AI Assistant"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end print:hidden"
+      className="fixed bottom-24 right-3.5 lg:bottom-6 lg:right-6 z-50 flex flex-col items-end print:hidden"
     >
       <AnimatePresence>
         {isOpen && (
@@ -335,11 +335,10 @@ export default function ResumeChatBot() {
                   className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
-                      m.role === "user"
+                    className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${m.role === "user"
                         ? "bg-[#0077B6] text-white dark:bg-[#00B4D8] dark:text-[#020520] rounded-tr-sm font-medium"
                         : "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border)] rounded-tl-sm shadow-sm"
-                    }`}
+                      }`}
                   >
                     <div className="whitespace-pre-wrap">{renderMessageContent(m.content)}</div>
 
@@ -468,11 +467,10 @@ export default function ResumeChatBot() {
                     type="button"
                     onClick={toggleListening}
                     disabled={isLoading}
-                    className={`p-2 rounded-xl transition ${
-                      isListening
+                    className={`p-2 rounded-xl transition ${isListening
                         ? "bg-rose-600 text-white animate-pulse"
                         : "bg-[var(--bg-surface-soft)] text-[var(--text-secondary)] border border-[var(--border)] hover:text-[var(--accent-primary)]"
-                    }`}
+                      }`}
                     aria-label={isListening ? "Stop voice input" : "Start voice input"}
                   >
                     <FaMicrophone className="text-xs" />
