@@ -1,13 +1,12 @@
-import { getAllPublishedPostsForSitemap } from "@/lib/blog";
+import { getAllPublishedPostsForSitemap, getJournalEntries } from "@/lib/blog";
 import { getAllCaseStudies } from "@/lib/case-studies";
 import type { MetadataRoute } from "next";
 
-export const revalidate = 3600; // 1 hour
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://zahidhasantonmoy.vercel.app";
 
-  // Static pages
   const staticPages: MetadataRoute.Sitemap = [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
     { url: `${base}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
@@ -21,7 +20,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/newsletter`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  // Dynamic case studies
   let caseStudyPages: MetadataRoute.Sitemap = [];
   try {
     const caseStudies = await getAllCaseStudies({ status: "published" });
@@ -46,37 +44,50 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     caseStudyPages = [];
   }
 
-  // Dynamic blog posts
+  let journalPages: MetadataRoute.Sitemap = [];
+  try {
+    const journals = await getJournalEntries(100);
+    journalPages = journals.map((entry) => ({
+      url: `${base}/journal/${entry.log_date}`,
+      lastModified: new Date(entry.created_at || entry.log_date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
+  } catch {
+    journalPages = [];
+  }
+
   try {
     const posts = await getAllPublishedPostsForSitemap();
 
-    const postPages: MetadataRoute.Sitemap = posts.flatMap((post) => {
-      const lastMod = new Date(post.updated_at ?? post.published_at ?? new Date());
-      const pages: MetadataRoute.Sitemap = [
-        {
-          url: `${base}/${post.post_type === "journal" ? "journal" : "blog"}/${post.slug}`,
-          lastModified: lastMod,
-          changeFrequency: "weekly",
-          priority: post.post_type === "blog" ? 0.8 : 0.6,
-        },
-      ];
+    const postPages: MetadataRoute.Sitemap = posts
+      .filter((post: any) => post.post_type === "blog")
+      .flatMap((post: any) => {
+        const lastMod = new Date(post.updated_at ?? post.published_at ?? new Date());
+        const pages: MetadataRoute.Sitemap = [
+          {
+            url: `${base}/blog/${post.slug}`,
+            lastModified: lastMod,
+            changeFrequency: "weekly",
+            priority: 0.8,
+          },
+        ];
 
-      // Add Bangla URL if applicable
-      if (post.post_type === "blog") {
-        pages.push({
-          url: `${base}/bn/blog/${post.slug}`,
-          lastModified: lastMod,
-          changeFrequency: "weekly",
-          priority: 0.6,
-        });
-      }
+        // Emit Bangla URL only when a Bengali translation actually exists
+        if (post.title_bn && String(post.title_bn).trim().length > 0) {
+          pages.push({
+            url: `${base}/bn/blog/${post.slug}`,
+            lastModified: lastMod,
+            changeFrequency: "weekly",
+            priority: 0.7,
+          });
+        }
 
-      return pages;
-    });
+        return pages;
+      });
 
-    return [...staticPages, ...caseStudyPages, ...postPages];
+    return [...staticPages, ...caseStudyPages, ...journalPages, ...postPages];
   } catch {
-    // DB might not be configured yet
-    return [...staticPages, ...caseStudyPages];
+    return [...staticPages, ...caseStudyPages, ...journalPages];
   }
 }

@@ -6,7 +6,7 @@ Zahid Hasan Tonmoy is a MERN Full Stack Developer, Data Analyst, AI Agent Develo
 
 **Portfolio:** https://zahidhasantonmoy.vercel.app  
 **Structured data (JSON):** https://zahidhasantonmoy.vercel.app/api/about  
-**Last updated:** 2026-09-20  
+**Last updated:** 2026-12-07  
 **Availability:** 🟢 Available for Hire (Full-time & Remote Roles)  
 **Location:** Dhaka, Bangladesh  
 **Email:** zahidhasantonmoy.dev@gmail.com  
@@ -52,12 +52,13 @@ Zahid Hasan Tonmoy is a MERN Full Stack Developer, Data Analyst, AI Agent Develo
 
 ## Credentials
 
-- [Software Development Competition Winner 2024](https://zahidhasantonmoy.vercel.app/#achievements): 1st place, Dhaka, Bangladesh
-- [Project Showcase 2nd Place 2024](https://zahidhasantonmoy.vercel.app/#achievements): BUBT CSE Department
-- [Intro to Machine Learning](https://zahidhasantonmoy.vercel.app/#achievements): Kaggle certificate, 2025
-- [Digital Marketing (TAFE)](https://zahidhasantonmoy.vercel.app/#achievements): BUBT–TAFE, Top Performer, 2025
-- [Cyber Hygiene Training](https://zahidhasantonmoy.vercel.app/#achievements): Google.org & Asia Foundation, 2025
-- [Data Analysis Internship](https://zahidhasantonmoy.vercel.app/#achievements): Tech Solutions Ltd., 2022
+- [Project Showcase (SE Mode) — 2nd Place](https://zahidhasantonmoy.vercel.app/#achievements): BUBT CSE Department, Nov 2024
+- [Software Development Competition — Participant](https://zahidhasantonmoy.vercel.app/#achievements): BUBT (SkillXchange), Nov 2024
+- [Intro to Machine Learning](https://zahidhasantonmoy.vercel.app/#achievements): Kaggle certificate, Nov 2025
+- [Digital Marketing (TAFE) — Top Performer](https://zahidhasantonmoy.vercel.app/#achievements): BUBT–TAFE, Oct 2025
+- [Cyber Hygiene Training](https://zahidhasantonmoy.vercel.app/#achievements): Google.org & Asia Foundation, Aug 2025
+- [Python Course](https://zahidhasantonmoy.vercel.app/#achievements): GeeksforGeeks, 2025
+- [Creative Talent Search — Year's Best Talent](https://zahidhasantonmoy.vercel.app/#achievements): Govt. of Bangladesh, 2019
 
 ## Links
 
