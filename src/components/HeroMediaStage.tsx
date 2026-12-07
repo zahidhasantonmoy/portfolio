@@ -9,7 +9,6 @@ export default function HeroMediaStage() {
   const [videoActivated, setVideoActivated] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Desktop-only deferred 8-second loop after LCP; live reduced-motion + Save-Data checks
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -30,7 +29,7 @@ export default function HeroMediaStage() {
 
     let timer: number | undefined;
     if (isDesktop && !reducedQuery.matches && !saveData) {
-      timer = window.setTimeout(() => setVideoActivated(true), 850);
+      timer = window.setTimeout(() => setVideoActivated(true), 900);
     }
 
     return () => {
@@ -39,7 +38,6 @@ export default function HeroMediaStage() {
     };
   }, []);
 
-  // Auto-pause when scrolled offscreen to preserve GPU/battery
   useEffect(() => {
     if (!videoActivated || !stageRef.current) return;
     const observer = new IntersectionObserver(
@@ -90,21 +88,10 @@ export default function HeroMediaStage() {
 
   return (
     <div ref={stageRef} className="relative mx-auto max-w-md lg:max-w-none">
-      {/* Ambient Cyan Halo behind glass frame */}
-      <div
-        className="absolute -inset-2 rounded-[2.25rem] opacity-40 blur-2xl pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 20%, rgba(34,211,238,0.45), transparent 65%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Outer Obsidian Navy & Cyan Glassmorphism Bezel */}
-      <div className="relative rounded-[2rem] p-2.5 sm:p-3 cinema-glass">
-        {/* Compact 16:10 on Mobile, Editorial 4:5 on Desktop */}
-        <div className="relative aspect-[16/10] sm:aspect-[4/5] rounded-[1.4rem] overflow-hidden bg-[#030712]">
-          {/* Instant LCP Poster Image */}
+      {/* Frosted Coolors Ocean Frame (#CAF0F8 -> #90E0EF -> #0077B6) */}
+      <div className="relative rounded-[2rem] p-2.5 sm:p-3 bg-gradient-to-br from-[#CAF0F8] via-[#90E0EF]/60 to-[#0077B6]/30 dark:from-[#0077B6]/40 dark:via-[#03045E] dark:to-[#00B4D8]/30 border border-[var(--border-strong)] shadow-ocean-lg">
+        <div className="relative aspect-[16/10] sm:aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-[#03045E]">
+          {/* Instant LCP WebP Poster */}
           <img
             src="/images/optimized/hero-poster.webp"
             alt="Dhaka night skyline ambience"
@@ -116,7 +103,7 @@ export default function HeroMediaStage() {
             className="w-full h-full object-cover"
           />
 
-          {/* Seamless 8-Second Looping Video */}
+          {/* Deferred 8-Second Looping Video */}
           {videoActivated && (
             <video
               ref={videoRef}
@@ -133,27 +120,19 @@ export default function HeroMediaStage() {
             </video>
           )}
 
-          {/* Feathered Dark Navy Edge Vignette for Seamless Blend */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(3,7,18,0.52) 0%, rgba(3,7,18,0.06) 35%, rgba(3,7,18,0.22) 65%, rgba(3,7,18,0.92) 100%)",
-            }}
-          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/90 via-[#03045E]/20 to-transparent pointer-events-none" />
 
-          {/* Top Cyan Glass HUD */}
+          {/* Top Telemetry Row */}
           <div className="absolute top-3.5 inset-x-3.5 sm:top-4 sm:inset-x-4 flex items-center justify-between gap-2 z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full cinema-glass-soft text-[11px] font-mono text-cyan-100">
-              <MapPinIcon className="w-3.5 h-3.5 text-[#22d3ee]" aria-hidden="true" />
-              <span>DHAKA · 23.81°N</span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#03045E]/78 backdrop-blur-md border border-[#90E0EF]/35 text-[11px] font-mono text-[#CAF0F8]">
+              <MapPinIcon className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
+              DHAKA · 23.81°N
             </span>
-
             <button
               type="button"
               onClick={toggleVideo}
-              aria-label={isPlaying ? "Pause ambient video" : "Play 8-second ambient video"}
-              className="w-11 h-11 rounded-full cinema-glass text-[#22d3ee] hover:bg-[#22d3ee] hover:text-[#030712] inline-flex items-center justify-center transition-colors duration-200 focus-ring cursor-pointer"
+              aria-label={isPlaying ? "Pause ambient video" : "Play ambient video"}
+              className="w-10 h-10 rounded-full bg-[#03045E]/78 backdrop-blur-md border border-[#90E0EF]/35 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
             >
               {isPlaying ? (
                 <PauseIcon className="w-4 h-4" aria-hidden="true" />
@@ -163,9 +142,9 @@ export default function HeroMediaStage() {
             </button>
           </div>
 
-          {/* Bottom Floating Obsidian & Cyan Glass Identity Card */}
-          <div className="absolute bottom-3.5 inset-x-3.5 sm:bottom-4 sm:inset-x-4 rounded-2xl cinema-glass p-3 sm:p-4 flex items-center gap-3.5 text-white z-10">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 border-[#22d3ee]/80 flex-shrink-0 bg-[#030712] shadow-[0_0_20px_-4px_rgba(34,211,238,0.5)]">
+          {/* Bottom Floating Portrait Identity Card */}
+          <div className="absolute bottom-3.5 inset-x-3.5 sm:bottom-4 sm:inset-x-4 rounded-2xl bg-[#03045E]/84 backdrop-blur-xl border border-[#90E0EF]/30 p-3 sm:p-3.5 flex items-center gap-3 text-white z-10">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 border-[#00B4D8] flex-shrink-0 bg-[#07103B]">
               <img
                 src="/images/optimized/portrait-suit.webp"
                 alt="Zahid Hasan Tonmoy portrait"
@@ -176,29 +155,18 @@ export default function HeroMediaStage() {
                 className="w-full h-full object-cover object-top"
               />
             </div>
-
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-display font-bold text-sm sm:text-base text-white truncate">
-                  Zahid Hasan Tonmoy
-                </p>
-                <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-[#22d3ee] px-2 py-0.5 rounded-md bg-[#22d3ee]/10 border border-[#22d3ee]/25">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee] motion-pulse-beat" />
-                  {isPlaying ? "LOOP" : "READY"}
-                </span>
-              </div>
-              <p className="text-xs text-cyan-200/90 truncate mt-0.5">
+              <p className="font-display font-bold text-sm sm:text-base text-white truncate">
+                Zahid Hasan Tonmoy
+              </p>
+              <p className="text-xs text-[#90E0EF] truncate">
                 AI Engineer &amp; Full-Stack Developer
               </p>
-              <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                {["Next.js", "AI Agents", "PostgreSQL"].map((chip) => (
-                  <span
-                    key={chip}
-                    className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-200 border border-white/10"
-                  >
-                    {chip}
-                  </span>
-                ))}
+              <div className="flex items-center gap-2 mt-0.5">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00B4D8] ocean-pulse-beat" />
+                <span className="font-mono text-[10px] text-[#CAF0F8]/85 uppercase tracking-wider">
+                  Shipping Production Apps
+                </span>
               </div>
             </div>
           </div>

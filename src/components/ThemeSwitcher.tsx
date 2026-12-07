@@ -15,7 +15,7 @@ const ThemeSwitcher = () => {
   if (!mounted) {
     return (
       <div
-        className="w-10 h-10 rounded-xl border border-[#22d3ee]/25 bg-white/[0.06]"
+        className="w-10 h-10 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]"
         aria-hidden="true"
       />
     );
@@ -27,14 +27,14 @@ const ThemeSwitcher = () => {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#22d3ee]/30 bg-white/[0.06] text-[#22d3ee] hover:border-[#22d3ee] hover:bg-[#22d3ee]/15 transition-all duration-200 focus-ring active:scale-95 cursor-pointer"
-      aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+      className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--accent-primary)] transition-all duration-200 focus-ring active:scale-95 cursor-pointer"
+      aria-label={isDark ? "Switch to Arctic Light Mode" : "Switch to Abyssal Dark Mode"}
       title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
     >
       {isDark ? (
-        <SunIcon className="w-5 h-5 text-[#22d3ee]" aria-hidden="true" />
+        <SunIcon className="w-5 h-5 text-[#90E0EF]" aria-hidden="true" />
       ) : (
-        <MoonIcon className="w-5 h-5 text-[#67e8f9]" aria-hidden="true" />
+        <MoonIcon className="w-5 h-5 text-[#03045E]" aria-hidden="true" />
       )}
     </button>
   );

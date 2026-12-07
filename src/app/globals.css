@@ -249,112 +249,80 @@ h3,
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   CINEMATIC OBSIDIAN NAVY (#030712) & ELECTRIC CYAN (#22d3ee) GLASS
-   Compositor-friendly surfaces & motion utilities (transform/opacity)
+   OCEAN COMPASS NAVBAR & COMMAND SHEET UTILITIES
+   Pure Coolors Ocean Palette: #03045E · #0077B6 · #00B4D8 · #90E0EF · #CAF0F8
+   Compositor-friendly transitions (transform/opacity)
    ═══════════════════════════════════════════════════════════════════ */
 :root,
 .light,
 .dark {
-  --cinema-navy: #030712;
-  --cinema-navy-elevated: #0b1120;
-  --cinema-cyan: #22d3ee;
-  --cinema-cyan-bright: #67e8f9;
-  --cinema-cyan-muted: rgba(34, 211, 238, 0.14);
-  --cinema-cyan-border: rgba(34, 211, 238, 0.28);
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cinema-glass {
-  background: rgba(3, 7, 18, 0.72);
+.ocean-pod {
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(34, 211, 238, 0.24);
+  border: 1px solid rgba(144, 224, 239, 0.85);
   box-shadow:
-    0 20px 50px -24px rgba(3, 7, 18, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 12px 32px -12px rgba(3, 4, 94, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.cinema-glass-soft {
-  background: rgba(11, 17, 32, 0.62);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(34, 211, 238, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+.dark .ocean-pod {
+  background: rgba(7, 16, 59, 0.82);
+  border: 1px solid rgba(144, 224, 239, 0.24);
+  box-shadow:
+    0 18px 42px -16px rgba(2, 5, 32, 0.85),
+    inset 0 1px 0 rgba(202, 240, 248, 0.08);
 }
 
-.cinema-cta-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.65rem;
-  border-radius: 0.875rem;
-  background: #22d3ee;
-  color: #030712;
-  font-weight: 700;
-  box-shadow: 0 0 28px -6px rgba(34, 211, 238, 0.55);
-  transition:
-    transform 220ms var(--ease-cinematic),
-    background-color 200ms ease,
-    box-shadow 220ms ease;
+.ocean-arc-dock {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(144, 224, 239, 0.9);
+  box-shadow:
+    0 18px 42px -12px rgba(3, 4, 94, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.cinema-cta-primary:hover {
-  background: #67e8f9;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 34px -6px rgba(34, 211, 238, 0.68);
+.dark .ocean-arc-dock {
+  background: rgba(7, 16, 59, 0.90);
+  border: 1px solid rgba(0, 180, 216, 0.35);
+  box-shadow:
+    0 20px 48px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(202, 240, 248, 0.1);
 }
 
-.cinema-cta-primary:active {
-  transform: translateY(0) scale(0.98);
+@keyframes chapter-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.cinema-cta-glass {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.65rem;
-  border-radius: 0.875rem;
-  background: rgba(3, 7, 18, 0.64);
-  color: #f8fafc;
-  font-weight: 600;
-  border: 1px solid rgba(34, 211, 238, 0.34);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition:
-    transform 220ms var(--ease-cinematic),
-    border-color 200ms ease,
-    background-color 200ms ease,
-    color 200ms ease;
+.animate-chapter-slide {
+  animation: chapter-slide-in 260ms var(--ease-silk) both;
 }
 
-.cinema-cta-glass:hover {
-  border-color: #22d3ee;
-  background: rgba(34, 211, 238, 0.14);
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.cinema-cta-glass:active {
-  transform: translateY(0) scale(0.98);
-}
-
-@keyframes cinema-pulse-beat {
+@keyframes ocean-pulse-beat {
   0%, 100% {
     transform: scale(1);
     opacity: 1;
   }
   50% {
-    transform: scale(1.25);
+    transform: scale(1.22);
     opacity: 0.65;
   }
 }
 
-.motion-pulse-beat {
-  animation: cinema-pulse-beat 2.2s ease-in-out infinite;
+.ocean-pulse-beat {
+  animation: ocean-pulse-beat 2.2s ease-in-out infinite;
 }
 
 .glow-border::after {
