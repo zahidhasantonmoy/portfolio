@@ -1,24 +1,27 @@
-import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
 import SkillSection from "@/components/SkillSection";
+import Achievements from "@/components/Achievements";
+import GitHubSection from "@/components/GitHubSection";
+import TimelineSection from "@/components/TimelineSection";
+import ReviewForm from "@/components/ReviewForm";
+import Contact from "@/components/Contact";
 import ScrollProgress from "@/components/ScrollProgress";
 import data from "@/data/data.json";
 import { FilterProvider } from "@/context/FilterContext";
-
-const Achievements = dynamic(() => import("@/components/Achievements"), { ssr: true });
-const GitHubSection = dynamic(() => import("@/components/GitHubSection"), { ssr: true });
-const TimelineSection = dynamic(() => import("@/components/TimelineSection"), { ssr: true });
-const ReviewForm = dynamic(() => import("@/components/ReviewForm"), { ssr: true });
-const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
+import type { GitHubStatsResponse } from "@/lib/github-stats";
 
 export default function HomePageContent({
   dbProjects,
   dbSkills,
+  githubStats,
+  publishedCaseStudySlugs = ["jerseyvault"],
 }: {
   dbProjects?: any[];
   dbSkills?: any[];
+  githubStats?: GitHubStatsResponse | null;
+  publishedCaseStudySlugs?: string[];
 }) {
   const mappedProjects =
     dbProjects && dbProjects.length > 0
@@ -85,11 +88,14 @@ export default function HomePageContent({
       <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
         <Hero name={data.name} title={data.title} />
         <About aboutMe={data.aboutMe} />
-        <Projects projects={mappedProjects} />
+        <Projects
+          projects={mappedProjects}
+          publishedCaseStudySlugs={publishedCaseStudySlugs}
+        />
 
         <section
           id="skills"
-          className="py-20 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)]"
+          className="py-16 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10">
@@ -102,7 +108,7 @@ export default function HomePageContent({
           </div>
         </section>
 
-        <GitHubSection />
+        <GitHubSection initialStats={githubStats} />
         <Achievements />
         <TimelineSection />
         <ReviewForm />

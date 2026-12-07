@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { FaGraduationCap, FaAward, FaLightbulb } from "react-icons/fa";
 
@@ -85,9 +83,8 @@ const TimelineSection = () => {
               return (
                 <div
                   key={`${event.title}-${idx}`}
-                  className={`relative flex items-start md:items-center ${
-                    isEven ? "md:flex-row" : "md:flex-row-reverse"
-                  }`}
+                  className={`relative flex items-start md:items-center ${isEven ? "md:flex-row" : "md:flex-row-reverse"
+                    }`}
                 >
                   {/* Milestone Node */}
                   <div className="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-[#03045E] to-[#0077B6] dark:from-[#0077B6] dark:to-[#00B4D8] text-white dark:text-[#020520] flex items-center justify-center shadow-ocean-sm ring-4 ring-[var(--bg-base)] z-10">
@@ -96,9 +93,8 @@ const TimelineSection = () => {
 
                   {/* Card */}
                   <div
-                    className={`w-full pl-16 md:pl-0 md:w-[calc(50%-2.5rem)] ${
-                      isEven ? "md:pr-4" : "md:pl-4"
-                    }`}
+                    className={`w-full pl-16 md:pl-0 md:w-[calc(50%-2.5rem)] ${isEven ? "md:pr-4" : "md:pl-4"
+                      }`}
                   >
                     <div className="ocean-card rounded-3xl p-6">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">

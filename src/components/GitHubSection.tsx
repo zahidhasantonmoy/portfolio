@@ -3,22 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
-
-interface DayContribution {
-  date: string;
-  count: number;
-  level: number;
-}
-
-interface GitHubStats {
-  totalContributions: number;
-  activeDays: number;
-  totalDays: number;
-  longestStreak: number;
-  currentStreak: number;
-  contributions: DayContribution[];
-  source: "live" | "cached" | "fallback";
-}
+import type { DayContribution, GitHubStatsResponse } from "@/lib/github-stats";
 
 // 5-shade Ocean spectrum cells (Light & Dark calibrated)
 const levelClasses = [
@@ -29,12 +14,17 @@ const levelClasses = [
   "bg-[#03045E] dark:bg-[#CAF0F8]",
 ];
 
-const GitHubSection = () => {
-  const [stats, setStats] = useState<GitHubStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+interface GitHubSectionProps {
+  initialStats?: GitHubStatsResponse | null;
+}
+
+const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
+  const [stats, setStats] = useState<GitHubStatsResponse | null>(initialStats);
+  const [isLoading, setIsLoading] = useState(!initialStats);
   const [hoveredDay, setHoveredDay] = useState<DayContribution | null>(null);
 
   useEffect(() => {
+    if (initialStats) return;
     let isMounted = true;
     async function loadStats() {
       try {
@@ -53,9 +43,9 @@ const GitHubSection = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [initialStats]);
 
-  const displayContributions: DayContribution[] =
+  const allContributions: DayContribution[] =
     stats?.contributions && stats.contributions.length > 0
       ? stats.contributions.slice(-168)
       : Array.from({ length: 168 }).map((_, i) => ({
@@ -63,6 +53,9 @@ const GitHubSection = () => {
           count: i % 5 === 0 ? 4 : i % 3 === 0 ? 2 : i % 2 === 0 ? 1 : 0,
           level: i % 5 === 0 ? 4 : i % 3 === 0 ? 2 : i % 2 === 0 ? 1 : 0,
         }));
+
+  // Compact 12 weeks (84 days) on < 640px phones so there is zero forced horizontal scroll
+  const mobileContributions = allContributions.slice(-84);
 
   const metrics = [
     {
@@ -83,14 +76,30 @@ const GitHubSection = () => {
     {
       label: "Current Streak",
       value: stats ? `${stats.currentStreak}d` : "4d",
-      sub: stats?.source === "live" ? "Live GitHub sync" : "Recent telemetry",
+      sub: stats?.source === "live" || stats?.source === "cached" ? "Synced from GitHub" : "Recent telemetry",
     },
   ];
+
+  const renderCells = (items: DayContribution[]) =>
+    items.map((item, idx) => {
+      const level = Math.min(4, Math.max(0, item.level || 0));
+      return (
+        <button
+          key={`${item.date}-${idx}`}
+          type="button"
+          onMouseEnter={() => setHoveredDay(item)}
+          onFocus={() => setHoveredDay(item)}
+          onMouseLeave={() => setHoveredDay(null)}
+          aria-label={`${item.count} commits on ${item.date}`}
+          className={`w-full aspect-square rounded-[4px] transition-transform duration-150 hover:scale-125 focus:scale-125 focus:outline-none ${levelClasses[level]}`}
+        />
+      );
+    });
 
   return (
     <section
       id="github"
-      className="py-20 sm:py-24 bg-[var(--bg-base)] relative overflow-hidden"
+      className="py-16 sm:py-24 bg-[var(--bg-base)] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -114,10 +123,10 @@ const GitHubSection = () => {
         </div>
 
         {/* 4 Metric Tiles */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
           {metrics.map((m) => (
-            <div key={m.label} className="ocean-card rounded-2xl p-5">
-              <p className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+            <div key={m.label} className="ocean-card rounded-2xl p-4 sm:p-5">
+              <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
                 {m.label}
               </p>
               <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
@@ -135,11 +144,13 @@ const GitHubSection = () => {
         </div>
 
         {/* Contribution Matrix Card */}
-        <div className="ocean-card rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div className="ocean-card rounded-3xl p-5 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div>
-              <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
-                Recent Commit Cadence (24 Weeks)
+              <h3 className="font-display font-bold text-base sm:text-lg text-[var(--text-primary)]">
+                Recent Commit Cadence{" "}
+                <span className="sm:hidden">(12 Weeks)</span>
+                <span className="hidden sm:inline">(24 Weeks)</span>
               </h3>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
                 {hoveredDay
@@ -152,11 +163,10 @@ const GitHubSection = () => {
                             year: "numeric",
                           })
                     }`
-                  : "Hover any cell to inspect daily commit frequency."}
+                  : "Tap or hover any cell to inspect daily commit frequency."}
               </p>
             </div>
 
-            {/* 5-shade Ocean Legend */}
             <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
               <span>Less</span>
               <div className="flex items-center gap-1">
@@ -168,23 +178,14 @@ const GitHubSection = () => {
             </div>
           </div>
 
-          <div className="overflow-x-auto pb-2">
-            <div className="grid grid-flow-col grid-rows-7 gap-1.5 min-w-[600px]">
-              {displayContributions.map((item, idx) => {
-                const level = Math.min(4, Math.max(0, item.level || 0));
-                return (
-                  <button
-                    key={`${item.date}-${idx}`}
-                    type="button"
-                    onMouseEnter={() => setHoveredDay(item)}
-                    onFocus={() => setHoveredDay(item)}
-                    onMouseLeave={() => setHoveredDay(null)}
-                    aria-label={`${item.count} commits on ${item.date}`}
-                    className={`w-full aspect-square min-w-[14px] min-h-[14px] rounded-[4px] transition-transform duration-150 hover:scale-125 focus:scale-125 focus:outline-none ${levelClasses[level]}`}
-                  />
-                );
-              })}
-            </div>
+          {/* Mobile: 12-week zero-overflow grid */}
+          <div className="sm:hidden grid grid-flow-col grid-rows-7 gap-1.5">
+            {renderCells(mobileContributions)}
+          </div>
+
+          {/* Tablet/Desktop: Full 24-week grid */}
+          <div className="hidden sm:grid grid-flow-col grid-rows-7 gap-1.5">
+            {renderCells(allContributions)}
           </div>
         </div>
       </div>
