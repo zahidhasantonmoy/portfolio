@@ -225,8 +225,12 @@ export default function LinksClient() {
           <div className="relative inline-block mb-4">
             <div className="w-24 h-24 rounded-full overflow-hidden border-[3px] border-[#00B4D8] shadow-ocean-md bg-[#03045E]">
               <img
-                src="/images/portrait-suit.jpg"
+                src="/images/optimized/portrait-suit.webp"
                 alt="Zahid Hasan Tonmoy"
+                width={96}
+                height={96}
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
             </div>
@@ -285,17 +289,15 @@ function LinkCard({ link }: { link: LinkItem }) {
 
   const content = (
     <div
-      className={`ocean-card group flex items-center justify-between p-4 rounded-2xl ${
-        link.highlight ? "border-[var(--accent-primary)]" : ""
-      }`}
+      className={`ocean-card group flex items-center justify-between p-4 rounded-2xl ${link.highlight ? "border-[var(--accent-primary)]" : ""
+        }`}
     >
       <div className="flex items-center gap-3.5 min-w-0">
         <div
-          className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 ${
-            link.highlight
+          className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 ${link.highlight
               ? "bg-gradient-to-br from-[#03045E] to-[#0077B6] text-white dark:from-[#0077B6] dark:to-[#00B4D8] dark:text-[#020520]"
               : "bg-[#CAF0F8] dark:bg-[#0077B6]/30 text-[#03045E] dark:text-[#90E0EF]"
-          }`}
+            }`}
         >
           <Icon className="text-lg" />
         </div>

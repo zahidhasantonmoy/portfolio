@@ -21,9 +21,10 @@ interface Project {
 
 interface ProjectsProps {
   projects: Project[];
+  publishedCaseStudySlugs?: string[];
 }
 
-const Projects = ({ projects }: ProjectsProps) => {
+const Projects = ({ projects, publishedCaseStudySlugs }: ProjectsProps) => {
   const [selectedCategory, setSelectedCategory] = React.useState("All");
   const [selectedProject, setSelectedProject] = React.useState<Project | null>(null);
   const { selectedSkill, setSelectedSkill } = useFilter();
@@ -80,19 +81,17 @@ const Projects = ({ projects }: ProjectsProps) => {
                   playClick();
                   setSelectedCategory(category);
                 }}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 focus-ring ${
-                  isSelected
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 focus-ring ${isSelected
                     ? "bg-[#0077B6] text-white dark:bg-[#00B4D8] dark:text-[#020520] shadow-ocean-sm"
                     : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
-                }`}
+                  }`}
               >
                 <span>{category}</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded-md font-mono text-[11px] ${
-                    isSelected
+                  className={`px-1.5 py-0.5 rounded-md font-mono text-[11px] ${isSelected
                       ? "bg-white/20 text-white dark:bg-[#03045E]/20 dark:text-[#020520]"
                       : "bg-[var(--bg-surface-soft)] text-[var(--text-muted)]"
-                  }`}
+                    }`}
                 >
                   {count}
                 </span>
@@ -123,16 +122,15 @@ const Projects = ({ projects }: ProjectsProps) => {
           {filteredProjects.map((project) => {
             const isDimmed = selectedSkill
               ? !project.technologies?.some(
-                  (t) => t.toLowerCase() === selectedSkill.toLowerCase()
-                )
+                (t) => t.toLowerCase() === selectedSkill.toLowerCase()
+              )
               : false;
 
             return (
               <div
                 key={project.id}
-                className={`transition-all duration-300 ${
-                  isDimmed ? "opacity-35 scale-[0.98] grayscale" : "opacity-100"
-                }`}
+                className={`transition-all duration-300 ${isDimmed ? "opacity-35 scale-[0.98] grayscale" : "opacity-100"
+                  }`}
               >
                 <ProjectCard
                   title={project.title}
@@ -142,6 +140,7 @@ const Projects = ({ projects }: ProjectsProps) => {
                   liveUrl={project.liveUrl}
                   githubUrl={project.githubUrl}
                   category={project.category}
+                  publishedCaseStudySlugs={publishedCaseStudySlugs}
                   onClick={() => {
                     playClick();
                     setSelectedProject(project);

@@ -2,9 +2,25 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowTopRightOnSquareIcon, CodeBracketIcon, DocumentMagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowTopRightOnSquareIcon,
+  CodeBracketIcon,
+  DocumentMagnifyingGlassIcon,
+} from "@heroicons/react/24/outline";
 
-const CASE_STUDY_MAP: Record<string, string> = {
+const OPTIMIZED_COVERS: Record<string, string> = {
+  flexpath: "/images/optimized/projects/flexpath.webp",
+  goldpricepredictor: "/images/optimized/projects/gold-price-predictor.webp",
+  halarnati: "/images/optimized/projects/halarnati.webp",
+  offenseorbit: "/images/optimized/projects/offenseorbit.webp",
+  smartdrainagesystem: "/images/optimized/projects/smart-drainage-system.webp",
+  curiouscartbd: "/images/optimized/projects/curious-cart-bd.webp",
+  jerseyvault: "/images/optimized/projects/jerseyvault.webp",
+  vortexshield: "/images/optimized/projects/vortex-shield.webp",
+  localdroppro: "/images/optimized/projects/localdrop-pro.webp",
+};
+
+const SLUG_CANDIDATES: Record<string, string> = {
   jerseyvault: "jerseyvault",
   flexpath: "flexpath",
   goldpricepredictor: "gold-price-predictor",
@@ -21,6 +37,7 @@ interface ProjectCardProps {
   liveUrl: string;
   githubUrl: string;
   category?: string;
+  publishedCaseStudySlugs?: string[];
   onClick: () => void;
 }
 
@@ -32,12 +49,19 @@ const ProjectCard = ({
   liveUrl,
   githubUrl,
   category,
+  publishedCaseStudySlugs = ["jerseyvault"],
   onClick,
 }: ProjectCardProps) => {
   const normalizedKey = title.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const caseStudySlug = CASE_STUDY_MAP[normalizedKey];
+  const candidateSlug = SLUG_CANDIDATES[normalizedKey];
+  // Strictly emit /work/<slug> only when that slug is actually published (zero 404 internal links)
+  const caseStudySlug =
+    candidateSlug && publishedCaseStudySlugs.includes(candidateSlug)
+      ? candidateSlug
+      : undefined;
+
   const rawCover = images?.[0] || "/images/og-image.jpg";
-  const coverSrc = encodeURI(rawCover);
+  const coverSrc = OPTIMIZED_COVERS[normalizedKey] || encodeURI(rawCover);
 
   return (
     <article
@@ -52,12 +76,15 @@ const ProjectCard = ({
       }}
       className="ocean-card rounded-3xl overflow-hidden flex flex-col h-full cursor-pointer group focus-ring"
     >
-      {/* Visual Stage — Direct encoded <img> for instant 0ms rendering */}
+      {/* Optimized WebP Visual Stage with explicit aspect dimensions */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#03045E]/10 dark:bg-[#020520]">
         <img
           src={coverSrc}
-          alt={title}
+          alt={`${title} project preview`}
+          width={800}
+          height={500}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/85 via-[#03045E]/15 to-transparent" />

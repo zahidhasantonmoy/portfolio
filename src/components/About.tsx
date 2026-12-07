@@ -1,14 +1,12 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import {
   CpuChipIcon,
   CodeBracketSquareIcon,
   RocketLaunchIcon,
-  PlayCircleIcon,
   AcademicCapIcon,
   MapPinIcon,
 } from "@heroicons/react/24/outline";
+import AboutVideoCard from "./AboutVideoCard";
 
 interface AboutProps {
   aboutMe: string;
@@ -33,7 +31,6 @@ const pillars = [
 ];
 
 const About = ({ aboutMe }: AboutProps) => {
-  const [showIntroVideo, setShowIntroVideo] = useState(false);
   const paragraphs = aboutMe
     .split("\n")
     .map((line) => line.trim())
@@ -42,18 +39,16 @@ const About = ({ aboutMe }: AboutProps) => {
   return (
     <section
       id="about"
-      className="py-20 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)] relative overflow-hidden"
+      className="py-16 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Heading */}
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mb-10 sm:mb-12">
           <span className="ocean-pill mb-3">01 · About Me</span>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
             Engineering with clarity, curiosity &amp; measurable craft.
           </h2>
         </div>
 
-        {/* 12-Column Ocean Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left 7 Cols: Narrative + Pillars */}
           <div className="lg:col-span-7 flex flex-col gap-6">
@@ -83,7 +78,6 @@ const About = ({ aboutMe }: AboutProps) => {
               </div>
             </div>
 
-            {/* 3 Engineering Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {pillars.map((pillar) => {
                 const Icon = pillar.icon;
@@ -109,14 +103,17 @@ const About = ({ aboutMe }: AboutProps) => {
             </div>
           </div>
 
-          {/* Right 5 Cols: Visual Portraits & Intro Video Card */}
+          {/* Right 5 Cols: Visual Portraits & Click-to-Play Video Island */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            {/* Dual Portrait Mosaic */}
             <div className="grid grid-cols-2 gap-4">
               <div className="ocean-card rounded-3xl overflow-hidden aspect-[4/5] relative group">
                 <img
-                  src="/images/portrait-cafe.jpg"
+                  src="/images/optimized/portrait-cafe.webp"
                   alt="Zahid Hasan Tonmoy working at a cafe"
+                  width={560}
+                  height={700}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#03045E]/85 to-transparent">
@@ -127,8 +124,12 @@ const About = ({ aboutMe }: AboutProps) => {
               </div>
               <div className="ocean-card rounded-3xl overflow-hidden aspect-[4/5] relative group">
                 <img
-                  src="/images/portrait-street.jpg"
+                  src="/images/optimized/portrait-street.webp"
                   alt="Zahid Hasan Tonmoy outdoors in Dhaka"
+                  width={560}
+                  height={700}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#03045E]/85 to-transparent">
@@ -139,44 +140,7 @@ const About = ({ aboutMe }: AboutProps) => {
               </div>
             </div>
 
-            {/* Intro Video Card */}
-            <div className="ocean-card rounded-3xl overflow-hidden relative flex-1 min-h-[210px] bg-[#03045E]">
-              {showIntroVideo ? (
-                <video
-                  src="/videos/intro.mp4"
-                  poster="/images/intro-poster.jpg"
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-cover min-h-[220px]"
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowIntroVideo(true)}
-                  className="w-full h-full min-h-[220px] relative group text-left block focus-ring"
-                  aria-label="Play 30-second video introduction"
-                >
-                  <img
-                    src="/images/intro-poster.jpg"
-                    alt="Zahid Hasan Tonmoy video introduction preview"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/90 via-[#03045E]/40 to-[#0077B6]/20" />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                    <span className="w-14 h-14 rounded-full bg-[#00B4D8] text-[#03045E] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform mb-3">
-                      <PlayCircleIcon className="w-8 h-8" aria-hidden="true" />
-                    </span>
-                    <p className="font-display font-bold text-white text-base sm:text-lg">
-                      Watch Personal Intro
-                    </p>
-                    <p className="font-mono text-xs text-[#90E0EF] mt-1">
-                      Quick hello &amp; engineering overview
-                    </p>
-                  </div>
-                </button>
-              )}
-            </div>
+            <AboutVideoCard />
           </div>
         </div>
       </div>

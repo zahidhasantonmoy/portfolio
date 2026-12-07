@@ -60,6 +60,16 @@ const nextConfig = {
           },
         ],
       },
+      // Aggressive caching for static videos
+      {
+        source: '/videos/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
       // Aggressive caching for icons
       {
         source: '/icons/:path*',
