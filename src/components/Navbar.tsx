@@ -106,46 +106,29 @@ const HOME_CHAPTERS = [
 
 const SILK_EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Morphing 2-bar-to-X animated SVG icon */
+/** Morphing 2-bar-to-X animated icon using GPU CSS transforms (zero SVG attribute errors) */
 function MorphMenuIcon({ isOpen }: { isOpen: boolean }) {
   return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
-      fill="none"
+    <span
+      className="relative w-5 h-5 inline-flex items-center justify-center"
       aria-hidden="true"
-      className="overflow-visible"
     >
-      <motion.line
-        x1="3"
-        y1="6.5"
-        x2="17"
-        y2="6.5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        animate={isOpen ? { y1: 10, y2: 10, rotate: 45 } : { y1: 6.5, y2: 6.5, rotate: 0 }}
+      <motion.span
+        className="absolute block h-[2px] w-4 rounded-full bg-current"
+        animate={isOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }}
         transition={{ type: "spring", stiffness: 360, damping: 26 }}
-        style={{ transformOrigin: "10px 10px" }}
       />
-      <motion.line
-        x1="6"
-        y1="13.5"
-        x2="17"
-        y2="13.5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
+      <motion.span
+        className="absolute block h-[2px] rounded-full bg-current"
         animate={
           isOpen
-            ? { x1: 3, y1: 10, y2: 10, rotate: -45 }
-            : { x1: 6, y1: 13.5, y2: 13.5, rotate: 0 }
+            ? { y: 0, rotate: -45, width: 16 }
+            : { y: 3.5, rotate: 0, width: 12 }
         }
         transition={{ type: "spring", stiffness: 360, damping: 26 }}
-        style={{ transformOrigin: "10px 10px" }}
+        style={{ right: 2 }}
       />
-    </svg>
+    </span>
   );
 }
 
@@ -173,8 +156,8 @@ function MotionThemeButton({ inverted = false }: { inverted?: boolean }) {
       title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
       className={`w-10 h-10 rounded-full inline-flex items-center justify-center transition-colors focus-ring cursor-pointer ${
         inverted
-          ? "bg-white/10 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E]"
-          : "bg-[#CAF0F8]/35 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E] dark:bg-[#03045E]/60 dark:text-[#90E0EF] dark:hover:bg-[#00B4D8] dark:hover:text-[#020520]"
+          ? "bg-white/15 text-white hover:bg-[#00B4D8] hover:text-[#03045E]"
+          : "bg-white/15 text-white hover:bg-[#00B4D8] hover:text-[#03045E] dark:bg-[#03045E]/70 dark:text-[#90E0EF] dark:hover:bg-[#00B4D8] dark:hover:text-[#020520]"
       }`}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -239,7 +222,11 @@ export default function Navbar() {
     if (menuOpen) {
       document.body.style.overflow = "hidden";
       setSearchQuery("");
-      window.setTimeout(() => searchInputRef.current?.focus(), 220);
+      if (typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches) {
+        window.setTimeout(() => {
+          searchInputRef.current?.focus({ preventScroll: true });
+        }, 220);
+      }
     } else {
       document.body.style.overflow = "";
     }
@@ -348,21 +335,38 @@ export default function Navbar() {
                 playClick();
                 if (pathname === "/") {
                   e.preventDefault();
+                  setMenuOpen(false);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }
               }}
               onMouseEnter={() => playHover()}
-              className="group inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-[var(--bg-surface)]/92 dark:bg-[#07103B]/92 backdrop-blur-xl border border-[var(--border-strong)] shadow-ocean-sm hover:border-[var(--accent-primary)] transition-colors focus-ring"
+              className={`group inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full backdrop-blur-xl border shadow-ocean-sm transition-colors focus-ring ${
+                menuOpen
+                  ? "bg-white/10 border-[#90E0EF]/35 hover:border-[#00B4D8]"
+                  : "bg-[var(--bg-surface)]/92 dark:bg-[#07103B]/92 border-[var(--border-strong)] hover:border-[var(--accent-primary)]"
+              }`}
             >
               <span className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#00B4D8] text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                 ZT
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00B4D8] ring-2 ring-[var(--bg-surface)] ocean-pulse-beat" />
+                <span
+                  className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00B4D8] ring-2 ocean-pulse-beat ${
+                    menuOpen ? "ring-[#03045E]" : "ring-[var(--bg-surface)]"
+                  }`}
+                />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-display font-bold text-sm text-[var(--text-primary)] tracking-tight">
+                <span
+                  className={`font-display font-bold text-sm tracking-tight transition-colors ${
+                    menuOpen ? "text-white" : "text-[var(--text-primary)]"
+                  }`}
+                >
                   Zahid Hasan
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--accent-primary)] mt-0.5">
+                <span
+                  className={`font-mono text-[10px] uppercase tracking-[0.15em] mt-0.5 transition-colors ${
+                    menuOpen ? "text-[#90E0EF]" : "text-[var(--accent-primary)]"
+                  }`}
+                >
                   {pathname === "/" ? `${activeChapter.num} · ${activeChapter.label}` : "Portfolio"}
                 </span>
               </span>
@@ -414,13 +418,13 @@ export default function Navbar() {
       </header>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          2. RIGHT-EDGE ARCHITECTURAL CHAPTER SPINE (Desktop xl+ on Homepage)
+          2. RIGHT-EDGE ARCHITECTURAL CHAPTER SPINE (Wide Desktop 1440px+ on Homepage)
              Zero overlap with Hero/Content; spring layoutId active tracker
           ═══════════════════════════════════════════════════════════════════ */}
       {pathname === "/" && !menuOpen && (
         <aside
           aria-label="Section index"
-          className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-1.5 p-2 rounded-full ocean-spine-glass"
+          className="hidden min-[1440px]:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-1.5 p-2 rounded-full ocean-spine-glass"
         >
           {HOME_CHAPTERS.map((ch) => {
             const isActive = activeChapterId === ch.id;
@@ -501,29 +505,35 @@ export default function Navbar() {
                 : { clipPath: "inset(0% 0% 100% 0%)", opacity: 0.96 }
             }
             transition={{ duration: prefersReduced ? 0.15 : 0.45, ease: SILK_EASE }}
-            className="fixed inset-0 z-[45] bg-gradient-to-br from-[#020520] via-[#03045E] to-[#005082] text-white overflow-y-auto"
+            className="fixed inset-0 z-[45] bg-gradient-to-br from-[#020520] via-[#03045E] to-[#005082] text-white overflow-y-auto overflow-x-hidden"
           >
-            {/* Subtle Ocean Bathymetry Dot Pattern */}
+            {/* Clipped Decorative Ocean Bathymetry Backdrop (Zero Horizontal Overflow) */}
+            <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+              <div
+                className="absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(144, 224, 239, 0.35) 1px, transparent 1px)",
+                  backgroundSize: "30px 30px",
+                }}
+              />
+              <div
+                className="absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full blur-[120px] opacity-25"
+                style={{ background: "radial-gradient(circle, #00B4D8 0%, transparent 70%)" }}
+              />
+            </div>
+
+            {/* Sticky Top Fade Scrim so scrolled content never collides with corner pills */}
             <div
-              className="absolute inset-0 opacity-20 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "radial-gradient(rgba(144, 224, 239, 0.35) 1px, transparent 1px)",
-                backgroundSize: "30px 30px",
-              }}
-              aria-hidden="true"
-            />
-            <div
-              className="absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full blur-[120px] opacity-25 pointer-events-none"
-              style={{ background: "radial-gradient(circle, #00B4D8 0%, transparent 70%)" }}
+              className="fixed top-0 inset-x-0 h-20 sm:h-24 bg-gradient-to-b from-[#020520] via-[#020520]/85 to-transparent pointer-events-none z-20"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-12 min-h-screen flex flex-col justify-between">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-24 pb-8 min-h-screen flex flex-col justify-between">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 {/* LEFT 7 COLUMNS — Staggered Kinetic Display Routes */}
-                <div className="lg:col-span-7 space-y-2">
-                  <div className="flex items-center justify-between gap-4 pb-4 mb-2 border-b border-[#90E0EF]/20">
+                <div className="lg:col-span-7 space-y-1">
+                  <div className="flex items-center justify-between gap-4 pb-3 mb-1 border-b border-[#90E0EF]/20">
                     <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#90E0EF]">
                       Site Navigation · Directory
                     </span>
@@ -559,9 +569,9 @@ export default function Navbar() {
                                 setMenuOpen(false);
                               }}
                               onMouseEnter={() => playHover()}
-                              className="group flex items-center justify-between gap-4 py-3.5 sm:py-4 focus-ring rounded-xl"
+                              className="group flex items-center justify-between gap-4 py-2.5 sm:py-3 focus-ring rounded-xl"
                             >
-                              <div className="flex items-center gap-4 min-w-0">
+                              <div className="flex items-center gap-3.5 min-w-0">
                                 <span
                                   className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg transition-colors ${
                                     active
@@ -574,7 +584,7 @@ export default function Navbar() {
 
                                 <div className="min-w-0 transition-transform duration-200 group-hover:translate-x-2">
                                   <span
-                                    className={`font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight block leading-tight transition-colors ${
+                                    className={`font-display text-xl sm:text-2xl lg:text-[1.75rem] font-extrabold tracking-tight block leading-tight transition-colors ${
                                       active
                                         ? "text-[#90E0EF]"
                                         : "text-white group-hover:text-[#CAF0F8]"
@@ -588,8 +598,8 @@ export default function Navbar() {
                                 </div>
                               </div>
 
-                              <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#90E0EF]/25 bg-white/5 text-[#CAF0F8] group-hover:bg-[#00B4D8] group-hover:text-[#03045E] group-hover:border-[#00B4D8] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:rotate-12">
-                                <Icon className="w-5 h-5" aria-hidden="true" />
+                              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#90E0EF]/25 bg-white/5 text-[#CAF0F8] group-hover:bg-[#00B4D8] group-hover:text-[#03045E] group-hover:border-[#00B4D8] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:rotate-12">
+                                <Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                               </span>
                             </Link>
                           </motion.li>
@@ -604,7 +614,7 @@ export default function Navbar() {
                   initial={prefersReduced ? false : { opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: prefersReduced ? 0 : 0.16, duration: 0.4, ease: SILK_EASE }}
-                  className="lg:col-span-5 space-y-6"
+                  className="lg:col-span-5 space-y-5"
                 >
                   {/* Integrated Command Filter */}
                   <div className="rounded-2xl bg-white/[0.07] border border-[#90E0EF]/25 p-2 flex items-center gap-2.5 focus-within:border-[#00B4D8]">
@@ -614,6 +624,8 @@ export default function Navbar() {
                     />
                     <input
                       ref={searchInputRef}
+                      id="ocean-nav-filter"
+                      name="navFilter"
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
@@ -709,11 +721,11 @@ export default function Navbar() {
               </div>
 
               {/* Curtain Bottom Social Strip */}
-              <div className="mt-10 pt-6 border-t border-[#90E0EF]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CAF0F8]/75">
-                <p className="font-mono">
+              <div className="mt-6 pt-5 border-t border-[#90E0EF]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#CAF0F8]/75">
+                <p className="font-mono text-center sm:text-left">
                   zahidhasantonmoy.dev@gmail.com · Mirpur, Dhaka
                 </p>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-2">
                   {[
                     { href: "https://github.com/zahidhasantonmoy", label: "GitHub", icon: FaGithub },
                     {
@@ -728,7 +740,7 @@ export default function Navbar() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#00B4D8] hover:text-[#03045E] text-[#CAF0F8] font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#00B4D8] hover:text-[#03045E] text-[#CAF0F8] font-semibold whitespace-nowrap transition-colors"
                     >
                       <Icon size={13} aria-hidden="true" />
                       <span>{label}</span>

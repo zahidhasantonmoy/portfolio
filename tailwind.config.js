@@ -9,7 +9,6 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        base: 'var(--bg-base)',
         surface: 'var(--bg-surface)',
         'surface-soft': 'var(--bg-surface-soft)',
         'surface-hover': 'var(--bg-surface-hover)',
