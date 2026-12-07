@@ -1,494 +1,746 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import toast from "react-hot-toast";
 import {
+  ArrowUpRightIcon,
+  DocumentTextIcon,
+  MagnifyingGlassIcon,
+  ClipboardDocumentIcon,
+  CheckIcon,
+  SunIcon,
+  MoonIcon,
   HomeIcon,
   BriefcaseIcon,
+  WrenchScrewdriverIcon,
   BookOpenIcon,
-  DocumentTextIcon,
+  CalendarDaysIcon,
+  LinkIcon,
+  EnvelopeIcon,
+  LanguageIcon,
 } from "@heroicons/react/24/outline";
-import ThemeSwitcher from "./ThemeSwitcher";
-import OceanCommandSheet from "./OceanCommandSheet";
+import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { useAudio } from "@/hooks/useAudio";
 
-const navigation = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/#about" },
-  { name: "Work", href: "/work" },
-  { name: "Services", href: "/services" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/#contact" },
-];
-
-const HOME_CHAPTERS: Array<{ id: string; index: string; label: string }> = [
-  { id: "home", index: "00", label: "Hero" },
-  { id: "about", index: "01", label: "About Me" },
-  { id: "projects", index: "02", label: "Selected Work" },
-  { id: "skills", index: "03", label: "Tech Stack" },
-  { id: "github", index: "04", label: "GitHub Live" },
-  { id: "achievements", index: "05", label: "Credentials" },
-  { id: "timeline", index: "06", label: "Journey" },
-  { id: "review", index: "07", label: "Feedback" },
-  { id: "contact", index: "08", label: "Contact" },
-];
-
-function getRouteChapter(pathname: string | null): { index: string; label: string } {
-  if (!pathname || pathname === "/") return { index: "00", label: "Hero" };
-  if (pathname.startsWith("/work") || pathname.startsWith("/bn/work"))
-    return { index: "WK", label: "Case Studies" };
-  if (pathname.startsWith("/services") || pathname.startsWith("/bn/services"))
-    return { index: "SV", label: "Services" };
-  if (pathname.startsWith("/bn/blog")) return { index: "BN", label: "বাংলা ব্লগ" };
-  if (pathname.startsWith("/blog")) return { index: "BL", label: "Tech Blog" };
-  if (pathname.startsWith("/journal")) return { index: "JN", label: "Dev Journal" };
-  if (pathname.startsWith("/links")) return { index: "LK", label: "Social Hub" };
-  if (pathname.startsWith("/newsletter")) return { index: "NL", label: "Dispatches" };
-  return { index: "ZT", label: "Portfolio" };
+interface PrimaryRoute {
+  index: string;
+  label: string;
+  subtitle: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
-// Inline SVG compass glyph so zero icon version mismatch occurs
-function OceanCompassIcon({ className = "w-5 h-5" }: { className?: string }) {
+const PRIMARY_ROUTES: PrimaryRoute[] = [
+  {
+    index: "01",
+    label: "Home",
+    subtitle: "Overview, 8s reels & interactive builds",
+    href: "/",
+    icon: HomeIcon,
+  },
+  {
+    index: "02",
+    label: "Work & Case Studies",
+    subtitle: "Architecture deep-dives & trade-offs",
+    href: "/work",
+    icon: BriefcaseIcon,
+  },
+  {
+    index: "03",
+    label: "Services",
+    subtitle: "Full-Stack MVPs, AI Agents & consulting",
+    href: "/services",
+    icon: WrenchScrewdriverIcon,
+  },
+  {
+    index: "04",
+    label: "Tech Blog",
+    subtitle: "MERN, Next.js, PostgreSQL & ML guides",
+    href: "/blog",
+    icon: BookOpenIcon,
+  },
+  {
+    index: "05",
+    label: "বাংলা ব্লগ",
+    subtitle: "বাংলায় প্রোগ্রামিং ও এআই নোটস",
+    href: "/bn/blog",
+    icon: LanguageIcon,
+  },
+  {
+    index: "06",
+    label: "Dev Journal",
+    subtitle: "Daily logs, debugging & breakthroughs",
+    href: "/journal",
+    icon: CalendarDaysIcon,
+  },
+  {
+    index: "07",
+    label: "Social Hub",
+    subtitle: "All verified profiles & direct links",
+    href: "/links",
+    icon: LinkIcon,
+  },
+  {
+    index: "08",
+    label: "Newsletter",
+    subtitle: "Curated engineering dispatches",
+    href: "/newsletter",
+    icon: EnvelopeIcon,
+  },
+];
+
+const HOME_CHAPTERS = [
+  { id: "home", num: "00", label: "Hero" },
+  { id: "about", num: "01", label: "About" },
+  { id: "projects", num: "02", label: "Projects" },
+  { id: "skills", num: "03", label: "Stack" },
+  { id: "github", num: "04", label: "GitHub" },
+  { id: "achievements", num: "05", label: "Honors" },
+  { id: "timeline", num: "06", label: "Journey" },
+  { id: "contact", num: "08", label: "Contact" },
+];
+
+const SILK_EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Morphing 2-bar-to-X animated SVG icon */
+function MorphMenuIcon({ isOpen }: { isOpen: boolean }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
       fill="none"
-      stroke="currentColor"
-      strokeWidth={1.9}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
       aria-hidden="true"
+      className="overflow-visible"
     >
-      <circle cx="12" cy="12" r="9" />
-      <polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5" fill="currentColor" />
+      <motion.line
+        x1="3"
+        y1="6.5"
+        x2="17"
+        y2="6.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        animate={isOpen ? { y1: 10, y2: 10, rotate: 45 } : { y1: 6.5, y2: 6.5, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 360, damping: 26 }}
+        style={{ transformOrigin: "10px 10px" }}
+      />
+      <motion.line
+        x1="6"
+        y1="13.5"
+        x2="17"
+        y2="13.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        animate={
+          isOpen
+            ? { x1: 3, y1: 10, y2: 10, rotate: -45 }
+            : { x1: 6, y1: 13.5, y2: 13.5, rotate: 0 }
+        }
+        transition={{ type: "spring", stiffness: 360, damping: 26 }}
+        style={{ transformOrigin: "10px 10px" }}
+      />
     </svg>
   );
 }
 
-const RING_RADIUS = 11;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+/** Spring-animated Ocean Theme Icon */
+function MotionThemeButton({ inverted = false }: { inverted?: boolean }) {
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) {
+    return <span className="w-10 h-10 rounded-full block" aria-hidden="true" />;
+  }
+
+  const isDark = resolvedTheme === "dark";
+
+  return (
+    <motion.button
+      type="button"
+      whileHover={prefersReduced ? undefined : { scale: 1.06 }}
+      whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={isDark ? "Switch to Arctic Light Mode" : "Switch to Abyssal Dark Mode"}
+      title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+      className={`w-10 h-10 rounded-full inline-flex items-center justify-center transition-colors focus-ring cursor-pointer ${
+        inverted
+          ? "bg-white/10 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E]"
+          : "bg-[#CAF0F8]/35 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E] dark:bg-[#03045E]/60 dark:text-[#90E0EF] dark:hover:bg-[#00B4D8] dark:hover:text-[#020520]"
+      }`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {isDark ? (
+          <motion.span
+            key="sun"
+            initial={prefersReduced ? false : { rotate: -90, scale: 0.5, opacity: 0 }}
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            exit={prefersReduced ? undefined : { rotate: 90, scale: 0.5, opacity: 0 }}
+            transition={{ duration: 0.2, ease: SILK_EASE }}
+          >
+            <SunIcon className="w-4 h-4" aria-hidden="true" />
+          </motion.span>
+        ) : (
+          <motion.span
+            key="moon"
+            initial={prefersReduced ? false : { rotate: 90, scale: 0.5, opacity: 0 }}
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            exit={prefersReduced ? undefined : { rotate: -90, scale: 0.5, opacity: 0 }}
+            transition={{ duration: 0.2, ease: SILK_EASE }}
+          >
+            <MoonIcon className="w-4 h-4" aria-hidden="true" />
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </motion.button>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [isCompactCompass, setIsCompactCompass] = useState(false);
-  const [isCompassHovered, setIsCompassHovered] = useState(false);
-  const [commandOpen, setCommandOpen] = useState(false);
-  const [chapter, setChapter] = useState<{ index: string; label: string }>(() =>
-    getRouteChapter(pathname)
-  );
-
-  const desktopRingRef = useRef<SVGCircleElement | null>(null);
-  const mobileRingRef = useRef<SVGCircleElement | null>(null);
+  const router = useRouter();
+  const prefersReduced = useReducedMotion();
   const { playClick, playHover } = useAudio();
 
-  // Global Cmd+K / Ctrl+K shortcut for Ocean Command Sheet
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeChapterId, setActiveChapterId] = useState("home");
+  const [hoveredChapterId, setHoveredChapterId] = useState<string | null>(null);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // Lock body scroll & manage keyboard shortcuts (Cmd/Ctrl+K, Escape)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setCommandOpen((prev) => !prev);
+        setMenuOpen((prev) => !prev);
+      } else if (e.key === "Escape" && menuOpen) {
+        e.preventDefault();
+        setMenuOpen(false);
+        menuTriggerRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [menuOpen]);
 
-  // Scroll depth ring (rAF direct DOM mutation — zero 60fps React re-renders) + morph threshold
   useEffect(() => {
-    let rafId = 0;
-
-    const updateScroll = () => {
-      rafId = 0;
-      const y = window.scrollY;
-      setIsCompactCompass(y > 140);
-
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
-      const offset = RING_CIRCUMFERENCE * (1 - progress);
-
-      if (desktopRingRef.current) {
-        desktopRingRef.current.style.strokeDashoffset = String(offset);
-      }
-      if (mobileRingRef.current) {
-        mobileRingRef.current.style.strokeDashoffset = String(offset);
-      }
-    };
-
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
-    };
-
-    updateScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+      setSearchQuery("");
+      window.setTimeout(() => searchInputRef.current?.focus(), 220);
+    } else {
+      document.body.style.overflow = "";
+    }
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      document.body.style.overflow = "";
     };
+  }, [menuOpen]);
+
+  // Close curtain on route navigation
+  useEffect(() => {
+    setMenuOpen(false);
   }, [pathname]);
 
-  // Live section chapter tracking on Homepage via IntersectionObserver
+  // Track active chapter on homepage for the Right-Edge Architectural Spine
   useEffect(() => {
-    if (pathname !== "/") {
-      setChapter(getRouteChapter(pathname));
-      return;
-    }
+    if (pathname !== "/") return;
 
-    setChapter({ index: "00", label: "Hero" });
-
-    const observedElements = HOME_CHAPTERS.map((c) => document.getElementById(c.id)).filter(
+    const elements = HOME_CHAPTERS.map((ch) => document.getElementById(ch.id)).filter(
       Boolean
     ) as HTMLElement[];
-
-    if (observedElements.length === 0) return;
+    if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
         if (visible.length > 0) {
-          const hitId = visible[0].target.id;
-          const match = HOME_CHAPTERS.find((c) => c.id === hitId);
-          if (match) {
-            setChapter({ index: match.index, label: match.label });
-          }
+          setActiveChapterId(visible[0].target.id);
         }
       },
-      {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.05, 0.2, 0.45],
-      }
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
     );
 
-    observedElements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [pathname]);
 
-  const handleNavClick = (e: React.MouseEvent, href: string) => {
+  const filteredRoutes = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return PRIMARY_ROUTES;
+    return PRIMARY_ROUTES.filter(
+      (r) =>
+        r.label.toLowerCase().includes(q) ||
+        r.subtitle.toLowerCase().includes(q) ||
+        r.href.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
+
+  const jumpToSection = (sectionId: string) => {
     playClick();
+    setMenuOpen(false);
     if (pathname === "/") {
-      if (href === "/") {
-        e.preventDefault();
+      if (sectionId === "home") {
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (href.startsWith("/#")) {
-        e.preventDefault();
-        const id = href.replace("/#", "");
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-          window.history.pushState(null, "", `#${id}`);
-        }
+      } else {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", `#${sectionId}`);
       }
+      return;
     }
+    router.push(sectionId === "home" ? "/" : `/#${sectionId}`);
   };
 
   const openResumeDrawer = () => {
     playClick();
+    setMenuOpen(false);
     window.dispatchEvent(new CustomEvent("open-resume-drawer"));
   };
 
-  const isActive = (href: string) => {
+  const copyEmail = () => {
+    navigator.clipboard
+      ?.writeText("zahidhasantonmoy.dev@gmail.com")
+      .then(() => {
+        setEmailCopied(true);
+        toast.success("Email copied to clipboard");
+        window.setTimeout(() => setEmailCopied(false), 2000);
+      })
+      .catch(() => toast.error("Could not copy email"));
+  };
+
+  const isRouteActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    if (href.startsWith("/#")) return false;
     return pathname === href || pathname?.startsWith(`${href}/`);
   };
 
-  const showMorphedCompass = isCompactCompass && !isCompassHovered;
+  const activeChapter =
+    HOME_CHAPTERS.find((c) => c.id === activeChapterId) || HOME_CHAPTERS[0];
 
   return (
     <>
-      {/* ═══════════════════════════════════════════════════════════════
-          DESKTOP SCULPTURAL 3-POD HORIZON + LIVING COMPASS ISLAND (lg+)
-          ═══════════════════════════════════════════════════════════════ */}
-      <header className="hidden lg:block fixed top-4 inset-x-0 z-50 px-6 pointer-events-none">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          {/* LEFT POD — Independent Floating Ocean Crest */}
-          <Link
-            href="/"
-            onClick={(e) => handleNavClick(e, "/")}
-            onMouseEnter={() => playHover()}
-            className="pointer-events-auto ocean-pod rounded-2xl px-3.5 py-2 flex items-center gap-3 group focus-ring transition-transform duration-200 hover:-translate-y-0.5"
+      {/* ═══════════════════════════════════════════════════════════════════
+          1. ARCHITECTURAL CORNER ANCHORS (Zero Full-Width Header Bar!)
+             High-contrast #03045E capsule in Light Mode & #07103B/#00B4D8 in Dark
+          ═══════════════════════════════════════════════════════════════════ */}
+      <header className="fixed top-4 sm:top-5 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 pointer-events-none">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          {/* LEFT CORNER — Minimal Sculptural Brand Crest */}
+          <motion.div
+            whileHover={prefersReduced ? undefined : { y: -1 }}
+            className="pointer-events-auto"
           >
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#00B4D8] text-white font-display font-extrabold text-sm flex items-center justify-center shadow-ocean-sm group-hover:scale-105 transition-transform">
-              ZT
-            </span>
-            <div className="flex flex-col leading-none pr-1">
-              <span className="font-display font-bold text-sm tracking-tight text-[var(--text-primary)]">
-                Zahid Hasan
+            <Link
+              href="/"
+              onClick={(e) => {
+                playClick();
+                if (pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+              onMouseEnter={() => playHover()}
+              className="group inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-[var(--bg-surface)]/92 dark:bg-[#07103B]/92 backdrop-blur-xl border border-[var(--border-strong)] shadow-ocean-sm hover:border-[var(--accent-primary)] transition-colors focus-ring"
+            >
+              <span className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#00B4D8] text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                ZT
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00B4D8] ring-2 ring-[var(--bg-surface)] ocean-pulse-beat" />
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-primary)] mt-0.5">
-                AI · Full-Stack
+              <span className="flex flex-col leading-none">
+                <span className="font-display font-bold text-sm text-[var(--text-primary)] tracking-tight">
+                  Zahid Hasan
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--accent-primary)] mt-0.5">
+                  {pathname === "/" ? `${activeChapter.num} · ${activeChapter.label}` : "Portfolio"}
+                </span>
               </span>
-            </div>
-          </Link>
+            </Link>
+          </motion.div>
 
-          {/* CENTER ISLAND — Morphing Section Compass ⇄ Magnetic Route Rail */}
-          <nav
-            aria-label="Main navigation"
-            onMouseEnter={() => setIsCompassHovered(true)}
-            onMouseLeave={() => setIsCompassHovered(false)}
-            className="pointer-events-auto ocean-pod rounded-full p-1.5 flex items-center gap-1 transition-all duration-300"
-          >
-            {showMorphedCompass ? (
-              /* MORPHED COMPACT LIVE SECTION COMPASS */
-              <button
-                type="button"
-                onClick={() => {
-                  playClick();
-                  setCommandOpen(true);
-                }}
-                aria-label="Open Ocean Command Navigator"
-                className="flex items-center gap-3 pl-1.5 pr-3 py-1 rounded-full hover:bg-[var(--bg-surface-hover)] transition-colors focus-ring cursor-pointer"
-              >
-                {/* Live SVG Scroll-Depth Ring */}
-                <span className="relative w-8 h-8 flex items-center justify-center flex-shrink-0">
-                  <svg className="w-8 h-8 -rotate-90" viewBox="0 0 28 28" aria-hidden="true">
-                    <circle
-                      cx="14"
-                      cy="14"
-                      r={RING_RADIUS}
-                      fill="none"
-                      stroke="var(--border-strong)"
-                      strokeWidth="2.2"
-                    />
-                    <circle
-                      ref={desktopRingRef}
-                      cx="14"
-                      cy="14"
-                      r={RING_RADIUS}
-                      fill="none"
-                      stroke="var(--accent-primary)"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeDasharray={RING_CIRCUMFERENCE}
-                      strokeDashoffset={RING_CIRCUMFERENCE}
-                    />
-                  </svg>
-                  <span className="absolute w-2 h-2 rounded-full bg-[#00B4D8] ocean-pulse-beat" />
-                </span>
-
-                {/* Animated Live Chapter Slot */}
-                <span
-                  key={`${chapter.index}-${chapter.label}`}
-                  className="animate-chapter-slide flex items-center gap-2 pr-1"
-                >
-                  <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#CAF0F8] text-[#03045E] dark:bg-[#0077B6]/40 dark:text-[#CAF0F8]">
-                    {chapter.index}
-                  </span>
-                  <span className="font-display font-bold text-sm text-[var(--text-primary)] whitespace-nowrap">
-                    {chapter.label}
-                  </span>
-                </span>
-
-                {/* Command Shortcut Chip */}
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-[var(--bg-surface-soft)] text-[var(--accent-primary)] border border-[var(--border-strong)]">
-                  ⌘K
-                </span>
-              </button>
-            ) : (
-              /* EXPANDED MAGNETIC ROUTE RAIL */
-              <div className="flex items-center gap-1">
-                {navigation.map((item) => {
-                  const active = isActive(item.href);
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onMouseEnter={() => playHover()}
-                      onClick={(e) => handleNavClick(e, item.href)}
-                      className={`px-3.5 py-2 rounded-full text-sm font-semibold transition-all duration-200 focus-ring ${
-                        active
-                          ? "bg-[#0077B6] text-white dark:bg-[#00B4D8] dark:text-[#020520] shadow-ocean-sm"
-                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
-                      }`}
-                    >
-                      {item.name}
-                    </Link>
-                  );
-                })}
-
-                <div className="w-px h-5 bg-[var(--border-strong)] mx-1" aria-hidden="true" />
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    playClick();
-                    setCommandOpen(true);
-                  }}
-                  aria-label="Open Command Navigator (Ctrl+K)"
-                  title="Quick Jump (Ctrl+K)"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-mono font-semibold bg-[#CAF0F8]/75 text-[#03045E] hover:bg-[#90E0EF] dark:bg-[#0077B6]/30 dark:text-[#CAF0F8] dark:hover:bg-[#0077B6]/50 transition-colors focus-ring cursor-pointer"
-                >
-                  <OceanCompassIcon className="w-4 h-4 text-[#0077B6] dark:text-[#00B4D8]" />
-                  <span>⌘K</span>
-                </button>
-              </div>
-            )}
-          </nav>
-
-          {/* RIGHT POD — Resume CTA + Theme Switcher */}
-          <div className="pointer-events-auto ocean-pod rounded-2xl p-1.5 flex items-center gap-2">
-            <button
+          {/* RIGHT CORNER — High-Contrast Ocean Command Capsule (Guaranteed Zero Conflict!) */}
+          <div className="pointer-events-auto inline-flex items-center gap-1.5 p-1.5 rounded-full bg-[#03045E] dark:bg-[#07103B]/95 border border-[#0077B6]/60 dark:border-[#00B4D8]/45 shadow-ocean-md">
+            {/* Desktop Quick Resume Pill */}
+            <motion.button
               type="button"
+              whileHover={prefersReduced ? undefined : { scale: 1.03 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.96 }}
               onClick={openResumeDrawer}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#03045E] text-white hover:bg-[#0077B6] dark:bg-[#00B4D8] dark:text-[#020520] dark:hover:bg-[#90E0EF] transition-all duration-200 shadow-ocean-sm focus-ring active:scale-95 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-xs font-bold bg-[#00B4D8] text-[#03045E] hover:bg-[#CAF0F8] transition-colors focus-ring cursor-pointer"
             >
               <DocumentTextIcon className="w-4 h-4" aria-hidden="true" />
               <span>Resume</span>
-            </button>
-            <ThemeSwitcher />
-          </div>
-        </div>
-      </header>
+            </motion.button>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          MOBILE TOP MICRO-HEADER (< lg) — Zero Clutter Above the Fold
-          ═══════════════════════════════════════════════════════════════ */}
-      <header className="lg:hidden fixed top-3 inset-x-3 z-40 pointer-events-none">
-        <div className="pointer-events-auto ocean-pod rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
-          <Link
-            href="/"
-            onClick={(e) => handleNavClick(e, "/")}
-            className="flex items-center gap-2.5 focus-ring rounded-xl pr-1"
-          >
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#00B4D8] text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm">
-              ZT
-            </span>
-            <span className="font-display font-bold text-sm text-[var(--text-primary)]">
-              Zahid
-            </span>
-          </Link>
+            {/* Animated Theme Flip Button */}
+            <MotionThemeButton />
 
-          {/* Live Chapter Pill (taps open Command Sheet) */}
-          <button
-            type="button"
-            onClick={() => {
-              playClick();
-              setCommandOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#CAF0F8]/70 dark:bg-[#0077B6]/30 border border-[var(--border-strong)] text-xs font-semibold text-[#03045E] dark:text-[#CAF0F8] max-w-[165px] cursor-pointer focus-ring"
-          >
-            <span className="font-mono text-[10px] font-bold text-[#0077B6] dark:text-[#00B4D8]">
-              {chapter.index}
-            </span>
-            <span className="truncate">{chapter.label}</span>
-          </button>
-
-          <ThemeSwitcher />
-        </div>
-      </header>
-
-      {/* ═══════════════════════════════════════════════════════════════
-          MOBILE THUMB-ZONE FLOATING BOTTOM ARC DOCK (< lg)
-          ═══════════════════════════════════════════════════════════════ */}
-      <nav
-        aria-label="Mobile quick navigation"
-        className="lg:hidden fixed bottom-3 inset-x-3 z-50 pointer-events-none"
-      >
-        <div className="pointer-events-auto max-w-[356px] mx-auto ocean-arc-dock rounded-full px-2 py-1.5 grid grid-cols-5 items-center gap-1">
-          <Link
-            href="/"
-            onClick={(e) => handleNavClick(e, "/")}
-            className={`flex flex-col items-center justify-center min-h-[44px] rounded-full text-[10px] font-semibold transition-colors ${
-              isActive("/")
-                ? "text-[#0077B6] dark:text-[#00B4D8] bg-[#CAF0F8]/60 dark:bg-[#0077B6]/25"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            <HomeIcon className="w-5 h-5" aria-hidden="true" />
-            <span className="mt-0.5">Home</span>
-          </Link>
-
-          <Link
-            href="/work"
-            onClick={(e) => handleNavClick(e, "/work")}
-            className={`flex flex-col items-center justify-center min-h-[44px] rounded-full text-[10px] font-semibold transition-colors ${
-              isActive("/work")
-                ? "text-[#0077B6] dark:text-[#00B4D8] bg-[#CAF0F8]/60 dark:bg-[#0077B6]/25"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            <BriefcaseIcon className="w-5 h-5" aria-hidden="true" />
-            <span className="mt-0.5">Work</span>
-          </Link>
-
-          {/* RAISED CENTRAL OCEAN COMPASS HUB WITH LIVE DEPTH RING */}
-          <div className="flex justify-center">
-            <button
+            {/* Kinetic Morphing Menu Trigger */}
+            <motion.button
+              ref={menuTriggerRef}
               type="button"
+              whileTap={prefersReduced ? undefined : { scale: 0.94 }}
               onClick={() => {
                 playClick();
-                setCommandOpen(true);
+                setMenuOpen((prev) => !prev);
               }}
-              aria-label="Open Ocean Compass Navigation Menu"
-              className="relative -mt-6 w-14 h-14 rounded-full bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#00B4D8] text-white shadow-ocean-lg flex items-center justify-center ring-4 ring-[var(--bg-base)] active:scale-95 transition-transform focus-ring cursor-pointer"
+              aria-expanded={menuOpen}
+              aria-controls="ocean-curtain-nav"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className={`inline-flex items-center gap-2.5 h-10 pl-3.5 pr-3 rounded-full text-xs sm:text-sm font-bold transition-colors focus-ring cursor-pointer ${
+                menuOpen
+                  ? "bg-[#CAF0F8] text-[#03045E]"
+                  : "bg-[#0077B6] text-white hover:bg-[#00B4D8] hover:text-[#03045E]"
+              }`}
             >
-              <svg
-                className="absolute inset-0 w-14 h-14 -rotate-90 pointer-events-none"
-                viewBox="0 0 28 28"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="14"
-                  cy="14"
-                  r={RING_RADIUS}
-                  fill="none"
-                  stroke="rgba(202, 240, 248, 0.25)"
-                  strokeWidth="1.5"
-                />
-                <circle
-                  ref={mobileRingRef}
-                  cx="14"
-                  cy="14"
-                  r={RING_RADIUS}
-                  fill="none"
-                  stroke="#CAF0F8"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeDasharray={RING_CIRCUMFERENCE}
-                  strokeDashoffset={RING_CIRCUMFERENCE}
-                />
-              </svg>
-              <OceanCompassIcon className="w-6 h-6 relative z-10" />
-            </button>
+              <span className="font-display tracking-wide">
+                {menuOpen ? "Close" : "Menu"}
+              </span>
+              <MorphMenuIcon isOpen={menuOpen} />
+            </motion.button>
           </div>
-
-          <Link
-            href="/blog"
-            onClick={(e) => handleNavClick(e, "/blog")}
-            className={`flex flex-col items-center justify-center min-h-[44px] rounded-full text-[10px] font-semibold transition-colors ${
-              isActive("/blog")
-                ? "text-[#0077B6] dark:text-[#00B4D8] bg-[#CAF0F8]/60 dark:bg-[#0077B6]/25"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            <BookOpenIcon className="w-5 h-5" aria-hidden="true" />
-            <span className="mt-0.5">Blog</span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={openResumeDrawer}
-            className="flex flex-col items-center justify-center min-h-[44px] rounded-full text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-          >
-            <DocumentTextIcon className="w-5 h-5" aria-hidden="true" />
-            <span className="mt-0.5">Resume</span>
-          </button>
         </div>
-      </nav>
+      </header>
 
-      {/* Instant Ocean Command Sheet (⌘K / Compass Trigger) */}
-      <OceanCommandSheet
-        isOpen={commandOpen}
-        onClose={() => setCommandOpen(false)}
-        activeChapterLabel={`${chapter.index} · ${chapter.label}`}
-      />
+      {/* ═══════════════════════════════════════════════════════════════════
+          2. RIGHT-EDGE ARCHITECTURAL CHAPTER SPINE (Desktop xl+ on Homepage)
+             Zero overlap with Hero/Content; spring layoutId active tracker
+          ═══════════════════════════════════════════════════════════════════ */}
+      {pathname === "/" && !menuOpen && (
+        <aside
+          aria-label="Section index"
+          className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-1.5 p-2 rounded-full ocean-spine-glass"
+        >
+          {HOME_CHAPTERS.map((ch) => {
+            const isActive = activeChapterId === ch.id;
+            const isHovered = hoveredChapterId === ch.id;
+            return (
+              <div key={ch.id} className="relative flex items-center">
+                {/* Floating Label Tooltip on Hover */}
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.span
+                      initial={prefersReduced ? false : { opacity: 0, x: 8, scale: 0.95 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      exit={prefersReduced ? undefined : { opacity: 0, x: 6, scale: 0.95 }}
+                      transition={{ duration: 0.16, ease: SILK_EASE }}
+                      className="absolute right-10 whitespace-nowrap px-3 py-1 rounded-full bg-[#03045E] text-[#CAF0F8] dark:bg-[#00B4D8] dark:text-[#020520] font-mono text-[11px] font-semibold shadow-ocean-sm pointer-events-none"
+                    >
+                      {ch.num} · {ch.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={() => jumpToSection(ch.id)}
+                  onMouseEnter={() => {
+                    setHoveredChapterId(ch.id);
+                    playHover();
+                  }}
+                  onMouseLeave={() => setHoveredChapterId(null)}
+                  aria-label={`Jump to ${ch.label}`}
+                  className="relative w-7 h-7 rounded-full flex items-center justify-center focus-ring cursor-pointer"
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="oceanSpineActive"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#0077B6] dark:bg-[#00B4D8] shadow-sm"
+                    />
+                  )}
+                  <span
+                    className={`relative z-10 w-2 h-2 rounded-full transition-colors ${
+                      isActive
+                        ? "bg-white dark:bg-[#020520]"
+                        : "bg-[#03045E]/35 dark:bg-[#90E0EF]/45 hover:bg-[#0077B6] dark:hover:bg-[#00B4D8]"
+                    }`}
+                  />
+                </button>
+              </div>
+            );
+          })}
+        </aside>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          3. CINEMATIC FULL-VIEWPORT SPLIT OCEAN CURTAIN DRAWER
+             Deep Midnight Navy (#03045E) Canvas · Guaranteed Zero Conflict
+          ═══════════════════════════════════════════════════════════════════ */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            id="ocean-curtain-nav"
+            aria-label="Main navigation"
+            role="dialog"
+            aria-modal="true"
+            initial={
+              prefersReduced
+                ? { opacity: 0 }
+                : { clipPath: "inset(0% 0% 100% 0%)", opacity: 0.96 }
+            }
+            animate={
+              prefersReduced
+                ? { opacity: 1 }
+                : { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
+            }
+            exit={
+              prefersReduced
+                ? { opacity: 0 }
+                : { clipPath: "inset(0% 0% 100% 0%)", opacity: 0.96 }
+            }
+            transition={{ duration: prefersReduced ? 0.15 : 0.45, ease: SILK_EASE }}
+            className="fixed inset-0 z-[45] bg-gradient-to-br from-[#020520] via-[#03045E] to-[#005082] text-white overflow-y-auto"
+          >
+            {/* Subtle Ocean Bathymetry Dot Pattern */}
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(144, 224, 239, 0.35) 1px, transparent 1px)",
+                backgroundSize: "30px 30px",
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full blur-[120px] opacity-25 pointer-events-none"
+              style={{ background: "radial-gradient(circle, #00B4D8 0%, transparent 70%)" }}
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-12 min-h-screen flex flex-col justify-between">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                {/* LEFT 7 COLUMNS — Staggered Kinetic Display Routes */}
+                <div className="lg:col-span-7 space-y-2">
+                  <div className="flex items-center justify-between gap-4 pb-4 mb-2 border-b border-[#90E0EF]/20">
+                    <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#90E0EF]">
+                      Site Navigation · Directory
+                    </span>
+                    <span className="font-mono text-xs text-[#CAF0F8]/70 hidden sm:inline">
+                      Press ESC to close
+                    </span>
+                  </div>
+
+                  {filteredRoutes.length === 0 ? (
+                    <p className="py-8 text-sm text-[#CAF0F8]/75">
+                      No route matched &ldquo;{searchQuery}&rdquo;. Try &ldquo;Work&rdquo;, &ldquo;Blog&rdquo;, or &ldquo;Services&rdquo;.
+                    </p>
+                  ) : (
+                    <ul className="divide-y divide-[#90E0EF]/15">
+                      {filteredRoutes.map((route, i) => {
+                        const active = isRouteActive(route.href);
+                        const Icon = route.icon;
+                        return (
+                          <motion.li
+                            key={route.href}
+                            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                              delay: prefersReduced ? 0 : 0.08 + i * 0.04,
+                              duration: 0.35,
+                              ease: SILK_EASE,
+                            }}
+                          >
+                            <Link
+                              href={route.href}
+                              onClick={() => {
+                                playClick();
+                                setMenuOpen(false);
+                              }}
+                              onMouseEnter={() => playHover()}
+                              className="group flex items-center justify-between gap-4 py-3.5 sm:py-4 focus-ring rounded-xl"
+                            >
+                              <div className="flex items-center gap-4 min-w-0">
+                                <span
+                                  className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg transition-colors ${
+                                    active
+                                      ? "bg-[#00B4D8] text-[#03045E]"
+                                      : "bg-white/10 text-[#90E0EF] group-hover:bg-[#00B4D8] group-hover:text-[#03045E]"
+                                  }`}
+                                >
+                                  {route.index}
+                                </span>
+
+                                <div className="min-w-0 transition-transform duration-200 group-hover:translate-x-2">
+                                  <span
+                                    className={`font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight block leading-tight transition-colors ${
+                                      active
+                                        ? "text-[#90E0EF]"
+                                        : "text-white group-hover:text-[#CAF0F8]"
+                                    }`}
+                                  >
+                                    {route.label}
+                                  </span>
+                                  <span className="text-xs sm:text-sm text-[#CAF0F8]/70 block mt-0.5 truncate">
+                                    {route.subtitle}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#90E0EF]/25 bg-white/5 text-[#CAF0F8] group-hover:bg-[#00B4D8] group-hover:text-[#03045E] group-hover:border-[#00B4D8] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:rotate-12">
+                                <Icon className="w-5 h-5" aria-hidden="true" />
+                              </span>
+                            </Link>
+                          </motion.li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+
+                {/* RIGHT 5 COLUMNS — Quick Search, Homepage Sections & Hire Card */}
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: prefersReduced ? 0 : 0.16, duration: 0.4, ease: SILK_EASE }}
+                  className="lg:col-span-5 space-y-6"
+                >
+                  {/* Integrated Command Filter */}
+                  <div className="rounded-2xl bg-white/[0.07] border border-[#90E0EF]/25 p-2 flex items-center gap-2.5 focus-within:border-[#00B4D8]">
+                    <MagnifyingGlassIcon
+                      className="w-5 h-5 text-[#90E0EF] ml-2 flex-shrink-0"
+                      aria-hidden="true"
+                    />
+                    <input
+                      ref={searchInputRef}
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Filter routes (Work, Blog, বাংলা...)"
+                      aria-label="Filter navigation routes"
+                      className="flex-1 bg-transparent py-2 pr-2 text-sm text-white placeholder:text-[#CAF0F8]/55 focus:outline-none"
+                    />
+                    <span className="font-mono text-[10px] px-2 py-1 rounded-lg bg-white/10 text-[#90E0EF] mr-1">
+                      ⌘K
+                    </span>
+                  </div>
+
+                  {/* Quick Jump Homepage Sections */}
+                  <div className="rounded-3xl bg-white/[0.06] border border-[#90E0EF]/20 p-5 space-y-3">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#90E0EF] font-semibold">
+                      Homepage Chapters
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {HOME_CHAPTERS.map((ch) => (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          onClick={() => jumpToSection(ch.id)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                            pathname === "/" && activeChapterId === ch.id
+                              ? "bg-[#00B4D8] text-[#03045E]"
+                              : "bg-white/10 text-[#CAF0F8] hover:bg-[#0077B6] hover:text-white border border-[#90E0EF]/20"
+                          }`}
+                        >
+                          <span className="font-mono opacity-75 mr-1.5">{ch.num}</span>
+                          {ch.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Direct Portrait & Hire Card */}
+                  <div className="rounded-3xl bg-[#0077B6]/25 border border-[#90E0EF]/30 p-6 space-y-5">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-[#00B4D8] flex-shrink-0 bg-[#03045E]">
+                        <img
+                          src="/images/optimized/portrait-suit.webp"
+                          alt="Zahid Hasan Tonmoy"
+                          width={112}
+                          height={112}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-display font-bold text-base text-white truncate">
+                          Zahid Hasan Tonmoy
+                        </p>
+                        <p className="text-xs text-[#90E0EF] truncate">
+                          AI Engineer &amp; Full-Stack Developer
+                        </p>
+                        <p className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#CAF0F8] mt-1">
+                          <span className="w-2 h-2 rounded-full bg-[#00B4D8] ocean-pulse-beat" />
+                          Available · Dhaka / Remote
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={openResumeDrawer}
+                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#00B4D8] text-[#03045E] hover:bg-[#CAF0F8] font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+                      >
+                        <DocumentTextIcon className="w-4 h-4" aria-hidden="true" />
+                        <span>Request Resume</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 border border-[#90E0EF]/30 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                      >
+                        {emailCopied ? (
+                          <>
+                            <CheckIcon className="w-4 h-4 text-[#00B4D8]" aria-hidden="true" />
+                            <span>Copied Email</span>
+                          </>
+                        ) : (
+                          <>
+                            <ClipboardDocumentIcon className="w-4 h-4" aria-hidden="true" />
+                            <span>Copy Email</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Curtain Bottom Social Strip */}
+              <div className="mt-10 pt-6 border-t border-[#90E0EF]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CAF0F8]/75">
+                <p className="font-mono">
+                  zahidhasantonmoy.dev@gmail.com · Mirpur, Dhaka
+                </p>
+                <div className="flex items-center gap-3">
+                  {[
+                    { href: "https://github.com/zahidhasantonmoy", label: "GitHub", icon: FaGithub },
+                    {
+                      href: "https://www.linkedin.com/in/zahidhasantonmoy/",
+                      label: "LinkedIn",
+                      icon: FaLinkedin,
+                    },
+                    { href: "https://x.com/zahidhasan_bd", label: "X / Twitter", icon: FaTwitter },
+                  ].map(({ href, label, icon: Icon }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#00B4D8] hover:text-[#03045E] text-[#CAF0F8] font-semibold transition-colors"
+                    >
+                      <Icon size={13} aria-hidden="true" />
+                      <span>{label}</span>
+                      <ArrowUpRightIcon className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </>
   );
 }

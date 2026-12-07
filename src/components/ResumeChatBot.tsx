@@ -266,7 +266,7 @@ export default function ResumeChatBot() {
   return (
     <aside
       aria-label="AI Assistant"
-      className="fixed bottom-24 right-3.5 lg:bottom-6 lg:right-6 z-50 flex flex-col items-end print:hidden"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end print:hidden"
     >
       <AnimatePresence>
         {isOpen && (
