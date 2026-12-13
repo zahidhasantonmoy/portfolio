@@ -61,6 +61,119 @@ const MOBILE_ROUTES = [
 
 const SILK_EASE = [0.22, 1, 0.36, 1] as const;
 const SPRING_PILL = { type: "spring", stiffness: 420, damping: 32 } as const;
+const BRAND_SUBTITLES = ["AI & Full-Stack", "Dhaka · Remote"] as const;
+
+/** Creative Kinetic Brand Signature for "Zahid Hasan Tonmoy." */
+function BrandSignature({
+  pathname,
+  onNavigateHome,
+  onHoverSound,
+}: {
+  pathname: string | null;
+  onNavigateHome: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  onHoverSound: () => void;
+}) {
+  const prefersReduced = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+  const [subIdx, setSubIdx] = useState(0);
+
+  useEffect(() => {
+    if (prefersReduced || hovered) return;
+    const id = window.setInterval(() => {
+      setSubIdx((prev) => (prev + 1) % BRAND_SUBTITLES.length);
+    }, 3600);
+    return () => window.clearInterval(id);
+  }, [prefersReduced, hovered]);
+
+  const subtitleText = hovered
+    ? pathname === "/"
+      ? "Back to Top ↑"
+      : "Go Home ↗"
+    : BRAND_SUBTITLES[subIdx];
+
+  return (
+    <Link
+      href="/"
+      onClick={onNavigateHome}
+      onMouseEnter={() => {
+        setHovered(true);
+        onHoverSound();
+      }}
+      onMouseLeave={() => setHovered(false)}
+      className="group inline-flex items-center gap-2 sm:gap-2.5 pl-0.5 pr-2 sm:pr-3 py-1 rounded-full hover:bg-[var(--bg-surface-soft)] transition-colors focus-ring min-h-[44px] flex-shrink-0"
+    >
+      {/* Orbital ZHT Monogram Crest */}
+      <span className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0">
+        {/* Rotating Cobalt Conic Orbital Ring */}
+        <span
+          className="absolute -inset-[2px] rounded-full brand-orbit-spin opacity-75 group-hover:opacity-100 transition-opacity"
+          style={{
+            background:
+              "conic-gradient(from 0deg, transparent 0deg, #0077B6 90deg, #00B4D8 155deg, transparent 220deg)",
+          }}
+          aria-hidden="true"
+        />
+        {/* Inner Sculpted Core */}
+        <motion.span
+          animate={
+            prefersReduced
+              ? undefined
+              : hovered
+                ? { scale: 1.06, rotate: -6 }
+                : { scale: 1, rotate: 0 }
+          }
+          transition={{ type: "spring", stiffness: 420, damping: 24 }}
+          className="relative w-full h-full rounded-full bg-gradient-to-br from-[#111827] via-[#0B2C4A] to-[#0077B6] dark:from-[#0F172A] dark:via-[#0077B6] dark:to-[#38BDF8] text-[#FAF9F6] font-display font-extrabold text-[10px] sm:text-[11px] tracking-tight flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(0,119,182,0.45)] ring-[1.5px] ring-white dark:ring-[#141824]"
+        >
+          ZHT
+        </motion.span>
+        {/* Live Availability Pulse Dot */}
+        <span
+          className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00B4D8] ring-2 ring-white dark:ring-[#141824] ocean-pulse-beat z-10"
+          aria-hidden="true"
+        />
+      </span>
+
+      {/* Full Name Lockup + Kinetic Silk Micro-Ticker */}
+      <span className="flex flex-col leading-none">
+        <span className="relative inline-flex items-baseline gap-1 whitespace-nowrap">
+          <span className="text-[12.5px] sm:text-[14px] font-semibold tracking-tight text-[var(--text-primary)]">
+            Zahid Hasan
+          </span>
+          <span className="relative font-serif italic font-normal text-[16.5px] sm:text-[20px] leading-none text-[var(--accent-primary)]">
+            Tonmoy.
+            {/* Animated Cobalt Ink Underline Stroke on Hover */}
+            <motion.span
+              aria-hidden="true"
+              initial={false}
+              animate={{ scaleX: hovered ? 1 : 0, opacity: hovered ? 1 : 0 }}
+              transition={{ duration: 0.28, ease: SILK_EASE }}
+              className="absolute left-0 right-0 -bottom-[2px] h-[1.5px] rounded-full bg-gradient-to-r from-[#0077B6] to-[#00B4D8] dark:from-[#38BDF8] dark:to-[#7DD3FC] origin-left"
+            />
+          </span>
+        </span>
+
+        {/* Animated Silk Micro-Ticker Underneath (Desktop & Tablet sm+) */}
+        <span className="hidden sm:inline-grid overflow-hidden h-[13px] mt-0.5">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={subtitleText}
+              initial={prefersReduced ? false : { y: 8, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={prefersReduced ? undefined : { y: -8, opacity: 0 }}
+              transition={{ duration: 0.24, ease: SILK_EASE }}
+              className={`col-start-1 row-start-1 font-mono text-[9.5px] uppercase tracking-[0.14em] whitespace-nowrap ${
+                hovered ? "text-[var(--accent-primary)] font-semibold" : "text-[var(--text-muted)]"
+              }`}
+            >
+              {subtitleText}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 /** GPU-only morphing 2-bar-to-X icon */
 function MorphMenuIcon({ isOpen }: { isOpen: boolean }) {
@@ -240,10 +353,11 @@ export default function Navbar() {
           }`}
         >
           <div className="h-[58px] sm:h-[60px] pl-2.5 pr-2 sm:px-3 flex items-center justify-between gap-2 sm:gap-3">
-            {/* LEFT — Sculpted ZT Monogram Badge + Editorial Brand Name */}
-            <Link
-              href="/"
-              onClick={(e) => {
+            {/* LEFT — Creative Kinetic Signature: Zahid Hasan Tonmoy. */}
+            <BrandSignature
+              pathname={pathname}
+              onHoverSound={() => playHover()}
+              onNavigateHome={(e) => {
                 playClick();
                 setMobileOpen(false);
                 if (pathname === "/") {
@@ -251,23 +365,7 @@ export default function Navbar() {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }
               }}
-              onMouseEnter={() => playHover()}
-              className="group inline-flex items-center gap-2.5 pl-0.5 pr-2.5 py-1 rounded-full hover:bg-[var(--bg-surface-soft)] transition-colors focus-ring min-h-[44px]"
-            >
-              <span className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#111827] via-[#0077B6] to-[#00B4D8] text-[#FAF9F6] font-display font-extrabold text-xs tracking-tight flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(0,119,182,0.45)] group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
-                ZT
-                <span
-                  className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00B4D8] ring-2 ring-white dark:ring-[#141824] ocean-pulse-beat"
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="text-[15px] font-semibold tracking-tight text-[var(--text-primary)] leading-none whitespace-nowrap">
-                Zahid{" "}
-                <span className="font-serif italic font-normal text-[21px] text-[var(--accent-primary)]">
-                  Hasan.
-                </span>
-              </span>
-            </Link>
+            />
 
             {/* CENTER — Interactive Icon + Label Floating Pill Rail (Desktop lg+) */}
             <nav

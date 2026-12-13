@@ -333,6 +333,20 @@ h3,
   animation: ocean-scroll-cue 2.4s ease-in-out infinite;
 }
 
+/* Slow orbital Cobalt arc around ZHT monogram crest (GPU transform only) */
+@keyframes brand-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brand-orbit-spin {
+  animation: brand-orbit-spin 8s linear infinite;
+}
+
 .glow-border::after {
   content: '';
   position: absolute;
