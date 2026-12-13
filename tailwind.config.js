@@ -33,6 +33,7 @@ module.exports = {
       fontFamily: {
         display: ['var(--font-display)', 'Outfit', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Instrument Serif', 'Georgia', 'serif'],
         mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       animation: {
@@ -62,9 +63,12 @@ module.exports = {
         },
       },
       boxShadow: {
-        'ocean-sm': '0 4px 16px -4px rgba(3, 4, 94, 0.08)',
-        'ocean-md': '0 14px 36px -12px rgba(3, 4, 94, 0.14)',
-        'ocean-lg': '0 24px 60px -18px rgba(3, 4, 94, 0.22)',
+        'editorial-sm': '0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 12px -4px rgba(17, 24, 39, 0.06)',
+        'editorial-md': '0 4px 16px -4px rgba(17, 24, 39, 0.08), 0 12px 32px -12px rgba(17, 24, 39, 0.10)',
+        'editorial-lg': '0 16px 48px -16px rgba(17, 24, 39, 0.16)',
+        'ocean-sm': '0 2px 10px -2px rgba(17, 24, 39, 0.06)',
+        'ocean-md': '0 12px 30px -10px rgba(17, 24, 39, 0.11)',
+        'ocean-lg': '0 24px 56px -18px rgba(17, 24, 39, 0.16)',
         'glow-sm': '0 0 18px var(--glow-primary)',
         'glow-md': '0 0 34px var(--glow-primary)',
         'glow-accent': '0 0 24px var(--glow-secondary)',

@@ -3,71 +3,71 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════════════════════════
-   OCEAN PALETTE DESIGN TOKENS
-   Palette: #03045E · #0077B6 · #00B4D8 · #90E0EF · #CAF0F8
-   Default Mode: Light ("Arctic Aqua")
+   WARM EDITORIAL STUDIO DESIGN TOKENS
+   Ivory Paper (#FAF9F6) · Deep Ink (#111827) · Surgical Cobalt (#0077B6)
+   Default Mode: Light ("Warm Ivory Editorial")
    ═══════════════════════════════════════════════════════════════════ */
 :root,
 .light {
-  --ocean-abyss: #03045E;
+  --ocean-abyss: #111827;
   --ocean-cobalt: #0077B6;
   --ocean-cerulean: #00B4D8;
   --ocean-mist: #90E0EF;
-  --ocean-ice: #CAF0F8;
+  --ocean-ice: #E6F4FA;
 
-  --bg-base: #F4FBFE;
+  --bg-base: #FAF9F6;
   --bg-surface: #FFFFFF;
-  --bg-surface-soft: #E9F8FC;
-  --bg-surface-hover: #DCF4FB;
-  --bg-tint: #CAF0F8;
+  --bg-surface-soft: #F3F1EB;
+  --bg-surface-hover: #ECE9E0;
+  --bg-tint: #EFF6FA;
 
-  --text-primary: #03045E;
-  --text-secondary: #2B4570;
-  --text-muted: #52719B;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
 
   --accent-primary: #0077B6;
-  --accent-primary-hover: #03045E;
+  --accent-primary-hover: #035A8C;
   --accent-secondary: #00B4D8;
-  --accent-contrast: #FFFFFF;
+  --accent-contrast: #FAF9F6;
   --success: #059669;
 
-  --border: #CBEFF8;
-  --border-strong: #90E0EF;
+  --border: #E5E2D9;
+  --border-strong: #D1CDC0;
 
-  --glow-primary: rgba(0, 119, 182, 0.16);
-  --glow-secondary: rgba(0, 180, 216, 0.22);
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --glass-border: rgba(144, 224, 239, 0.65);
+  --glow-primary: rgba(0, 119, 182, 0.14);
+  --glow-secondary: rgba(0, 180, 216, 0.16);
+  --glass-bg: rgba(250, 249, 246, 0.88);
+  --glass-border: rgba(229, 226, 217, 0.9);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   DARK MODE ("Abyssal Midnight")
+   DARK MODE ("Warm Obsidian Editorial")
    Activated via next-themes class="dark"
    ═══════════════════════════════════════════════════════════════════ */
 .dark {
-  --bg-base: #020520;
-  --bg-surface: #07103B;
-  --bg-surface-soft: #050C2E;
-  --bg-surface-hover: #0D1B5A;
-  --bg-tint: rgba(0, 119, 182, 0.22);
+  --bg-base: #0C0E14;
+  --bg-surface: #141824;
+  --bg-surface-soft: #10141F;
+  --bg-surface-hover: #1B2030;
+  --bg-tint: rgba(56, 189, 248, 0.12);
 
-  --text-primary: #F0FBFF;
-  --text-secondary: #B4E4F2;
-  --text-muted: #7AB4D0;
+  --text-primary: #F9FAFB;
+  --text-secondary: #B4BCC8;
+  --text-muted: #848E9F;
 
-  --accent-primary: #00B4D8;
-  --accent-primary-hover: #90E0EF;
-  --accent-secondary: #90E0EF;
-  --accent-contrast: #020520;
+  --accent-primary: #38BDF8;
+  --accent-primary-hover: #7DD3FC;
+  --accent-secondary: #00B4D8;
+  --accent-contrast: #0C0E14;
   --success: #34D399;
 
-  --border: rgba(144, 224, 239, 0.18);
-  --border-strong: rgba(0, 180, 216, 0.42);
+  --border: #232735;
+  --border-strong: #343A4E;
 
-  --glow-primary: rgba(0, 180, 216, 0.24);
-  --glow-secondary: rgba(144, 224, 239, 0.20);
-  --glass-bg: rgba(7, 16, 59, 0.74);
-  --glass-border: rgba(144, 224, 239, 0.22);
+  --glow-primary: rgba(56, 189, 248, 0.22);
+  --glow-secondary: rgba(0, 180, 216, 0.18);
+  --glass-bg: rgba(12, 14, 20, 0.88);
+  --glass-border: rgba(35, 39, 53, 0.9);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -102,29 +102,29 @@ h3,
    OCEAN SURFACE & COMPONENT UTILITIES
    ═══════════════════════════════════════════════════════════════════ */
 
-/* Ocean gradient text */
+/* Editorial Cobalt gradient text */
 .gradient-text {
-  background: linear-gradient(125deg, #03045E 0%, #0077B6 55%, #00B4D8 100%);
+  background: linear-gradient(120deg, #111827 0%, #0077B6 60%, #00B4D8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .dark .gradient-text {
-  background: linear-gradient(125deg, #CAF0F8 0%, #90E0EF 45%, #00B4D8 100%);
+  background: linear-gradient(120deg, #F9FAFB 0%, #7DD3FC 55%, #38BDF8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Subtle architectural bathymetry dot grid */
+/* Subtle architectural warm paper dot grid */
 .ocean-grid-bg {
-  background-image: radial-gradient(rgba(0, 119, 182, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .dark .ocean-grid-bg {
-  background-image: radial-gradient(rgba(144, 224, 239, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(249, 250, 251, 0.07) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -232,14 +232,14 @@ h3,
 }
 
 .dark .btn-ghost {
-  background: rgba(7, 16, 59, 0.65);
-  color: #CAF0F8;
-  border-color: rgba(144, 224, 239, 0.28);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 .dark .btn-ghost:hover {
-  background: rgba(0, 119, 182, 0.28);
-  border-color: #00B4D8;
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-primary);
   color: #FFFFFF;
 }
 
@@ -273,10 +273,13 @@ h3,
 }
 
 @keyframes ocean-pulse-beat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     opacity: 1;
   }
+
   50% {
     transform: scale(1.22);
     opacity: 0.65;
@@ -298,12 +301,10 @@ h3,
   position: absolute;
   inset: 0;
   width: 60%;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(202, 240, 248, 0.32) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(110deg,
+      transparent 0%,
+      rgba(202, 240, 248, 0.32) 50%,
+      transparent 100%);
   transform: translateX(-160%) skewX(-18deg);
   transition: transform 0.65s var(--ease-silk);
   pointer-events: none;
@@ -315,10 +316,13 @@ h3,
 
 /* Gentle bottom scroll cue drift */
 @keyframes ocean-scroll-cue {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
     opacity: 0.72;
   }
+
   50% {
     transform: translateY(5px);
     opacity: 1;
@@ -393,6 +397,7 @@ img {
 }
 
 @media (max-width: 640px) {
+
   .btn-primary,
   .btn-ghost {
     min-height: 44px;
