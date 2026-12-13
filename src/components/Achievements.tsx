@@ -94,13 +94,21 @@ const Achievements = () => {
   return (
     <section
       id="achievements"
-      className="py-20 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)] relative"
+      className="py-16 sm:py-20 bg-[var(--bg-base)] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <span className="ocean-pill mb-3">05 · Credentials &amp; Honors</span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            Certifications, competitions &amp; verified milestones.
+        <div className="max-w-2xl mb-10">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
+              06 · Credentials &amp; Honors
+            </span>
+            <span className="h-[1px] w-12 bg-[var(--accent-primary)]" aria-hidden="true" />
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)]">
+            Certifications &amp;{" "}
+            <span className="font-serif italic font-normal text-[2.2rem] sm:text-[2.8rem] text-[var(--accent-primary)]">
+              verified honors.
+            </span>
           </h2>
         </div>
 
@@ -108,41 +116,36 @@ const Achievements = () => {
           {achievements.map((item, idx) => (
             <div
               key={`${item.title}-${idx}`}
-              className="ocean-card rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden"
+              className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm hover:shadow-editorial-md hover:-translate-y-1 transition-all duration-200 p-6 flex flex-col justify-between"
             >
-              <div
-                className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0077B6] to-[#00B4D8]"
-                aria-hidden="true"
-              />
-
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#CAF0F8] text-[#03045E] dark:bg-[#0077B6]/30 dark:text-[#CAF0F8]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[var(--bg-tint)] text-[var(--accent-primary)] border border-[var(--border)]">
                     <TrophyIcon className="w-3.5 h-3.5" aria-hidden="true" />
                     {item.position || item.certificateStatus}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--accent-primary)] font-semibold">
-                    <CheckBadgeIcon className="w-4 h-4" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)] font-medium">
+                    <CheckBadgeIcon className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
                     {item.certificateStatus}
                   </span>
                 </div>
 
-                <h3 className="font-display text-lg font-bold text-[var(--text-primary)] mb-1.5">
+                <h3 className="font-display text-lg font-bold text-[var(--text-primary)] mb-1">
                   {item.title}
                 </h3>
-                <p className="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-4">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-4">
                   {item.category}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[var(--border)] space-y-1.5 text-xs text-[var(--text-secondary)]">
                 <p className="flex items-center gap-2">
-                  <MapPinIcon className="w-3.5 h-3.5 text-[var(--accent-secondary)] flex-shrink-0" aria-hidden="true" />
+                  <MapPinIcon className="w-3.5 h-3.5 text-[var(--accent-primary)] flex-shrink-0" aria-hidden="true" />
                   <span>{item.location}</span>
                 </p>
                 {item.date && (
                   <p className="flex items-center gap-2">
-                    <CalendarIcon className="w-3.5 h-3.5 text-[var(--accent-primary)] flex-shrink-0" aria-hidden="true" />
+                    <CalendarIcon className="w-3.5 h-3.5 text-[var(--text-muted)] flex-shrink-0" aria-hidden="true" />
                     <span>{item.date}</span>
                   </p>
                 )}

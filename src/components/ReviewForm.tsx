@@ -36,27 +36,36 @@ const ReviewForm = () => {
   return (
     <section
       id="review"
-      className="py-20 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)]"
+      className="py-16 sm:py-20 bg-[var(--bg-base)] border-t border-[var(--border)]"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <span className="ocean-pill mb-3">07 · Feedback</span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] mb-2">
-            Worked together? Leave a quick review.
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-3 mb-2.5">
+            <span className="h-[1px] w-8 bg-[var(--border-strong)]" aria-hidden="true" />
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
+              08 · Endorsements
+            </span>
+            <span className="h-[1px] w-8 bg-[var(--border-strong)]" aria-hidden="true" />
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)] mb-2">
+            Worked together?{" "}
+            <span className="font-serif italic font-normal text-3xl sm:text-4xl text-[var(--accent-primary)]">
+              Leave a quick note.
+            </span>
           </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Client &amp; collaborator notes help others understand how I build and communicate.
+          <p className="text-sm text-[var(--text-secondary)]">
+            Collaborator &amp; client notes help others understand how I build and communicate.
           </p>
         </div>
 
-        <div className="ocean-card rounded-3xl p-6 sm:p-8">
+        <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm p-6 sm:p-8">
           {submitted ? (
             <div className="text-center py-8 space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/30 text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center mx-auto">
-                <FaCheckCircle size={28} />
+              <div className="w-14 h-14 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center mx-auto">
+                <FaCheckCircle size={26} />
               </div>
               <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                Thank you for your review!
+                Thank you for your note!
               </h3>
               <p className="text-sm text-[var(--text-secondary)]">
                 Your feedback has been received and appreciated.
@@ -64,18 +73,18 @@ const ReviewForm = () => {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="btn-ghost text-sm mt-2"
+                className="btn-ghost text-sm mt-2 rounded-full cursor-pointer"
               >
-                Submit another review
+                Submit another note
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <span className="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
                   Your Rating
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {[1, 2, 3, 4, 5].map((val) => (
                     <button
                       key={val}
@@ -84,13 +93,13 @@ const ReviewForm = () => {
                       onMouseEnter={() => setHover(val)}
                       onMouseLeave={() => setHover(0)}
                       aria-label={`Rate ${val} out of 5 stars`}
-                      className="p-1 transition-transform hover:scale-110 focus-ring rounded-lg"
+                      className="p-1 transition-transform hover:scale-110 focus-ring rounded-lg cursor-pointer"
                     >
                       <FaStar
-                        size={26}
+                        size={22}
                         className={
                           val <= (hover || rating)
-                            ? "text-[#00B4D8]"
+                            ? "text-[var(--accent-primary)]"
                             : "text-[var(--border-strong)]"
                         }
                       />
@@ -111,6 +120,7 @@ const ReviewForm = () => {
                 </label>
                 <input
                   id="review-name"
+                  name="review_name"
                   type="text"
                   required
                   value={name}
@@ -129,8 +139,9 @@ const ReviewForm = () => {
                 </label>
                 <textarea
                   id="review-comment"
+                  name="review_comment"
                   required
-                  rows={4}
+                  rows={3}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share your experience collaborating..."
@@ -141,9 +152,9 @@ const ReviewForm = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-primary w-full py-3.5 text-sm disabled:opacity-60"
+                className="inline-flex items-center justify-center w-full min-h-[46px] py-3 px-6 rounded-full bg-[var(--bg-surface-soft)] hover:bg-[#111827] dark:hover:bg-[#FAF9F6] text-[var(--text-primary)] hover:text-[#FAF9F6] dark:hover:text-[#0C0E14] border border-[var(--border-strong)] hover:border-transparent font-display font-bold text-sm transition-colors disabled:opacity-60 cursor-pointer focus-ring"
               >
-                {submitting ? "Submitting..." : "Submit Review"}
+                {submitting ? "Submitting..." : "Submit Endorsement"}
               </button>
             </form>
           )}

@@ -1,18 +1,21 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import type { DayContribution, GitHubStatsResponse } from "@/lib/github-stats";
 
-// 5-shade Ocean spectrum cells (Light & Dark calibrated)
+// Warm Stone → Cobalt → Deep Ink 5-shade spectrum (Light & Dark calibrated)
 const levelClasses = [
-  "bg-[#E2F5FB] dark:bg-[#0B1A54]/70 border border-[#CBEFF8] dark:border-[#0077B6]/20",
-  "bg-[#CAF0F8] dark:bg-[#004E7C]",
-  "bg-[#90E0EF] dark:bg-[#0077B6]",
-  "bg-[#00B4D8] dark:bg-[#00B4D8]",
-  "bg-[#03045E] dark:bg-[#CAF0F8]",
+  "bg-[#F3F1EB] dark:bg-[#1B2030] border border-[#E5E2D9] dark:border-[#232735]",
+  "bg-[#D0EAF5] dark:bg-[#0D3354]",
+  "bg-[#7DD3FC] dark:bg-[#0077B6]",
+  "bg-[#0077B6] dark:bg-[#38BDF8]",
+  "bg-[#111827] dark:bg-[#FAF9F6]",
 ];
+
+const SILK_EASE = [0.22, 1, 0.36, 1] as const;
 
 interface GitHubSectionProps {
   initialStats?: GitHubStatsResponse | null;
@@ -22,6 +25,7 @@ const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
   const [stats, setStats] = useState<GitHubStatsResponse | null>(initialStats);
   const [isLoading, setIsLoading] = useState(!initialStats);
   const [hoveredDay, setHoveredDay] = useState<DayContribution | null>(null);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     if (initialStats) return;
@@ -54,7 +58,6 @@ const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
           level: i % 5 === 0 ? 4 : i % 3 === 0 ? 2 : i % 2 === 0 ? 1 : 0,
         }));
 
-  // Compact 12 weeks (84 days) on < 640px phones so there is zero forced horizontal scroll
   const mobileContributions = allContributions.slice(-84);
 
   const metrics = [
@@ -91,7 +94,7 @@ const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
           onFocus={() => setHoveredDay(item)}
           onMouseLeave={() => setHoveredDay(null)}
           aria-label={`${item.count} commits on ${item.date}`}
-          className={`w-full aspect-square rounded-[4px] transition-transform duration-150 hover:scale-125 focus:scale-125 focus:outline-none ${levelClasses[level]}`}
+          className={`w-full aspect-square rounded-[4px] transition-transform duration-150 hover:scale-125 focus:scale-125 focus:outline-none cursor-pointer ${levelClasses[level]}`}
         />
       );
     });
@@ -102,11 +105,25 @@ const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
       className="py-16 sm:py-24 bg-[var(--bg-base)] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.48, ease: SILK_EASE }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
+        >
           <div className="max-w-2xl">
-            <span className="ocean-pill mb-3">04 · Open Source Telemetry</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-              Consistent shipping in public on GitHub.
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
+                04 · Open Source Telemetry
+              </span>
+              <span className="h-[1px] w-12 bg-[var(--accent-primary)]" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)]">
+              Consistent shipping{" "}
+              <span className="font-serif italic font-normal text-[2.25rem] sm:text-[2.85rem] lg:text-[3.1rem] text-[var(--accent-primary)]">
+                in public.
+              </span>
             </h2>
           </div>
 
@@ -114,18 +131,25 @@ const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
             href="https://github.com/zahidhasantonmoy"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-ghost text-sm self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)] shadow-editorial-sm transition-colors self-start md:self-auto"
           >
-            <FaGithub size={17} aria-hidden="true" />
+            <FaGithub size={16} aria-hidden="true" />
             <span>@zahidhasantonmoy</span>
             <ArrowTopRightOnSquareIcon className="w-4 h-4" aria-hidden="true" />
           </a>
-        </div>
+        </motion.div>
 
         {/* 4 Metric Tiles */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
-          {metrics.map((m) => (
-            <div key={m.label} className="ocean-card rounded-2xl p-4 sm:p-5">
+          {metrics.map((m, idx) => (
+            <motion.div
+              key={m.label}
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.42, delay: prefersReduced ? 0 : idx * 0.05, ease: SILK_EASE }}
+              className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm p-4 sm:p-5 transition-colors"
+            >
               <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
                 {m.label}
               </p>
@@ -139,12 +163,18 @@ const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
               <p className="text-xs text-[var(--accent-primary)] font-medium mt-1">
                 {m.sub}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Contribution Matrix Card */}
-        <div className="ocean-card rounded-3xl p-5 sm:p-8">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: SILK_EASE }}
+          className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm p-5 sm:p-8"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div>
               <h3 className="font-display font-bold text-base sm:text-lg text-[var(--text-primary)]">
@@ -178,16 +208,14 @@ const GitHubSection = ({ initialStats = null }: GitHubSectionProps) => {
             </div>
           </div>
 
-          {/* Mobile: 12-week zero-overflow grid */}
           <div className="sm:hidden grid grid-flow-col grid-rows-7 gap-1.5">
             {renderCells(mobileContributions)}
           </div>
 
-          {/* Tablet/Desktop: Full 24-week grid */}
           <div className="hidden sm:grid grid-flow-col grid-rows-7 gap-1.5">
             {renderCells(allContributions)}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

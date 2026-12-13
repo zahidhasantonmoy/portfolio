@@ -54,7 +54,6 @@ const ProjectCard = ({
 }: ProjectCardProps) => {
   const normalizedKey = title.toLowerCase().replace(/[^a-z0-9]/g, "");
   const candidateSlug = SLUG_CANDIDATES[normalizedKey];
-  // Strictly emit /work/<slug> only when that slug is actually published (zero 404 internal links)
   const caseStudySlug =
     candidateSlug && publishedCaseStudySlugs.includes(candidateSlug)
       ? candidateSlug
@@ -74,31 +73,33 @@ const ProjectCard = ({
           onClick();
         }
       }}
-      className="ocean-card rounded-3xl overflow-hidden flex flex-col h-full cursor-pointer group focus-ring"
+      className="rounded-[1.75rem] bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm hover:shadow-editorial-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col h-full cursor-pointer group focus-ring"
     >
-      {/* Optimized WebP Visual Stage with explicit aspect dimensions */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#03045E]/10 dark:bg-[#020520]">
-        <img
-          src={coverSrc}
-          alt={`${title} project preview`}
-          width={800}
-          height={500}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/85 via-[#03045E]/15 to-transparent" />
+      {/* Clean Matte-Framed Visual Cover */}
+      <div className="p-2 pb-0">
+        <div className="relative aspect-[16/10] w-full rounded-[1.25rem] overflow-hidden bg-[#111827]">
+          <img
+            src={coverSrc}
+            alt={`${title} project preview`}
+            width={800}
+            height={500}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0E14]/85 via-[#0C0E14]/15 to-transparent" />
 
-        {category && (
-          <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#03045E]/80 text-[#CAF0F8] border border-[#90E0EF]/35 backdrop-blur-md">
-            {category}
-          </span>
-        )}
+          {category && (
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10.5px] font-mono font-medium bg-[#0C0E14]/75 text-[#FAF9F6] border border-white/15 backdrop-blur-md">
+              {category}
+            </span>
+          )}
 
-        <div className="absolute bottom-3.5 left-4 right-4">
-          <h3 className="font-display text-lg sm:text-xl font-bold text-white leading-snug">
-            {title}
-          </h3>
+          <div className="absolute bottom-3 left-3.5 right-3.5">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-white leading-snug">
+              {title}
+            </h3>
+          </div>
         </div>
       </div>
 
@@ -108,18 +109,18 @@ const ProjectCard = ({
           {description}
         </p>
 
-        {/* Tech Pills */}
+        {/* Warm Stone Tech Chips */}
         <div className="flex flex-wrap gap-1.5 mb-5">
           {technologies.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-[#CAF0F8]/70 text-[#03045E] border border-[#90E0EF]/80 dark:bg-[#0077B6]/25 dark:text-[#CAF0F8] dark:border-[#00B4D8]/30"
+              className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[var(--bg-surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]"
             >
               {tech}
             </span>
           ))}
           {technologies.length > 4 && (
-            <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-[var(--text-muted)] bg-[var(--bg-surface-soft)]">
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-mono text-[var(--text-muted)] bg-[var(--bg-surface-soft)]">
               +{technologies.length - 4}
             </span>
           )}
@@ -134,7 +135,7 @@ const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0077B6] text-white hover:bg-[#03045E] dark:bg-[#00B4D8] dark:text-[#020520] dark:hover:bg-[#90E0EF] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#111827] to-[#0077B6] dark:from-[#0077B6] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] hover:opacity-95 transition-opacity"
               >
                 <span>Live</span>
                 <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -146,7 +147,7 @@ const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--bg-surface-soft)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--bg-surface-soft)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
               >
                 <CodeBracketIcon className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Code</span>

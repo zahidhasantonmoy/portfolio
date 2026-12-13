@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useFilter } from "@/context/FilterContext";
 import {
   FaCode,
@@ -20,6 +21,8 @@ interface SkillsInteractiveProps {
   skills: SkillCategory[];
 }
 
+const SILK_EASE = [0.22, 1, 0.36, 1] as const;
+
 const getCategoryIcon = (category: string) => {
   const lower = category.toLowerCase();
   if (lower.includes("web") || lower.includes("front")) return <FaCode />;
@@ -31,15 +34,9 @@ const getCategoryIcon = (category: string) => {
   return <FaLayerGroup />;
 };
 
-const accentBands = [
-  "from-[#03045E] to-[#0077B6]",
-  "from-[#0077B6] to-[#00B4D8]",
-  "from-[#00B4D8] to-[#0077B6]",
-  "from-[#03045E] to-[#00B4D8]",
-];
-
 const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
   const { setSelectedSkill, selectedSkill } = useFilter();
+  const prefersReduced = useReducedMotion();
 
   const handleToggleSkill = (skill: string) => {
     const next = selectedSkill === skill ? null : skill;
@@ -49,16 +46,19 @@ const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
   return (
     <div className="space-y-6">
       {/* Interactive Filter Hint Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm">
         <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)]">
-          <FunnelIcon className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0" aria-hidden="true" />
+          <FunnelIcon
+            className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0"
+            aria-hidden="true"
+          />
           <span>
-            Click any skill tag to highlight matching builds in the Projects showcase above.
+            Tap any skill to highlight matching projects in the showcase above.
           </span>
         </div>
 
         {selectedSkill && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <a
               href="#projects"
               className="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
@@ -68,7 +68,7 @@ const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
             <button
               type="button"
               onClick={() => setSelectedSkill(null)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#03045E] text-white dark:bg-[#00B4D8] dark:text-[#020520]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#FAF9F6] text-[#FAF9F6] dark:text-[#0C0E14] cursor-pointer"
             >
               <span>Filter: {selectedSkill}</span>
               <XMarkIcon className="w-3.5 h-3.5" />
@@ -77,26 +77,24 @@ const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
         )}
       </div>
 
-      {/* Domain Capability Grid */}
+      {/* Warm Editorial Domain Capability Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {skills.map((group, idx) => (
-          <div
+          <motion.div
             key={group.category}
-            className="ocean-card rounded-3xl p-6 sm:p-7 relative overflow-hidden"
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.45,
+              delay: prefersReduced ? 0 : idx * 0.06,
+              ease: SILK_EASE,
+            }}
+            className="group rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm hover:shadow-editorial-md p-6 sm:p-7 relative overflow-hidden transition-all duration-300"
           >
-            <div
-              className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${
-                accentBands[idx % accentBands.length]
-              }`}
-              aria-hidden="true"
-            />
             <div className="flex items-center justify-between gap-4 mb-5">
               <div className="flex items-center gap-3.5">
-                <div
-                  className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${
-                    accentBands[idx % accentBands.length]
-                  } text-white flex items-center justify-center shadow-ocean-sm`}
-                >
+                <div className="w-11 h-11 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center group-hover:scale-105 transition-transform">
                   {getCategoryIcon(group.category)}
                 </div>
                 <div>
@@ -108,7 +106,7 @@ const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--bg-surface-soft)] text-[var(--accent-primary)] border border-[var(--border)]">
+              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--bg-surface-soft)] text-[var(--accent-primary)] border border-[var(--border)]">
                 0{idx + 1}
               </span>
             </div>
@@ -117,22 +115,23 @@ const SkillsInteractive = ({ skills }: SkillsInteractiveProps) => {
               {group.items.map((item) => {
                 const isSelected = selectedSkill === item;
                 return (
-                  <button
+                  <motion.button
                     key={item}
                     type="button"
+                    whileTap={prefersReduced ? undefined : { scale: 0.95 }}
                     onClick={() => handleToggleSkill(item)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 focus-ring ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 focus-ring cursor-pointer ${
                       isSelected
-                        ? "bg-[#0077B6] text-white dark:bg-[#00B4D8] dark:text-[#020520] shadow-ocean-sm scale-[1.03]"
-                        : "bg-[var(--bg-surface-soft)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:bg-[#CAF0F8]/70 dark:hover:bg-[#0077B6]/30"
+                        ? "bg-gradient-to-r from-[#111827] to-[#0077B6] dark:from-[#0077B6] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] shadow-editorial-sm"
+                        : "bg-[var(--bg-surface-soft)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-tint)]"
                     }`}
                   >
                     {item}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

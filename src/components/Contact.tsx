@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   FaEnvelope,
   FaPhone,
@@ -16,10 +17,13 @@ import {
 import toast from "react-hot-toast";
 import { useAudio } from "@/hooks/useAudio";
 
+const SILK_EASE = [0.22, 1, 0.36, 1] as const;
+
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const { playSwoosh, playSuccess } = useAudio();
+  const prefersReduced = useReducedMotion();
 
   const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -56,22 +60,39 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 bg-[var(--bg-base)] relative overflow-hidden">
+    <section
+      id="contact"
+      className="py-20 sm:py-24 bg-[var(--bg-surface-soft)] border-t border-[var(--border)] relative overflow-hidden"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-2xl mb-12">
-          <span className="ocean-pill mb-3">08 · Contact</span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] mb-2">
-            Let&apos;s architect your next product.
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.48, ease: SILK_EASE }}
+          className="max-w-2xl mb-12"
+        >
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
+              07 · Contact
+            </span>
+            <span className="h-[1px] w-12 bg-[var(--accent-primary)]" aria-hidden="true" />
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)] mb-3">
+            Let&apos;s architect your{" "}
+            <span className="font-serif italic font-normal text-[2.25rem] sm:text-[2.85rem] lg:text-[3.1rem] text-[var(--accent-primary)]">
+              next product.
+            </span>
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)]">
             Have a full-stack web build, AI workflow, or engineering role in mind? Reach out directly or send a brief below.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Direct Channels — 5 Cols */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="ocean-card rounded-3xl p-6 sm:p-7 space-y-4">
+            <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm p-6 sm:p-7 space-y-4">
               <h3 className="font-display text-xl font-bold text-[var(--text-primary)] mb-2">
                 Direct Channels
               </h3>
@@ -80,8 +101,8 @@ const Contact = () => {
                 href="mailto:zahidhasantonmoy.dev@gmail.com"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--bg-surface-soft)] border border-[var(--border)] hover:border-[var(--accent-primary)] transition-colors"
               >
-                <span className="w-11 h-11 rounded-xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 text-[#03045E] dark:text-[#90E0EF] flex items-center justify-center flex-shrink-0">
-                  <FaEnvelope size={18} />
+                <span className="w-11 h-11 rounded-xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <FaEnvelope size={17} />
                 </span>
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -97,8 +118,8 @@ const Contact = () => {
                 href="tel:+8801850077786"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--bg-surface-soft)] border border-[var(--border)] hover:border-[var(--accent-primary)] transition-colors"
               >
-                <span className="w-11 h-11 rounded-xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center flex-shrink-0">
-                  <FaPhone size={18} />
+                <span className="w-11 h-11 rounded-xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <FaPhone size={17} />
                 </span>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -111,8 +132,8 @@ const Contact = () => {
               </a>
 
               <div className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--bg-surface-soft)] border border-[var(--border)]">
-                <span className="w-11 h-11 rounded-xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 text-[#0077B6] dark:text-[#90E0EF] flex items-center justify-center flex-shrink-0">
-                  <FaMapMarkerAlt size={18} />
+                <span className="w-11 h-11 rounded-xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <FaMapMarkerAlt size={17} />
                 </span>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -141,9 +162,9 @@ const Contact = () => {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--bg-base)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium bg-[var(--bg-base)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
                     >
-                      <Icon size={14} />
+                      <Icon size={13} />
                       <span>{label}</span>
                     </a>
                   ))}
@@ -154,11 +175,11 @@ const Contact = () => {
 
           {/* Message Form — 7 Cols */}
           <div className="lg:col-span-7">
-            <div className="ocean-card rounded-3xl p-6 sm:p-8 h-full">
+            <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm p-6 sm:p-8 h-full">
               {isSuccess ? (
                 <div className="flex flex-col items-center justify-center text-center py-14 space-y-4">
-                  <div className="w-16 h-16 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center">
-                    <FaCheck size={28} />
+                  <div className="w-16 h-16 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center">
+                    <FaCheck size={26} />
                   </div>
                   <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
                     Message Sent!
@@ -169,7 +190,7 @@ const Contact = () => {
                   <button
                     type="button"
                     onClick={() => setIsSuccess(false)}
-                    className="btn-ghost text-sm mt-2"
+                    className="btn-ghost text-sm mt-2 rounded-full cursor-pointer"
                   >
                     Send another message
                   </button>
@@ -229,14 +250,15 @@ const Contact = () => {
                       className="w-full px-4 py-3 rounded-xl text-sm bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] border border-[var(--border-strong)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)] transition"
                     />
                   </div>
-                  <button
+                  <motion.button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-primary w-full py-3.5 text-sm sm:text-base disabled:opacity-60"
+                    whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                    className="ocean-btn-sheen inline-flex items-center justify-center gap-2.5 w-full min-h-[48px] py-3.5 px-6 rounded-full bg-gradient-to-r from-[#111827] via-[#0B2C4A] to-[#0077B6] dark:from-[#0077B6] dark:via-[#0096C7] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] font-display font-bold text-sm sm:text-base shadow-[0_10px_28px_-8px_rgba(0,119,182,0.45)] disabled:opacity-60 cursor-pointer focus-ring"
                   >
                     <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                     <FaPaperPlane size={14} />
-                  </button>
+                  </motion.button>
                 </form>
               )}
             </div>

@@ -99,9 +99,17 @@ export default function HomePageContent({
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10">
-              <span className="ocean-pill mb-3">03 · Technical Stack</span>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                Tools &amp; engineering capabilities.
+              <div className="inline-flex items-center gap-3 mb-3">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
+                  03 · Technical Stack
+                </span>
+                <span className="h-[1px] w-12 bg-[var(--accent-primary)]" aria-hidden="true" />
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)]">
+                Tools &amp; engineering{" "}
+                <span className="font-serif italic font-normal text-[2.2rem] sm:text-[2.8rem] lg:text-[3.05rem] text-[var(--accent-primary)]">
+                  capabilities.
+                </span>
               </h2>
             </div>
             <SkillSection skills={mappedSkills} />
@@ -109,10 +117,10 @@ export default function HomePageContent({
         </section>
 
         <GitHubSection initialStats={githubStats} />
-        <Achievements />
         <TimelineSection />
-        <ReviewForm />
+        <Achievements />
         <Contact />
+        <ReviewForm />
       </main>
     </FilterProvider>
   );
