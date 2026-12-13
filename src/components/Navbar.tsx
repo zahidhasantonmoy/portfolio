@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import {
   AnimatePresence,
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -20,33 +21,48 @@ import {
   ClipboardDocumentIcon,
   CheckIcon,
   ArrowUpRightIcon,
+  HomeIcon,
+  BriefcaseIcon,
+  WrenchScrewdriverIcon,
+  BookOpenIcon,
+  CalendarDaysIcon,
+  LanguageIcon,
+  LinkIcon,
+  EnvelopeIcon,
 } from "@heroicons/react/24/outline";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { useAudio } from "@/hooks/useAudio";
 import EditorialCommandPalette from "./EditorialCommandPalette";
 
-const DESKTOP_LINKS = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
-  { label: "Journal", href: "/journal" },
-  { label: "Links", href: "/links" },
-] as const;
+interface NavLinkItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const DESKTOP_LINKS: NavLinkItem[] = [
+  { label: "Home", href: "/", icon: HomeIcon },
+  { label: "Work", href: "/work", icon: BriefcaseIcon },
+  { label: "Services", href: "/services", icon: WrenchScrewdriverIcon },
+  { label: "Blog", href: "/blog", icon: BookOpenIcon },
+  { label: "Journal", href: "/journal", icon: CalendarDaysIcon },
+];
 
 const MOBILE_ROUTES = [
-  { index: "01", label: "Home", href: "/" },
-  { index: "02", label: "Work & Case Studies", href: "/work" },
-  { index: "03", label: "Services", href: "/services" },
-  { index: "04", label: "Tech Blog", href: "/blog" },
-  { index: "05", label: "বাংলা ব্লগ", href: "/bn/blog" },
-  { index: "06", label: "Dev Journal", href: "/journal" },
-  { index: "07", label: "Social Hub", href: "/links" },
-  { index: "08", label: "Newsletter", href: "/newsletter" },
+  { index: "01", label: "Home", subtitle: "Overview & builds", href: "/", icon: HomeIcon },
+  { index: "02", label: "Work & Case Studies", subtitle: "Shipped architecture", href: "/work", icon: BriefcaseIcon },
+  { index: "03", label: "Services", subtitle: "Full-Stack & AI Agents", href: "/services", icon: WrenchScrewdriverIcon },
+  { index: "04", label: "Tech Blog", subtitle: "Engineering guides", href: "/blog", icon: BookOpenIcon },
+  { index: "05", label: "বাংলা ব্লগ", subtitle: "বাংলায় টেক নোটস", href: "/bn/blog", icon: LanguageIcon },
+  { index: "06", label: "Dev Journal", subtitle: "Daily build logs", href: "/journal", icon: CalendarDaysIcon },
+  { index: "07", label: "Social Hub", subtitle: "All verified links", href: "/links", icon: LinkIcon },
+  { index: "08", label: "Newsletter", subtitle: "Curated dispatches", href: "/newsletter", icon: EnvelopeIcon },
 ] as const;
 
 const SILK_EASE = [0.22, 1, 0.36, 1] as const;
+const SPRING_PILL = { type: "spring", stiffness: 420, damping: 32 } as const;
 
-/** GPU-only morphing 2-bar-to-X icon (zero SVG attribute warnings) */
+/** GPU-only morphing 2-bar-to-X icon */
 function MorphMenuIcon({ isOpen }: { isOpen: boolean }) {
   return (
     <span
@@ -54,12 +70,12 @@ function MorphMenuIcon({ isOpen }: { isOpen: boolean }) {
       aria-hidden="true"
     >
       <motion.span
-        className="absolute block h-[1.75px] w-4 rounded-full bg-current"
+        className="absolute block h-[2px] w-4 rounded-full bg-current"
         animate={isOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }}
         transition={{ type: "spring", stiffness: 380, damping: 28 }}
       />
       <motion.span
-        className="absolute block h-[1.75px] rounded-full bg-current"
+        className="absolute block h-[2px] rounded-full bg-current"
         animate={
           isOpen
             ? { y: 0, rotate: -45, width: 16 }
@@ -72,8 +88,8 @@ function MorphMenuIcon({ isOpen }: { isOpen: boolean }) {
   );
 }
 
-/** Crisp Warm Editorial Theme Toggle */
-function EditorialThemeButton() {
+/** Sculpted Circular Theme Flip Button */
+function SculptedThemeButton() {
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
   const prefersReduced = useReducedMotion();
@@ -83,7 +99,7 @@ function EditorialThemeButton() {
   if (!mounted) {
     return (
       <span
-        className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] block"
+        className="w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)] block"
         aria-hidden="true"
       />
     );
@@ -94,32 +110,33 @@ function EditorialThemeButton() {
   return (
     <motion.button
       type="button"
-      whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+      whileHover={prefersReduced ? undefined : { scale: 1.06 }}
+      whileTap={prefersReduced ? undefined : { scale: 0.92 }}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to Ivory Light Mode" : "Switch to Obsidian Dark Mode"}
       title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] text-[var(--text-primary)] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
+      className="w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-[var(--bg-surface-soft)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (
           <motion.span
             key="sun"
-            initial={prefersReduced ? false : { rotate: -70, scale: 0.6, opacity: 0 }}
+            initial={prefersReduced ? false : { rotate: -90, scale: 0.55, opacity: 0 }}
             animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={prefersReduced ? undefined : { rotate: 70, scale: 0.6, opacity: 0 }}
-            transition={{ duration: 0.18, ease: SILK_EASE }}
+            exit={prefersReduced ? undefined : { rotate: 90, scale: 0.55, opacity: 0 }}
+            transition={{ duration: 0.2, ease: SILK_EASE }}
           >
-            <SunIcon className="w-4 h-4" aria-hidden="true" />
+            <SunIcon className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
           </motion.span>
         ) : (
           <motion.span
             key="moon"
-            initial={prefersReduced ? false : { rotate: 70, scale: 0.6, opacity: 0 }}
+            initial={prefersReduced ? false : { rotate: 90, scale: 0.55, opacity: 0 }}
             animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={prefersReduced ? undefined : { rotate: -70, scale: 0.6, opacity: 0 }}
-            transition={{ duration: 0.18, ease: SILK_EASE }}
+            exit={prefersReduced ? undefined : { rotate: -90, scale: 0.55, opacity: 0 }}
+            transition={{ duration: 0.2, ease: SILK_EASE }}
           >
-            <MoonIcon className="w-4 h-4" aria-hidden="true" />
+            <MoonIcon className="w-4 h-4 text-[#0077B6]" aria-hidden="true" />
           </motion.span>
         )}
       </AnimatePresence>
@@ -134,15 +151,20 @@ export default function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const mobileBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  // Smooth 2px Cobalt scroll progress hairline along bottom border
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
+  });
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 24);
   });
 
   // Global Cmd/Ctrl+K shortcut & Escape for mobile sheet
@@ -162,13 +184,11 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
-  // Close drawers on route change
   useEffect(() => {
     setMobileOpen(false);
     setCommandOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile sheet is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
@@ -207,176 +227,223 @@ export default function Navbar() {
   return (
     <>
       {/* ═══════════════════════════════════════════════════════════════════
-          HAIRLINE EDITORIAL TOP BAR
-          Warm Ivory (#FAF9F6) / Obsidian (#0C0E14) · 1px Warm Hairline
+          FLOATING SCULPTED PILL ISLAND NAVBAR
+          Layered Glassmorphism · Icon + Label Spring Pill · Glowing CTA
           ═══════════════════════════════════════════════════════════════════ */}
-      <header className="fixed top-0 inset-x-0 z-50 h-16 bg-[var(--glass-bg)] backdrop-blur-md border-b border-[var(--border)] transition-colors duration-200">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* LEFT — Editorial Brand Lockup (Sans + Instrument Serif Italic) */}
-          <Link
-            href="/"
-            onClick={(e) => {
-              playClick();
-              setMobileOpen(false);
-              if (pathname === "/") {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }
-            }}
-            onMouseEnter={() => playHover()}
-            className="group inline-flex items-center gap-2.5 min-h-[44px] focus-ring rounded-lg pr-1"
-          >
-            <span
-              className="w-2 h-2 rounded-full bg-[var(--accent-primary)] ocean-pulse-beat flex-shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-[15px] sm:text-base font-semibold tracking-tight text-[var(--text-primary)] leading-none">
-              Zahid{" "}
-              <span className="font-serif italic font-normal text-[21px] sm:text-[23px] tracking-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                Hasan.
-              </span>
-            </span>
-          </Link>
-
-          {/* CENTER — Clean Inline Editorial Navigation (Desktop lg+) */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-8"
-          >
-            {DESKTOP_LINKS.map((link) => {
-              const active = isRouteActive(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => playClick()}
-                  onMouseEnter={() => playHover()}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative py-2 text-sm transition-colors focus-ring rounded-md ${
-                    active
-                      ? "font-semibold text-[var(--text-primary)]"
-                      : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  {active && (
-                    <motion.span
-                      layoutId="editorialActiveDot"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute left-1/2 -bottom-0.5 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* RIGHT — ⌘K Search, Theme Toggle, Bold Ink Resume CTA & Mobile Trigger */}
-          <div className="flex items-center gap-2">
-            {/* Desktop Search ⌘K Pill */}
-            <button
-              type="button"
-              onClick={() => {
-                playClick();
-                setCommandOpen(true);
-              }}
-              aria-label="Open quick search (Command K)"
-              className="hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors focus-ring cursor-pointer"
-            >
-              <MagnifyingGlassIcon className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
-              <span>Search</span>
-              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-surface-soft)] border border-[var(--border)] text-[var(--text-muted)]">
-                ⌘K
-              </kbd>
-            </button>
-
-            {/* Mobile Search Icon Button (44x44) */}
-            <button
-              type="button"
-              onClick={() => {
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+        <div
+          style={{ maxWidth: scrolled ? 960 : 1060 }}
+          className={`pointer-events-auto relative mx-auto w-full rounded-full overflow-hidden backdrop-blur-2xl border transition-[max-width,background-color,border-color,box-shadow] duration-300 ease-out ${
+            scrolled
+              ? "bg-white/90 dark:bg-[#141824]/90 border-[#D1CDC0] dark:border-[#2E3548] shadow-[0_14px_40px_-12px_rgba(17,24,39,0.18)] dark:shadow-[0_18px_44px_-12px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/80 dark:ring-white/10"
+              : "bg-white/80 dark:bg-[#141824]/80 border-[#E5E2D9] dark:border-[#232735] shadow-[0_10px_30px_-10px_rgba(17,24,39,0.12)] dark:shadow-[0_14px_36px_-12px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-white/70 dark:ring-white/5"
+          }`}
+        >
+          <div className="h-[58px] sm:h-[60px] pl-2.5 pr-2 sm:px-3 flex items-center justify-between gap-2 sm:gap-3">
+            {/* LEFT — Sculpted ZT Monogram Badge + Editorial Brand Name */}
+            <Link
+              href="/"
+              onClick={(e) => {
                 playClick();
                 setMobileOpen(false);
-                setCommandOpen(true);
+                if (pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
               }}
-              aria-label="Open quick search"
-              className="inline-flex sm:hidden items-center justify-center w-11 h-11 rounded-lg bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-primary)] focus-ring cursor-pointer"
-            >
-              <MagnifyingGlassIcon className="w-4 h-4" aria-hidden="true" />
-            </button>
-
-            {/* Theme Flip Button */}
-            <EditorialThemeButton />
-
-            {/* Bold Deep-Ink CTA Pill (Desktop & Tablet sm+) */}
-            <motion.button
-              type="button"
-              whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-              onClick={openResumeDrawer}
               onMouseEnter={() => playHover()}
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#111827] hover:bg-[#0077B6] dark:bg-[#FAF9F6] dark:hover:bg-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] text-xs font-semibold tracking-wide transition-colors focus-ring cursor-pointer"
+              className="group inline-flex items-center gap-2.5 pl-0.5 pr-2.5 py-1 rounded-full hover:bg-[var(--bg-surface-soft)] transition-colors focus-ring min-h-[44px]"
             >
-              <DocumentTextIcon className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Resume</span>
-            </motion.button>
+              <span className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#111827] via-[#0077B6] to-[#00B4D8] text-[#FAF9F6] font-display font-extrabold text-xs tracking-tight flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(0,119,182,0.45)] group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
+                ZT
+                <span
+                  className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00B4D8] ring-2 ring-white dark:ring-[#141824] ocean-pulse-beat"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="text-[15px] font-semibold tracking-tight text-[var(--text-primary)] leading-none whitespace-nowrap">
+                Zahid{" "}
+                <span className="font-serif italic font-normal text-[21px] text-[var(--accent-primary)]">
+                  Hasan.
+                </span>
+              </span>
+            </Link>
 
-            {/* Mobile Menu Trigger (< lg) */}
-            <button
-              ref={mobileBtnRef}
-              type="button"
-              onClick={() => {
-                playClick();
-                setMobileOpen((prev) => !prev);
-              }}
-              aria-expanded={mobileOpen}
-              aria-controls="editorial-mobile-sheet"
-              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex lg:hidden items-center justify-center w-11 h-11 rounded-lg bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-primary)] focus-ring cursor-pointer"
+            {/* CENTER — Interactive Icon + Label Floating Pill Rail (Desktop lg+) */}
+            <nav
+              aria-label="Primary navigation"
+              onMouseLeave={() => setHoveredHref(null)}
+              className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)]"
             >
-              <MorphMenuIcon isOpen={mobileOpen} />
-            </button>
+              {DESKTOP_LINKS.map((link) => {
+                const active = isRouteActive(link.href);
+                const isHovered = hoveredHref === link.href;
+                const Icon = link.icon;
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => playClick()}
+                    onMouseEnter={() => {
+                      setHoveredHref(link.href);
+                      playHover();
+                    }}
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[13px] transition-colors focus-ring ${
+                      active
+                        ? "font-semibold text-[var(--text-primary)]"
+                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {/* Active Route Crisp Elevated Pill */}
+                    {active && (
+                      <motion.span
+                        layoutId="islandActivePill"
+                        transition={SPRING_PILL}
+                        className="absolute inset-0 rounded-full bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-[0_2px_10px_-2px_rgba(0,119,182,0.18)]"
+                        aria-hidden="true"
+                      />
+                    )}
+
+                    {/* Sliding Hover Pill Behind Non-Active Link */}
+                    {!active && isHovered && (
+                      <motion.span
+                        layoutId="islandHoverPill"
+                        transition={SPRING_PILL}
+                        className="absolute inset-0 rounded-full bg-[var(--bg-surface-hover)]"
+                        aria-hidden="true"
+                      />
+                    )}
+
+                    <Icon
+                      className={`relative z-10 w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 ${
+                        active
+                          ? "text-[var(--accent-primary)]"
+                          : "text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span className="relative z-10">{link.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* RIGHT — ⌘K Search, Sculpted Theme Switcher, Glowing Resume Pill & Mobile Trigger */}
+            <div className="flex items-center gap-1.5">
+              {/* Desktop ⌘K Pill */}
+              <motion.button
+                type="button"
+                whileHover={prefersReduced ? undefined : { scale: 1.03 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.95 }}
+                onClick={() => {
+                  playClick();
+                  setCommandOpen(true);
+                }}
+                aria-label="Open quick search (Command K)"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--bg-surface-soft)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors focus-ring cursor-pointer"
+              >
+                <MagnifyingGlassIcon
+                  className="w-3.5 h-3.5 text-[var(--accent-primary)]"
+                  aria-hidden="true"
+                />
+                <kbd className="font-mono text-[10px] text-[var(--text-muted)]">⌘K</kbd>
+              </motion.button>
+
+              {/* Mobile Search Circle Button (44x44) */}
+              <button
+                type="button"
+                onClick={() => {
+                  playClick();
+                  setMobileOpen(false);
+                  setCommandOpen(true);
+                }}
+                aria-label="Open quick search"
+                className="inline-flex sm:hidden items-center justify-center w-11 h-11 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)] text-[var(--text-primary)] focus-ring cursor-pointer"
+              >
+                <MagnifyingGlassIcon className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
+              </button>
+
+              {/* Theme Toggle */}
+              <SculptedThemeButton />
+
+              {/* Glowing Tactile Resume CTA Pill (sm+) */}
+              <motion.button
+                type="button"
+                whileHover={prefersReduced ? undefined : { scale: 1.03, y: -1 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 420, damping: 24 }}
+                onClick={openResumeDrawer}
+                onMouseEnter={() => playHover()}
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full ocean-btn-sheen bg-gradient-to-r from-[#111827] via-[#0B2C4A] to-[#0077B6] dark:from-[#0077B6] dark:via-[#0096C7] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] text-xs font-bold tracking-wide shadow-[0_6px_20px_-4px_rgba(0,119,182,0.45)] hover:shadow-[0_10px_26px_-4px_rgba(0,119,182,0.6)] transition-shadow focus-ring cursor-pointer"
+              >
+                <DocumentTextIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Resume</span>
+              </motion.button>
+
+              {/* Mobile Menu Morphing Trigger (< lg) */}
+              <button
+                ref={mobileBtnRef}
+                type="button"
+                onClick={() => {
+                  playClick();
+                  setMobileOpen((prev) => !prev);
+                }}
+                aria-expanded={mobileOpen}
+                aria-controls="editorial-mobile-sheet"
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                className={`inline-flex lg:hidden items-center justify-center w-11 h-11 rounded-full border transition-colors focus-ring cursor-pointer ${
+                  mobileOpen
+                    ? "bg-[#111827] dark:bg-[#FAF9F6] text-[#FAF9F6] dark:text-[#0C0E14] border-transparent"
+                    : "bg-[var(--bg-surface-soft)] border-[var(--border)] text-[var(--text-primary)]"
+                }`}
+              >
+                <MorphMenuIcon isOpen={mobileOpen} />
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Integrated 2px Cobalt Scroll Progress Hairline */}
-        <motion.div
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--accent-primary)] origin-left pointer-events-none"
-          style={{ scaleX: prefersReduced ? scrollYProgress : smoothProgress }}
-        />
+          {/* Subtle Integrated Cobalt Scroll Progress Hairline Along Bottom Arc */}
+          <motion.div
+            aria-hidden="true"
+            className="absolute bottom-0 left-5 right-5 h-[2px] rounded-full bg-gradient-to-r from-[#0077B6] via-[#00B4D8] to-[#38BDF8] origin-left pointer-events-none"
+            style={{ scaleX: prefersReduced ? scrollYProgress : smoothProgress }}
+          />
+        </div>
       </header>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          MOBILE WARM EDITORIAL SLIDE-DOWN SHEET (< 1024px)
-          Crisp 1px hairlines · 44px+ touch targets · Zero horizontal overflow
+          FLOATING GLASS MOBILE NAVIGATION CARD (< 1024px)
+          Detached rounded-3xl card · Icons for every route · Zero overflow
           ═══════════════════════════════════════════════════════════════════ */}
       <AnimatePresence>
         {mobileOpen && (
           <>
-            {/* Subtle Backdrop Scrim */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 top-16 z-40 bg-[#111827]/25 dark:bg-black/60 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 z-40 bg-[#111827]/30 dark:bg-black/65 backdrop-blur-sm lg:hidden"
               aria-hidden="true"
             />
 
             <motion.nav
               id="editorial-mobile-sheet"
               aria-label="Mobile navigation"
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.97 }}
               transition={{ duration: 0.24, ease: SILK_EASE }}
-              className="fixed top-16 inset-x-0 z-[45] lg:hidden bg-[var(--bg-base)] border-b border-[var(--border)] shadow-editorial-lg max-h-[calc(100svh-4rem)] overflow-y-auto overflow-x-hidden"
+              className="fixed top-[82px] inset-x-3 z-[45] lg:hidden rounded-3xl bg-white/95 dark:bg-[#141824]/95 backdrop-blur-2xl border border-[var(--border-strong)] shadow-editorial-lg max-h-[calc(100svh-6rem)] overflow-y-auto overflow-x-hidden"
             >
-              <div className="px-4 py-4 space-y-4">
-                <ul className="divide-y divide-[var(--border)]">
+              <div className="p-3.5 space-y-3">
+                <ul className="grid grid-cols-1 gap-1">
                   {MOBILE_ROUTES.map((route) => {
                     const active = isRouteActive(route.href);
+                    const Icon = route.icon;
                     return (
                       <li key={route.href}>
                         <Link
@@ -386,45 +453,50 @@ export default function Navbar() {
                             setMobileOpen(false);
                           }}
                           aria-current={active ? "page" : undefined}
-                          className="flex items-center justify-between min-h-[48px] py-2.5 px-1 transition-colors focus-ring rounded-lg"
+                          className={`flex items-center justify-between gap-3 min-h-[48px] px-3 py-2 rounded-2xl transition-colors focus-ring ${
+                            active
+                              ? "bg-[var(--bg-tint)] border border-[var(--accent-primary)] text-[var(--text-primary)]"
+                              : "hover:bg-[var(--bg-surface-soft)] text-[var(--text-secondary)]"
+                          }`}
                         >
                           <span className="flex items-center gap-3 min-w-0">
-                            <span className="font-mono text-[11px] text-[var(--text-muted)] w-5">
-                              {route.index}
-                            </span>
                             <span
-                              className={`text-base truncate ${
+                              className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border ${
                                 active
-                                  ? "font-semibold text-[var(--text-primary)]"
-                                  : "font-medium text-[var(--text-secondary)]"
+                                  ? "bg-[var(--accent-primary)] text-white dark:text-[#0C0E14] border-transparent"
+                                  : "bg-[var(--bg-surface-soft)] border-[var(--border)] text-[var(--accent-primary)]"
                               }`}
                             >
-                              {route.label}
+                              <Icon className="w-4 h-4" aria-hidden="true" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-sm font-semibold text-[var(--text-primary)] truncate">
+                                {route.label}
+                              </span>
+                              <span className="block text-[11px] text-[var(--text-muted)] truncate">
+                                {route.subtitle}
+                              </span>
                             </span>
                           </span>
-                          {active ? (
-                            <span
-                              className="w-2 h-2 rounded-full bg-[var(--accent-primary)] flex-shrink-0"
-                              aria-hidden="true"
-                            />
-                          ) : (
-                            <ArrowUpRightIcon
-                              className="w-4 h-4 text-[var(--text-muted)] flex-shrink-0"
-                              aria-hidden="true"
-                            />
-                          )}
+
+                          <ArrowUpRightIcon
+                            className={`w-4 h-4 flex-shrink-0 ${
+                              active ? "text-[var(--accent-primary)]" : "text-[var(--text-muted)]"
+                            }`}
+                            aria-hidden="true"
+                          />
                         </Link>
                       </li>
                     );
                   })}
                 </ul>
 
-                {/* Mobile Primary Actions */}
-                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                {/* Mobile Action Row */}
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border)]">
                   <button
                     type="button"
                     onClick={openResumeDrawer}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#111827] dark:bg-[#FAF9F6] text-[#FAF9F6] dark:text-[#0C0E14] text-xs font-semibold cursor-pointer focus-ring"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-2xl bg-gradient-to-r from-[#111827] to-[#0077B6] dark:from-[#0077B6] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] text-xs font-bold shadow-sm cursor-pointer focus-ring"
                   >
                     <DocumentTextIcon className="w-4 h-4" aria-hidden="true" />
                     <span>Resume</span>
@@ -432,7 +504,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] text-xs font-semibold cursor-pointer focus-ring"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-2xl bg-[var(--bg-surface-soft)] border border-[var(--border-strong)] text-[var(--text-primary)] text-xs font-semibold cursor-pointer focus-ring"
                   >
                     {emailCopied ? (
                       <>
@@ -441,17 +513,17 @@ export default function Navbar() {
                       </>
                     ) : (
                       <>
-                        <ClipboardDocumentIcon className="w-4 h-4" aria-hidden="true" />
+                        <ClipboardDocumentIcon className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
                         <span>Copy Email</span>
                       </>
                     )}
                   </button>
                 </div>
 
-                {/* Compact Social Row */}
-                <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-                  <span className="font-mono">Dhaka · Remote</span>
-                  <div className="flex items-center gap-2">
+                {/* Compact Social Strip */}
+                <div className="pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                  <span className="font-mono text-[11px]">Dhaka · Remote</span>
+                  <div className="flex items-center gap-1.5">
                     {[
                       { href: "https://github.com/zahidhasantonmoy", label: "GitHub", icon: FaGithub },
                       {
@@ -467,7 +539,7 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
                       >
                         <Icon size={12} aria-hidden="true" />
                         <span>{label}</span>
