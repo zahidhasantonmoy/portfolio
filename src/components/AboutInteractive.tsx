@@ -13,7 +13,11 @@ import {
   CpuChipIcon,
   CodeBracketSquareIcon,
   RocketLaunchIcon,
+  SparklesIcon,
+  BoltIcon,
+  ShieldCheckIcon,
   AcademicCapIcon,
+  TrophyIcon,
   MapPinIcon,
   PlayIcon,
   PauseIcon,
@@ -27,30 +31,11 @@ interface AboutInteractiveProps {
   paragraphs: string[];
 }
 
-const SILK_EASE = [0.22, 1, 0.36, 1] as const;
-
-const PILLARS = [
-  {
-    num: "01",
-    title: "AI Agents & Applied ML",
-    desc: "Machine learning models, data pipelines, and practical LLM agent integrations grounded in real datasets.",
-    icon: CpuChipIcon,
-  },
-  {
-    num: "02",
-    title: "Full-Stack Architecture",
-    desc: "Clean Next.js, React, Node.js, and PostgreSQL/Supabase platforms engineered for speed and concurrency.",
-    icon: CodeBracketSquareIcon,
-  },
-  {
-    num: "03",
-    title: "Product Execution",
-    desc: "Mobile apps, PWA security suites, SEO/GEO visibility, and end-to-end deployment on edge infrastructure.",
-    icon: RocketLaunchIcon,
-  },
-] as const;
-
 type MediaTab = "reel" | "cafe" | "street";
+type LensId = "build" | "think" | "roots";
+
+const SILK_EASE = [0.22, 1, 0.36, 1] as const;
+const SPRING_PILL = { type: "spring", stiffness: 420, damping: 32 } as const;
 
 const MEDIA_ITEMS: Array<{
   id: MediaTab;
@@ -80,111 +65,127 @@ const MEDIA_ITEMS: Array<{
   },
 ];
 
-/** Cursor-Spotlight Interactive Capability Pillar Card */
-function PillarCard({
-  pillar,
-  index,
+const STORY_LENSES: Array<{
+  id: LensId;
+  label: string;
+  syncedMedia: MediaTab;
+  items: Array<{
+    num: string;
+    title: string;
+    desc: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }>;
+}> = [
+  {
+    id: "build",
+    label: "What I Build",
+    syncedMedia: "reel",
+    items: [
+      {
+        num: "01",
+        title: "Full-Stack Web Platforms",
+        desc: "Production Next.js, React, Node.js & PostgreSQL apps built for speed and clean scale.",
+        icon: CodeBracketSquareIcon,
+      },
+      {
+        num: "02",
+        title: "Autonomous AI Agents & ML",
+        desc: "Practical LLM workflows, Python pipelines, and data-driven predictive tools.",
+        icon: CpuChipIcon,
+      },
+      {
+        num: "03",
+        title: "Mobile, Security & Edge",
+        desc: "Flutter apps, zero-knowledge PWA encryption suites, and SEO-ready launches.",
+        icon: RocketLaunchIcon,
+      },
+    ],
+  },
+  {
+    id: "think",
+    label: "How I Think",
+    syncedMedia: "cafe",
+    items: [
+      {
+        num: "01",
+        title: "Clarity Over Complexity",
+        desc: "Software should feel obvious in 3 seconds — never hidden behind technical jargon.",
+        icon: SparklesIcon,
+      },
+      {
+        num: "02",
+        title: "Obsessed With Speed",
+        desc: "Fast loads, crisp micro-motion, and clean architecture that never fights the user.",
+        icon: BoltIcon,
+      },
+      {
+        num: "03",
+        title: "Ship Real Outcomes",
+        desc: "Every line of code exists to solve a real user or business bottleneck reliably.",
+        icon: ShieldCheckIcon,
+      },
+    ],
+  },
+  {
+    id: "roots",
+    label: "My Roots",
+    syncedMedia: "street",
+    items: [
+      {
+        num: "01",
+        title: "B.Sc in CSE · BUBT",
+        desc: "Computer Science & Engineering foundation grounded in systems, data, and AI.",
+        icon: AcademicCapIcon,
+      },
+      {
+        num: "02",
+        title: "2nd Place · Project Showcase '24",
+        desc: "Awarded in BUBT CSE Software Engineering Showcase for practical product craft.",
+        icon: TrophyIcon,
+      },
+      {
+        num: "03",
+        title: "Mirpur, Dhaka → Worldwide",
+        desc: "Collaborating with founders and teams remotely across English & বাংলা.",
+        icon: MapPinIcon,
+      },
+    ],
+  },
+];
+
+const QUICK_PROOF = [
+  { value: "9+", label: "Shipped Products" },
+  { value: "2nd", label: "BUBT Showcase '24" },
+  { value: "EN / বাং", label: "Bilingual Craft" },
+] as const;
+
+/** Matching Compact Architectural Visual Stage (Same DNA as HeroMediaStage!) */
+function AboutArchitecturalStage({
+  activeTab,
+  onSelectTab,
   isFinePointer,
 }: {
-  pillar: (typeof PILLARS)[number];
-  index: number;
+  activeTab: MediaTab;
+  onSelectTab: (tab: MediaTab) => void;
   isFinePointer: boolean;
 }) {
-  const prefersReduced = useReducedMotion();
-  const [hovered, setHovered] = useState(false);
-  const mouseX = useMotionValue(50);
-  const mouseY = useMotionValue(50);
-  const spotlight = useMotionTemplate`radial-gradient(220px circle at ${mouseX}% ${mouseY}%, rgba(0, 119, 182, 0.12), transparent 70%)`;
-
-  const Icon = pillar.icon;
-
-  return (
-    <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.45, delay: prefersReduced ? 0 : index * 0.08, ease: SILK_EASE }}
-      whileHover={prefersReduced ? undefined : { y: -4 }}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onPointerMove={(e) => {
-        if (!isFinePointer || prefersReduced) return;
-        const rect = e.currentTarget.getBoundingClientRect();
-        mouseX.set(Math.round(((e.clientX - rect.left) / rect.width) * 100));
-        mouseY.set(Math.round(((e.clientY - rect.top) / rect.height) * 100));
-      }}
-      className="group relative rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm hover:shadow-editorial-md p-5 flex flex-col justify-between overflow-hidden transition-colors"
-    >
-      {/* Subtle Radial Cursor Spotlight */}
-      {isFinePointer && !prefersReduced && (
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-          style={{ background: spotlight, opacity: hovered ? 1 : 0 }}
-        />
-      )}
-
-      <div className="relative z-10 flex items-center justify-between mb-4">
-        <motion.div
-          animate={
-            prefersReduced
-              ? undefined
-              : hovered
-                ? { scale: 1.08, rotate: -4 }
-                : { scale: 1, rotate: 0 }
-          }
-          transition={{ type: "spring", stiffness: 400, damping: 22 }}
-          className="w-10 h-10 rounded-xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center"
-        >
-          <Icon className="w-5 h-5" aria-hidden="true" />
-        </motion.div>
-        <span className="font-mono text-[11px] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">
-          {pillar.num}
-        </span>
-      </div>
-
-      <div className="relative z-10">
-        <h3 className="font-display font-bold text-base text-[var(--text-primary)] mb-1.5">
-          {pillar.title}
-        </h3>
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-          {pillar.desc}
-        </p>
-      </div>
-
-      {/* Animated Bottom Cobalt Accent Hairline on Hover */}
-      <motion.span
-        aria-hidden="true"
-        initial={false}
-        animate={{ scaleX: hovered ? 1 : 0 }}
-        transition={{ duration: 0.3, ease: SILK_EASE }}
-        className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#0077B6] to-[#38BDF8] origin-left"
-      />
-    </motion.div>
-  );
-}
-
-/** Unified Sculptural Media Stage Matching HeroMediaStage's Exact Visual DNA */
-function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const prefersReduced = useReducedMotion();
   const { playClick, playHover } = useAudio();
 
-  const [activeTab, setActiveTab] = useState<MediaTab>("reel");
   const [videoActivated, setVideoActivated] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Matching Hero 3D magnetic tilt + specular sheen
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const glowX = useMotionValue(50);
   const glowY = useMotionValue(30);
-  const rotateX = useSpring(rawY, { stiffness: 200, damping: 24 });
-  const rotateY = useSpring(rawX, { stiffness: 200, damping: 24 });
-  const sheenBg = useMotionTemplate`radial-gradient(300px circle at ${glowX}% ${glowY}%, rgba(255, 255, 255, 0.24), transparent 65%)`;
+  const rotateX = useSpring(rawY, { stiffness: 210, damping: 24 });
+  const rotateY = useSpring(rawX, { stiffness: 210, damping: 24 });
+  const sheenBg = useMotionTemplate`radial-gradient(280px circle at ${glowX}% ${glowY}%, rgba(255, 255, 255, 0.26), transparent 64%)`;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -237,20 +238,14 @@ function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
     };
   }, [activeTab]);
 
-  const handleSelectTab = (tab: MediaTab) => {
-    if (tab === activeTab) return;
-    playClick();
-    setActiveTab(tab);
-    if (tab === "reel") {
-      setVideoActivated(true);
-      window.setTimeout(() => {
-        videoRef.current
-          ?.play()
-          .then(() => setIsPlaying(true))
-          .catch(() => setIsPlaying(false));
-      }, 80);
+  useEffect(() => {
+    if (activeTab === "reel" && videoActivated && videoRef.current && !prefersReduced) {
+      videoRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
-  };
+  }, [activeTab, videoActivated, prefersReduced]);
 
   const togglePlay = () => {
     playClick();
@@ -303,8 +298,8 @@ function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    rawX.set((px - 0.5) * 7);
-    rawY.set((0.5 - py) * 7);
+    rawX.set((px - 0.5) * 9);
+    rawY.set((0.5 - py) * 9);
     glowX.set(Math.round(px * 100));
     glowY.set(Math.round(py * 100));
   };
@@ -320,27 +315,47 @@ function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
   return (
     <motion.div
       ref={stageRef}
-      initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.55, ease: SILK_EASE }}
-      className="flex flex-col gap-4 max-w-[420px] mx-auto lg:ml-auto lg:mr-0 w-full"
+      className="flex flex-col gap-4 max-w-[340px] sm:max-w-[365px] mx-auto lg:mx-0 w-full"
     >
-      {/* Matching Hero Sculptural Frame + Offset Counter-Rotating Backing Card */}
-      <div className="relative py-1.5" style={{ perspective: 1100 }}>
+      {/* Compact Architectural Frame Matching Hero's Exact Craft */}
+      <div className="relative py-4 px-3" style={{ perspective: 1100 }}>
+        {/* 4 Editorial Corner Registration Brackets */}
+        <span
+          aria-hidden="true"
+          className="absolute top-1 left-0 w-5 h-5 border-t-2 border-l-2 border-[var(--accent-primary)] rounded-tl-md pointer-events-none opacity-75"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute top-1 right-0 w-5 h-5 border-t-2 border-r-2 border-[var(--border-strong)] rounded-tr-md pointer-events-none"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-1 left-0 w-5 h-5 border-b-2 border-l-2 border-[var(--border-strong)] rounded-bl-md pointer-events-none"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-1 right-0 w-5 h-5 border-b-2 border-r-2 border-[var(--accent-primary)] rounded-br-md pointer-events-none opacity-75"
+        />
+
+        {/* Offset Counter-Rotating Backing Card */}
         <motion.div
           aria-hidden="true"
           animate={
             prefersReduced
               ? undefined
               : isHovered
-                ? { rotate: 3.5, x: 6, y: 6 }
-                : { rotate: 2, x: 0, y: 0 }
+                ? { rotate: 4, x: 7, y: 7 }
+                : { rotate: 2.5, x: 2, y: 2 }
           }
-          transition={{ type: "spring", stiffness: 260, damping: 24 }}
-          className="absolute inset-2 rounded-[2.25rem] bg-gradient-to-br from-[#E5E2D9] via-[#EFF6FA] to-[#0077B6]/20 dark:from-[#1B2030] dark:via-[#141824] dark:to-[#38BDF8]/20 border border-[var(--border)] pointer-events-none"
+          transition={{ type: "spring", stiffness: 250, damping: 22 }}
+          className="absolute inset-4 rounded-[2rem] bg-gradient-to-br from-[#ECE9E0] via-[#EFF6FA] to-[#0077B6]/25 dark:from-[#1B2030] dark:via-[#141824] dark:to-[#38BDF8]/25 border border-[var(--border-strong)] pointer-events-none"
         />
 
+        {/* Main Frame with Slow Rotating Cobalt Conic Rim Light */}
         <motion.div
           onPointerEnter={() => setIsHovered(true)}
           onPointerMove={handlePointerMove}
@@ -350,175 +365,186 @@ function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
               ? { rotateX, rotateY, transformStyle: "preserve-3d" }
               : undefined
           }
-          className="relative rounded-[2.25rem] p-2 bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-editorial-lg"
+          className="relative rounded-[2rem] p-[2px] overflow-hidden shadow-[0_20px_50px_-16px_rgba(17,24,39,0.22)] dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)]"
         >
-          <div className="relative aspect-[4/4.6] rounded-[1.8rem] overflow-hidden bg-[#111827]">
-            {/* Specular Cursor Glint */}
-            {isFinePointer && !prefersReduced && (
-              <motion.div
-                className="absolute inset-0 z-20 pointer-events-none transition-opacity duration-300"
-                style={{ background: sheenBg, opacity: isHovered ? 1 : 0 }}
-                aria-hidden="true"
-              />
-            )}
+          <div
+            aria-hidden="true"
+            className="absolute -inset-[40%] brand-orbit-spin opacity-65 dark:opacity-80 pointer-events-none"
+            style={{
+              background:
+                "conic-gradient(from 0deg, transparent 0deg, #0077B6 70deg, #38BDF8 120deg, transparent 185deg, transparent 360deg)",
+            }}
+          />
 
-            {/* Layer 1: Intro Reel */}
-            <motion.div
-              initial={false}
-              animate={
-                prefersReduced
-                  ? { opacity: activeTab === "reel" ? 1 : 0 }
-                  : {
-                      clipPath:
-                        activeTab === "reel"
-                          ? "inset(0% 0% 0% 0%)"
-                          : "inset(0% 0% 100% 0%)",
-                      opacity: activeTab === "reel" ? 1 : 0.3,
-                    }
-              }
-              transition={{ duration: prefersReduced ? 0.15 : 0.5, ease: SILK_EASE }}
-              className={`absolute inset-0 ${
-                activeTab === "reel" ? "z-10 pointer-events-auto" : "z-0 pointer-events-none"
-              }`}
-              aria-hidden={activeTab !== "reel"}
-            >
-              <img
-                src="/images/optimized/intro-poster.webp"
-                alt="Zahid Hasan Tonmoy intro reel"
-                width={640}
-                height={736}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-              {videoActivated && (
-                <video
-                  ref={videoRef}
-                  poster="/images/optimized/intro-poster.webp"
-                  autoPlay
-                  muted={isMuted}
-                  loop
-                  playsInline
-                  preload="metadata"
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
-                  className="absolute inset-0 w-full h-full object-cover"
-                >
-                  <source src="/videos/intro.mp4" type="video/mp4" />
-                </video>
-              )}
-            </motion.div>
-
-            {/* Layer 2: Cafe Portrait */}
-            <motion.div
-              initial={false}
-              animate={
-                prefersReduced
-                  ? { opacity: activeTab === "cafe" ? 1 : 0 }
-                  : {
-                      clipPath:
-                        activeTab === "cafe"
-                          ? "inset(0% 0% 0% 0%)"
-                          : "inset(100% 0% 0% 0%)",
-                      scale: isHovered && activeTab === "cafe" ? 1.03 : 1,
-                    }
-              }
-              transition={{ duration: prefersReduced ? 0.15 : 0.5, ease: SILK_EASE }}
-              className={`absolute inset-0 ${
-                activeTab === "cafe" ? "z-10" : "z-0 pointer-events-none"
-              }`}
-              aria-hidden={activeTab !== "cafe"}
-            >
-              <img
-                src="/images/optimized/portrait-cafe.webp"
-                alt="Zahid Hasan Tonmoy working at a cafe"
-                width={640}
-                height={736}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover object-top"
-              />
-            </motion.div>
-
-            {/* Layer 3: Street Portrait */}
-            <motion.div
-              initial={false}
-              animate={
-                prefersReduced
-                  ? { opacity: activeTab === "street" ? 1 : 0 }
-                  : {
-                      clipPath:
-                        activeTab === "street"
-                          ? "inset(0% 0% 0% 0%)"
-                          : "inset(100% 0% 0% 0%)",
-                      scale: isHovered && activeTab === "street" ? 1.03 : 1,
-                    }
-              }
-              transition={{ duration: prefersReduced ? 0.15 : 0.5, ease: SILK_EASE }}
-              className={`absolute inset-0 ${
-                activeTab === "street" ? "z-10" : "z-0 pointer-events-none"
-              }`}
-              aria-hidden={activeTab !== "street"}
-            >
-              <img
-                src="/images/optimized/portrait-street.webp"
-                alt="Zahid Hasan Tonmoy outdoors in Dhaka"
-                width={640}
-                height={736}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover object-top"
-              />
-            </motion.div>
-
-            {/* Minimal Bottom-Right Mute/Play Controls (Only when Intro Reel is active) */}
-            <AnimatePresence>
-              {activeTab === "reel" && (
+          <div className="relative rounded-[calc(2rem-2px)] p-2 bg-[var(--bg-surface)]">
+            <div className="relative aspect-[4/4.4] rounded-[1.5rem] overflow-hidden bg-[#111827]">
+              {/* Specular Cursor Glint */}
+              {isFinePointer && !prefersReduced && (
                 <motion.div
-                  initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReduced ? undefined : { opacity: 0, y: 8 }}
-                  transition={{ duration: 0.22, ease: SILK_EASE }}
-                  className="absolute bottom-3.5 right-3.5 z-30 flex items-center gap-2"
-                >
-                  <motion.button
-                    type="button"
-                    whileTap={prefersReduced ? undefined : { scale: 0.92 }}
-                    onClick={toggleMute}
-                    aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
-                    className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-[#0C0E14]/75 backdrop-blur-md border border-white/20 text-white hover:bg-[#38BDF8] hover:text-[#0C0E14] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
-                  >
-                    {isMuted ? (
-                      <SpeakerXMarkIcon className="w-4 h-4" aria-hidden="true" />
-                    ) : (
-                      <SpeakerWaveIcon className="w-4 h-4" aria-hidden="true" />
-                    )}
-                  </motion.button>
-                  <motion.button
-                    type="button"
-                    whileTap={prefersReduced ? undefined : { scale: 0.92 }}
-                    onClick={togglePlay}
-                    aria-label={isPlaying ? "Pause intro video" : "Play intro video"}
-                    className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-[#FAF9F6] text-[#0C0E14] hover:bg-[#38BDF8] inline-flex items-center justify-center shadow-md transition-colors focus-ring cursor-pointer"
-                  >
-                    {isPlaying ? (
-                      <PauseIcon className="w-4 h-4" aria-hidden="true" />
-                    ) : (
-                      <PlayIcon className="w-4 h-4 translate-x-[1px]" aria-hidden="true" />
-                    )}
-                  </motion.button>
-                </motion.div>
+                  className="absolute inset-0 z-20 pointer-events-none transition-opacity duration-300"
+                  style={{ background: sheenBg, opacity: isHovered ? 1 : 0 }}
+                  aria-hidden="true"
+                />
               )}
-            </AnimatePresence>
+
+              {/* Layer 1: Intro Reel */}
+              <motion.div
+                initial={false}
+                animate={
+                  prefersReduced
+                    ? { opacity: activeTab === "reel" ? 1 : 0 }
+                    : {
+                        clipPath:
+                          activeTab === "reel"
+                            ? "inset(0% 0% 0% 0%)"
+                            : "inset(0% 0% 100% 0%)",
+                        opacity: activeTab === "reel" ? 1 : 0.35,
+                      }
+                }
+                transition={{ duration: prefersReduced ? 0.15 : 0.5, ease: SILK_EASE }}
+                className={`absolute inset-0 ${
+                  activeTab === "reel" ? "z-10 pointer-events-auto" : "z-0 pointer-events-none"
+                }`}
+                aria-hidden={activeTab !== "reel"}
+              >
+                <img
+                  src="/images/optimized/intro-poster.webp"
+                  alt="Zahid Hasan Tonmoy intro reel"
+                  width={640}
+                  height={704}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+                {videoActivated && (
+                  <video
+                    ref={videoRef}
+                    poster="/images/optimized/intro-poster.webp"
+                    autoPlay
+                    muted={isMuted}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  >
+                    <source src="/videos/intro.mp4" type="video/mp4" />
+                  </video>
+                )}
+              </motion.div>
+
+              {/* Layer 2: Studio Portrait */}
+              <motion.div
+                initial={false}
+                animate={
+                  prefersReduced
+                    ? { opacity: activeTab === "cafe" ? 1 : 0 }
+                    : {
+                        clipPath:
+                          activeTab === "cafe"
+                            ? "inset(0% 0% 0% 0%)"
+                            : "inset(100% 0% 0% 0%)",
+                        scale: isHovered && activeTab === "cafe" ? 1.04 : 1,
+                      }
+                }
+                transition={{ duration: prefersReduced ? 0.15 : 0.5, ease: SILK_EASE }}
+                className={`absolute inset-0 ${
+                  activeTab === "cafe" ? "z-10" : "z-0 pointer-events-none"
+                }`}
+                aria-hidden={activeTab !== "cafe"}
+              >
+                <img
+                  src="/images/optimized/portrait-cafe.webp"
+                  alt="Zahid Hasan Tonmoy working at a cafe"
+                  width={640}
+                  height={704}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top"
+                />
+              </motion.div>
+
+              {/* Layer 3: Dhaka Portrait */}
+              <motion.div
+                initial={false}
+                animate={
+                  prefersReduced
+                    ? { opacity: activeTab === "street" ? 1 : 0 }
+                    : {
+                        clipPath:
+                          activeTab === "street"
+                            ? "inset(0% 0% 0% 0%)"
+                            : "inset(100% 0% 0% 0%)",
+                        scale: isHovered && activeTab === "street" ? 1.04 : 1,
+                      }
+                }
+                transition={{ duration: prefersReduced ? 0.15 : 0.5, ease: SILK_EASE }}
+                className={`absolute inset-0 ${
+                  activeTab === "street" ? "z-10" : "z-0 pointer-events-none"
+                }`}
+                aria-hidden={activeTab !== "street"}
+              >
+                <img
+                  src="/images/optimized/portrait-street.webp"
+                  alt="Zahid Hasan Tonmoy outdoors in Dhaka"
+                  width={640}
+                  height={704}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top"
+                />
+              </motion.div>
+
+              {/* Minimal Corner Mute/Play Controls (Only when Reel is active) */}
+              <AnimatePresence>
+                {activeTab === "reel" && (
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, y: 8 }}
+                    transition={{ duration: 0.22, ease: SILK_EASE }}
+                    className="absolute bottom-3 right-3 z-30 flex items-center gap-2"
+                  >
+                    <motion.button
+                      type="button"
+                      whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+                      onClick={toggleMute}
+                      aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
+                      className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-[#0C0E14]/75 backdrop-blur-md border border-white/20 text-white hover:bg-[#38BDF8] hover:text-[#0C0E14] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
+                    >
+                      {isMuted ? (
+                        <SpeakerXMarkIcon className="w-4 h-4" aria-hidden="true" />
+                      ) : (
+                        <SpeakerWaveIcon className="w-4 h-4" aria-hidden="true" />
+                      )}
+                    </motion.button>
+                    <motion.button
+                      type="button"
+                      whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+                      onClick={togglePlay}
+                      aria-label={isPlaying ? "Pause intro video" : "Play intro video"}
+                      className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-[#FAF9F6] text-[#0C0E14] hover:bg-[#38BDF8] inline-flex items-center justify-center shadow-md transition-colors focus-ring cursor-pointer"
+                    >
+                      {isPlaying ? (
+                        <PauseIcon className="w-4 h-4" aria-hidden="true" />
+                      ) : (
+                        <PlayIcon className="w-4 h-4 translate-x-[1px]" aria-hidden="true" />
+                      )}
+                    </motion.button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Tactile 3-Thumbnail Filmstrip Switcher Dock */}
+      {/* Tactile 3-Thumbnail Filmstrip Dock */}
       <div
         role="group"
         aria-label="About visual gallery"
-        className="grid grid-cols-3 gap-2.5 p-1.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm"
+        className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm"
       >
         {MEDIA_ITEMS.map((item) => {
           const active = activeTab === item.id;
@@ -526,7 +552,11 @@ function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
             <button
               key={item.id}
               type="button"
-              onClick={() => handleSelectTab(item.id)}
+              onClick={() => {
+                playClick();
+                if (item.id === "reel") setVideoActivated(true);
+                onSelectTab(item.id);
+              }}
               onMouseEnter={() => playHover()}
               aria-pressed={active}
               className="group relative flex items-center gap-2 p-1.5 rounded-xl min-h-[44px] text-left transition-colors focus-ring cursor-pointer overflow-hidden"
@@ -534,7 +564,7 @@ function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
               {active && (
                 <motion.span
                   layoutId="aboutMediaActive"
-                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  transition={SPRING_PILL}
                   className="absolute inset-0 rounded-xl bg-[var(--bg-surface-soft)] border border-[var(--accent-primary)]"
                   aria-hidden="true"
                 />
@@ -571,9 +601,95 @@ function AboutMediaStage({ isFinePointer }: { isFinePointer: boolean }) {
   );
 }
 
-export default function AboutInteractive({ paragraphs }: AboutInteractiveProps) {
+/** Interactive Cursor-Spotlight Row Inside the 3-Lens Story Switcher */
+function LensFeatureRow({
+  item,
+  index,
+  isFinePointer,
+}: {
+  item: (typeof STORY_LENSES)[number]["items"][number];
+  index: number;
+  isFinePointer: boolean;
+}) {
   const prefersReduced = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(50);
+  const spotlight = useMotionTemplate`radial-gradient(240px circle at ${mouseX}% ${mouseY}%, rgba(0, 119, 182, 0.11), transparent 72%)`;
+
+  const Icon = item.icon;
+
+  return (
+    <motion.div
+      initial={prefersReduced ? false : { opacity: 0, x: 14 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={prefersReduced ? undefined : { opacity: 0, x: -10 }}
+      transition={{ duration: 0.32, delay: prefersReduced ? 0 : index * 0.06, ease: SILK_EASE }}
+      whileHover={prefersReduced ? undefined : { x: 4 }}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onPointerMove={(e) => {
+        if (!isFinePointer || prefersReduced) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        mouseX.set(Math.round(((e.clientX - rect.left) / rect.width) * 100));
+        mouseY.set(Math.round(((e.clientY - rect.top) / rect.height) * 100));
+      }}
+      className="group relative flex items-start gap-4 p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm transition-colors overflow-hidden"
+    >
+      {isFinePointer && !prefersReduced && (
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+          style={{ background: spotlight, opacity: hovered ? 1 : 0 }}
+        />
+      )}
+
+      <motion.div
+        animate={
+          prefersReduced
+            ? undefined
+            : hovered
+              ? { scale: 1.08, rotate: -5 }
+              : { scale: 1, rotate: 0 }
+        }
+        transition={{ type: "spring", stiffness: 420, damping: 22 }}
+        className="relative z-10 w-11 h-11 rounded-xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0"
+      >
+        <Icon className="w-5 h-5" aria-hidden="true" />
+      </motion.div>
+
+      <div className="relative z-10 min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-display font-bold text-sm sm:text-base text-[var(--text-primary)]">
+            {item.title}
+          </h3>
+          <span className="font-mono text-[11px] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors flex-shrink-0">
+            {item.num}
+          </span>
+        </div>
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
+          {item.desc}
+        </p>
+      </div>
+
+      {/* Subtle Left Cobalt Accent Indicator on Hover */}
+      <motion.span
+        aria-hidden="true"
+        initial={false}
+        animate={{ scaleY: hovered ? 1 : 0 }}
+        transition={{ duration: 0.24, ease: SILK_EASE }}
+        className="absolute left-0 top-3 bottom-3 w-[2.5px] rounded-full bg-[var(--accent-primary)] origin-center"
+      />
+    </motion.div>
+  );
+}
+
+export default function AboutInteractive({ paragraphs: _paragraphs }: AboutInteractiveProps) {
+  const prefersReduced = useReducedMotion();
+  const { playClick, playHover } = useAudio();
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const [activeLens, setActiveLens] = useState<LensId>("build");
+  const [activeMedia, setActiveMedia] = useState<MediaTab>("reel");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -584,93 +700,155 @@ export default function AboutInteractive({ paragraphs }: AboutInteractiveProps) 
     return () => mq.removeEventListener?.("change", sync);
   }, []);
 
+  const currentLens = STORY_LENSES.find((l) => l.id === activeLens) || STORY_LENSES[0];
+
+  const handleSelectLens = (lens: (typeof STORY_LENSES)[number]) => {
+    if (lens.id === activeLens) return;
+    playClick();
+    setActiveLens(lens.id);
+    setActiveMedia(lens.syncedMedia);
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      {/* Animated Editorial Chapter Header */}
-      <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.48, ease: SILK_EASE }}
-        className="max-w-3xl mb-10 sm:mb-12"
-      >
-        <div className="inline-flex items-center gap-3 mb-3">
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
-            01 · About Me
-          </span>
-          <motion.span
-            initial={prefersReduced ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.12, ease: SILK_EASE }}
-            className="h-[1px] w-12 bg-[var(--accent-primary)] origin-left"
-            aria-hidden="true"
+      {/* Z-Pattern Grid: Left 5 Cols Sculptural Stage + Right 7 Cols Interactive Editorial Dossier */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* LEFT 5 COLS — Matching Compact Architectural Media Stage */}
+        <div className="lg:col-span-5 order-2 lg:order-1">
+          <AboutArchitecturalStage
+            activeTab={activeMedia}
+            onSelectTab={setActiveMedia}
+            isFinePointer={isFinePointer}
           />
         </div>
-        <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.12] text-[var(--text-primary)]">
-          Engineering with clarity, curiosity &amp;{" "}
-          <span className="font-serif italic font-normal text-[2.2rem] sm:text-[2.75rem] lg:text-[3.1rem] text-[var(--accent-primary)]">
-            measurable craft.
-          </span>
-        </h2>
-      </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        {/* Left 7 Cols: Editorial Narrative Card + 3 Cursor-Spotlight Pillars */}
-        <div className="lg:col-span-7 flex flex-col gap-6">
+        {/* RIGHT 7 COLS — 3-Second Instant-Clarity Interactive Dossier */}
+        <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
+          {/* Chapter Eyebrow + Drawing Hairline */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.48, ease: SILK_EASE }}
+            className="space-y-3"
+          >
+            <div className="inline-flex items-center gap-3">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
+                01 · About Me
+              </span>
+              <motion.span
+                initial={prefersReduced ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.12, ease: SILK_EASE }}
+                className="h-[1px] w-12 bg-[var(--accent-primary)] origin-left"
+                aria-hidden="true"
+              />
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)]">
+              I turn complex ideas into{" "}
+              <span className="font-serif italic font-normal text-[2.25rem] sm:text-[2.85rem] lg:text-[3.15rem] text-[var(--accent-primary)]">
+                effortless software.
+              </span>
+            </h2>
+
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
+              Full-Stack Engineer &amp; AI Builder based in Dhaka — focused on clean architecture, fast interfaces, and practical AI systems people genuinely enjoy using.
+            </p>
+          </motion.div>
+
+          {/* Interactive 3-Lens Spring Story Switcher (Syncs with Visual Stage!) */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: SILK_EASE }}
-            className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm p-6 sm:p-8 space-y-4"
+            transition={{ duration: 0.5, delay: 0.08, ease: SILK_EASE }}
+            className="space-y-4"
           >
-            {paragraphs.map((para, idx) => (
-              <p
-                key={idx}
-                className={`leading-relaxed ${
-                  idx === 0
-                    ? "text-base sm:text-lg font-medium text-[var(--text-primary)] pl-4 border-l-2 border-[var(--accent-primary)]"
-                    : "text-sm sm:text-base text-[var(--text-secondary)]"
-                }`}
-              >
-                {para}
-              </p>
-            ))}
+            <div
+              role="tablist"
+              aria-label="About Zahid lenses"
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm"
+            >
+              {STORY_LENSES.map((lens) => {
+                const active = activeLens === lens.id;
+                return (
+                  <button
+                    key={lens.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleSelectLens(lens)}
+                    onMouseEnter={() => playHover()}
+                    className={`relative min-h-[40px] px-4 rounded-full text-xs sm:text-[13px] transition-colors focus-ring cursor-pointer ${
+                      active
+                        ? "font-semibold text-[#FAF9F6] dark:text-[#0C0E14]"
+                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="aboutLensPill"
+                        transition={SPRING_PILL}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#111827] to-[#0077B6] dark:from-[#0077B6] dark:to-[#38BDF8]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{lens.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-            <div className="pt-4 border-t border-[var(--border)] flex flex-wrap gap-2.5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)]">
-                <AcademicCapIcon
-                  className="w-4 h-4 text-[var(--accent-primary)]"
-                  aria-hidden="true"
-                />
-                <span>B.Sc in CSE · BUBT</span>
-              </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)]">
-                <MapPinIcon
-                  className="w-4 h-4 text-[var(--accent-primary)]"
-                  aria-hidden="true"
-                />
-                <span>Mirpur, Dhaka, Bangladesh</span>
-              </span>
+            {/* Animated 3-Row Scannable Content Panel */}
+            <div role="tabpanel" className="min-h-[258px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={currentLens.id}
+                  initial={prefersReduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={prefersReduced ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="space-y-3"
+                >
+                  {currentLens.items.map((item, idx) => (
+                    <LensFeatureRow
+                      key={item.title}
+                      item={item}
+                      index={idx}
+                      isFinePointer={isFinePointer}
+                    />
+                  ))}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {PILLARS.map((pillar, index) => (
-              <PillarCard
-                key={pillar.title}
-                pillar={pillar}
-                index={index}
-                isFinePointer={isFinePointer}
-              />
+          {/* Clean Hairline Authority Strip (Instant Scannable Credibility) */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: SILK_EASE }}
+            className="pt-5 border-t border-[var(--border)] grid grid-cols-3 gap-4"
+          >
+            {QUICK_PROOF.map((stat) => (
+              <motion.div
+                key={stat.label}
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+                transition={{ type: "spring", stiffness: 420, damping: 24 }}
+                className="group"
+              >
+                <p className="font-display text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                  {stat.value}
+                </p>
+                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--text-muted)] mt-0.5">
+                  {stat.label}
+                </p>
+              </motion.div>
             ))}
-          </div>
-        </div>
-
-        {/* Right 5 Cols: Unified Sculptural Media Stage (Matches Hero Frame!) */}
-        <div className="lg:col-span-5">
-          <AboutMediaStage isFinePointer={isFinePointer} />
+          </motion.div>
         </div>
       </div>
     </div>
