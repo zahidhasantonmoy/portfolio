@@ -33,7 +33,10 @@ export default function HeroRoleCycler() {
       className="relative inline-grid align-bottom overflow-hidden pt-0.5 pb-1.5 -mb-1.5"
     >
       {/* Invisible widest phrase keeps box height/width rock-solid with zero layout shift */}
-      <span className="col-start-1 row-start-1 invisible select-none font-extrabold" aria-hidden="true">
+      <span
+        className="col-start-1 row-start-1 invisible select-none font-serif italic font-normal"
+        aria-hidden="true"
+      >
         Autonomous AI Agents.
       </span>
 
@@ -44,7 +47,7 @@ export default function HeroRoleCycler() {
           animate={{ y: "0%", opacity: 1 }}
           exit={prefersReduced ? undefined : { y: "-75%", opacity: 0 }}
           transition={{ duration: 0.42, ease: SILK_EASE }}
-          className="col-start-1 row-start-1 inline-block gradient-text font-extrabold whitespace-nowrap"
+          className="col-start-1 row-start-1 inline-block font-serif italic font-normal text-[var(--accent-primary)] whitespace-nowrap"
         >
           {current}
         </motion.span>

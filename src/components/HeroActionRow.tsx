@@ -40,7 +40,7 @@ export default function HeroActionRow() {
 
   return (
     <div className="space-y-4 pt-1">
-      {/* Primary & Secondary Decision Buttons (2 Clear Choices — Hick's Law) */}
+      {/* Primary & Secondary Sculpted Pill CTAs */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <motion.a
           href="#projects"
@@ -49,7 +49,7 @@ export default function HeroActionRow() {
           whileHover={prefersReduced ? undefined : { y: -2 }}
           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
           transition={SPRING_TAP}
-          className="group ocean-btn-sheen inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-2xl bg-[#0077B6] hover:bg-[#03045E] dark:bg-[#00B4D8] dark:hover:bg-[#90E0EF] text-white dark:text-[#020520] font-display font-bold text-sm sm:text-base shadow-ocean-md transition-colors focus-ring cursor-pointer"
+          className="group ocean-btn-sheen inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3 rounded-full bg-gradient-to-r from-[#111827] via-[#0B2C4A] to-[#0077B6] dark:from-[#0077B6] dark:via-[#0096C7] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] font-display font-bold text-sm sm:text-base shadow-[0_10px_28px_-8px_rgba(0,119,182,0.45)] hover:shadow-[0_14px_34px_-8px_rgba(0,119,182,0.6)] transition-shadow focus-ring cursor-pointer"
         >
           <span>Explore Work</span>
           <ArrowRightIcon
@@ -65,7 +65,7 @@ export default function HeroActionRow() {
           whileHover={prefersReduced ? undefined : { y: -2 }}
           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
           transition={SPRING_TAP}
-          className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] font-display font-bold text-sm sm:text-base shadow-ocean-sm transition-colors focus-ring cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] font-display font-bold text-sm sm:text-base shadow-editorial-sm transition-colors focus-ring cursor-pointer"
         >
           <DocumentTextIcon
             className="w-4 h-4 text-[var(--accent-primary)]"
@@ -75,7 +75,7 @@ export default function HeroActionRow() {
         </motion.button>
       </div>
 
-      {/* High-Trust Direct Connect Strip (3 Essential Actions — Zero Clutter) */}
+      {/* High-Trust Direct Connect Strip */}
       <div className="flex flex-wrap items-center gap-2">
         <a
           href="https://github.com/zahidhasantonmoy"
@@ -83,7 +83,7 @@ export default function HeroActionRow() {
           rel="noopener noreferrer"
           onMouseEnter={() => playHover()}
           aria-label="GitHub profile"
-          className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-ocean-sm transition-colors focus-ring cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-editorial-sm transition-colors focus-ring cursor-pointer"
         >
           <FaGithub size={15} className="text-[var(--accent-primary)]" aria-hidden="true" />
           <span>GitHub</span>
@@ -95,7 +95,7 @@ export default function HeroActionRow() {
           rel="noopener noreferrer"
           onMouseEnter={() => playHover()}
           aria-label="LinkedIn profile"
-          className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-ocean-sm transition-colors focus-ring cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-editorial-sm transition-colors focus-ring cursor-pointer"
         >
           <FaLinkedin size={15} className="text-[var(--accent-primary)]" aria-hidden="true" />
           <span>LinkedIn</span>
@@ -107,7 +107,7 @@ export default function HeroActionRow() {
           onMouseEnter={() => playHover()}
           whileTap={prefersReduced ? undefined : { scale: 0.96 }}
           aria-label="Copy email address"
-          className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs sm:text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-ocean-sm transition-colors focus-ring cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-primary)] text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-editorial-sm transition-colors focus-ring cursor-pointer"
         >
           {copied ? (
             <motion.span
@@ -115,7 +115,7 @@ export default function HeroActionRow() {
               initial={prefersReduced ? false : { scale: 0.4, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 22 }}
-              className="inline-flex items-center gap-1.5 text-[var(--accent-primary)]"
+              className="inline-flex items-center gap-1.5 text-[var(--accent-primary)] font-semibold"
             >
               <CheckIcon className="w-4 h-4" aria-hidden="true" />
               <span>Email Copied</span>

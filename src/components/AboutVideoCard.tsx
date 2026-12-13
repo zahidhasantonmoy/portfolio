@@ -113,9 +113,9 @@ export default function AboutVideoCard() {
   return (
     <div
       ref={containerRef}
-      className="ocean-card rounded-3xl overflow-hidden relative flex-1 min-h-[210px] bg-[#03045E]"
+      className="rounded-3xl p-1.5 bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-md flex-1"
     >
-      <div className="relative aspect-[16/10] w-full h-full min-h-[220px] overflow-hidden bg-[#03045E]">
+      <div className="relative aspect-[16/10] w-full h-full min-h-[220px] rounded-[1.25rem] overflow-hidden bg-[#111827]">
         <img
           src="/images/optimized/intro-poster.webp"
           alt="Zahid Hasan Tonmoy video introduction preview"
@@ -143,12 +143,12 @@ export default function AboutVideoCard() {
           </video>
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/90 via-[#03045E]/25 to-[#03045E]/40 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0E14]/90 via-[#0C0E14]/25 to-[#0C0E14]/40 pointer-events-none" />
 
-        {/* Top Ocean Glass Controls */}
+        {/* Top Obsidian Glass Controls (Standard Tailwind /80 opacity + 44px touch targets) */}
         <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#03045E]/78 backdrop-blur-md border border-[#90E0EF]/35 font-mono text-[10px] uppercase tracking-wider text-[#CAF0F8]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00B4D8] ocean-pulse-beat" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0C0E14]/80 backdrop-blur-md border border-white/15 font-mono text-[10px] uppercase tracking-wider text-[#FAF9F6]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] ocean-pulse-beat" />
             00:08 · Intro Reel
           </span>
 
@@ -157,7 +157,7 @@ export default function AboutVideoCard() {
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? "Unmute introduction video" : "Mute introduction video"}
-              className="w-9 h-9 rounded-full bg-[#03045E]/78 backdrop-blur-md border border-[#90E0EF]/35 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#0C0E14]/80 backdrop-blur-md border border-white/15 text-[#FAF9F6] hover:bg-[#38BDF8] hover:text-[#0C0E14] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
             >
               {isMuted ? (
                 <SpeakerXMarkIcon className="w-4 h-4" aria-hidden="true" />
@@ -169,7 +169,7 @@ export default function AboutVideoCard() {
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause introduction video" : "Play introduction video"}
-              className="w-9 h-9 rounded-full bg-[#00B4D8] text-[#03045E] hover:bg-[#CAF0F8] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#FAF9F6] text-[#0C0E14] hover:bg-[#38BDF8] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
             >
               {isPlaying ? (
                 <PauseIcon className="w-4 h-4" aria-hidden="true" />
@@ -185,7 +185,7 @@ export default function AboutVideoCard() {
           <p className="font-display font-bold text-white text-sm sm:text-base">
             Watch Personal Intro
           </p>
-          <p className="font-mono text-[11px] text-[#90E0EF] mt-0.5">
+          <p className="font-mono text-[11px] text-[#7DD3FC] mt-0.5">
             {isPlaying
               ? isMuted
                 ? "Looping silently · tap speaker for audio"
