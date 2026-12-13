@@ -10,7 +10,6 @@ import {
   useSpring,
 } from "framer-motion";
 import {
-  MapPinIcon,
   PlayIcon,
   PauseIcon,
   PhotoIcon,
@@ -31,16 +30,18 @@ export default function HeroMediaStage() {
   const [mode, setMode] = useState<StageMode>("portrait");
   const [videoActivated, setVideoActivated] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [isFinePointer, setIsFinePointer] = useState(false);
 
+  // Subtle Tier-1 Desktop 3D magnetic tilt + specular light glint
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const glowX = useMotionValue(50);
-  const glowY = useMotionValue(35);
+  const glowY = useMotionValue(30);
 
-  const rotateX = useSpring(rawY, { stiffness: 220, damping: 26 });
-  const rotateY = useSpring(rawX, { stiffness: 220, damping: 26 });
-  const sheenBg = useMotionTemplate`radial-gradient(280px circle at ${glowX}% ${glowY}%, rgba(250, 249, 246, 0.22), transparent 68%)`;
+  const rotateX = useSpring(rawY, { stiffness: 200, damping: 24 });
+  const rotateY = useSpring(rawX, { stiffness: 200, damping: 24 });
+  const sheenBg = useMotionTemplate`radial-gradient(320px circle at ${glowX}% ${glowY}%, rgba(255, 255, 255, 0.26), transparent 65%)`;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -136,27 +137,43 @@ export default function HeroMediaStage() {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    rawX.set((px - 0.5) * 6);
-    rawY.set((0.5 - py) * 6);
+    rawX.set((px - 0.5) * 8);
+    rawY.set((0.5 - py) * 8);
     glowX.set(Math.round(px * 100));
     glowY.set(Math.round(py * 100));
   };
 
   const handlePointerLeave = () => {
+    setIsHovered(false);
     rawX.set(0);
     rawY.set(0);
     glowX.set(50);
-    glowY.set(35);
+    glowY.set(30);
   };
 
   return (
     <div
       ref={stageRef}
-      className="relative mx-auto max-w-[380px] sm:max-w-[410px] lg:max-w-[420px] lg:ml-auto lg:mr-0"
-      style={{ perspective: 1000 }}
+      className="relative mx-auto max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] lg:ml-auto lg:mr-0 py-2"
+      style={{ perspective: 1100 }}
     >
-      {/* Warm Editorial Matte Paper Frame */}
+      {/* Offset Architectural Backing Card (Subtle Counter-Rotation on Hover) */}
       <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReduced
+            ? undefined
+            : isHovered
+              ? { rotate: -3.5, x: -6, y: 6 }
+              : { rotate: -2, x: 0, y: 0 }
+        }
+        transition={{ type: "spring", stiffness: 260, damping: 24 }}
+        className="absolute inset-2 rounded-[2.25rem] bg-gradient-to-br from-[#E5E2D9] via-[#EFF6FA] to-[#0077B6]/20 dark:from-[#1B2030] dark:via-[#141824] dark:to-[#38BDF8]/20 border border-[var(--border)] pointer-events-none"
+      />
+
+      {/* Main Sculptural Gallery Frame — Zero Text Clutter */}
+      <motion.div
+        onPointerEnter={() => setIsHovered(true)}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         style={
@@ -164,34 +181,33 @@ export default function HeroMediaStage() {
             ? { rotateX, rotateY, transformStyle: "preserve-3d" }
             : undefined
         }
-        className="relative rounded-[2rem] p-2.5 bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-editorial-lg"
+        className="relative rounded-[2.25rem] p-2 bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-editorial-lg"
       >
-        <div className="relative aspect-[4/4.6] sm:aspect-[4/4.8] rounded-[1.5rem] overflow-hidden bg-[#111827]">
-          {/* Specular Sheen Overlay (Desktop fine pointer only) */}
+        <div className="relative aspect-[4/4.85] rounded-[1.8rem] overflow-hidden bg-[#111827]">
+          {/* Specular Cursor Glint (Desktop fine pointer only) */}
           {isFinePointer && !prefersReduced && (
             <motion.div
-              className="absolute inset-0 z-20 pointer-events-none"
-              style={{ background: sheenBg }}
+              className="absolute inset-0 z-20 pointer-events-none transition-opacity duration-300"
+              style={{ background: sheenBg, opacity: isHovered ? 1 : 0 }}
               aria-hidden="true"
             />
           )}
 
-          {/* Instant LCP Human Portrait Layer */}
+          {/* Crisp Full-Bleed Portrait Layer (Instant LCP) */}
           <motion.div
             initial={false}
             animate={{
-              opacity: mode === "portrait" ? 1 : 0,
-              scale: mode === "portrait" ? 1 : 1.04,
+              scale: isHovered && mode === "portrait" && !prefersReduced ? 1.03 : 1,
             }}
-            transition={{ duration: prefersReduced ? 0.1 : 0.45, ease: SILK_EASE }}
+            transition={{ duration: 0.6, ease: SILK_EASE }}
             className="absolute inset-0"
             aria-hidden={mode !== "portrait"}
           >
             <img
               src="/images/optimized/portrait-suit.webp"
-              alt="Zahid Hasan Tonmoy — AI Engineer and Full-Stack Developer"
+              alt="Zahid Hasan Tonmoy portrait"
               width={640}
-              height={768}
+              height={776}
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -199,22 +215,31 @@ export default function HeroMediaStage() {
             />
           </motion.div>
 
-          {/* On-Demand 8-Second Dhaka Night Ambient Reel Layer */}
+          {/* Cinematic Clip-Path Curtain Reveal for 8-Second Dhaka Night Reel */}
           <motion.div
             initial={false}
-            animate={{
-              opacity: mode === "reel" ? 1 : 0,
-              scale: mode === "reel" ? 1 : 1.04,
-            }}
-            transition={{ duration: prefersReduced ? 0.1 : 0.45, ease: SILK_EASE }}
-            className={`absolute inset-0 ${mode === "reel" ? "pointer-events-auto" : "pointer-events-none"}`}
+            animate={
+              prefersReduced
+                ? { opacity: mode === "reel" ? 1 : 0 }
+                : {
+                    clipPath:
+                      mode === "reel"
+                        ? "inset(0% 0% 0% 0% round 0px)"
+                        : "inset(100% 0% 0% 0% round 0px)",
+                    opacity: mode === "reel" ? 1 : 0.4,
+                  }
+            }
+            transition={{ duration: prefersReduced ? 0.15 : 0.55, ease: SILK_EASE }}
+            className={`absolute inset-0 z-10 ${
+              mode === "reel" ? "pointer-events-auto" : "pointer-events-none"
+            }`}
             aria-hidden={mode !== "reel"}
           >
             <img
               src="/images/optimized/hero-poster.webp"
-              alt="Dhaka night skyline ambient reel preview"
+              alt="Dhaka night skyline ambient reel"
               width={640}
-              height={768}
+              height={776}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"
@@ -236,29 +261,48 @@ export default function HeroMediaStage() {
             )}
           </motion.div>
 
-          {/* Warm Obsidian Readability Scrim */}
+          {/* Feather-Light Bottom Vignette ONLY behind corner control */}
           <div
-            className="absolute inset-0 bg-gradient-to-t from-[#0C0E14]/90 via-[#0C0E14]/15 to-[#0C0E14]/25 pointer-events-none z-10"
+            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0C0E14]/55 to-transparent pointer-events-none z-20"
             aria-hidden="true"
           />
 
-          {/* Top Bar — Location Tag + Portrait ⇄ 8s Reel Segmented Switcher */}
-          <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-30">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#0C0E14]/80 backdrop-blur-md border border-white/15 text-[11px] font-mono text-[#F9FAFB] whitespace-nowrap">
-              <MapPinIcon className="w-3.5 h-3.5 text-[#38BDF8] flex-shrink-0" aria-hidden="true" />
-              <span>Dhaka, BD</span>
-            </span>
+          {/* Single Minimal Corner Control Cluster (Zero Duplicate Info!) */}
+          <div className="absolute bottom-3.5 right-3.5 left-3.5 z-30 flex items-center justify-between gap-2">
+            {/* Play/Pause Button (Only in Reel mode) */}
+            <div>
+              <AnimatePresence>
+                {mode === "reel" && (
+                  <motion.button
+                    type="button"
+                    initial={prefersReduced ? false : { opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, scale: 0.8 }}
+                    transition={{ duration: 0.2, ease: SILK_EASE }}
+                    onClick={togglePlayPause}
+                    aria-label={isPlaying ? "Pause 8-second reel" : "Play 8-second reel"}
+                    className="w-10 h-10 rounded-full bg-[#0C0E14]/75 backdrop-blur-md border border-white/20 text-white hover:bg-[#38BDF8] hover:text-[#0C0E14] inline-flex items-center justify-center transition-colors focus-ring cursor-pointer"
+                  >
+                    {isPlaying ? (
+                      <PauseIcon className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <PlayIcon className="w-4 h-4 translate-x-[1px]" aria-hidden="true" />
+                    )}
+                  </motion.button>
+                )}
+              </AnimatePresence>
+            </div>
 
-            {/* Spring Segmented Mode Switcher */}
+            {/* Ultra-Clean Segmented Switcher: Photo ⇄ Reel */}
             <div
               role="group"
-              aria-label="Hero showcase view"
-              className="inline-flex items-center p-1 rounded-full bg-[#0C0E14]/80 backdrop-blur-md border border-white/15"
+              aria-label="Hero media view"
+              className="inline-flex items-center p-1 rounded-full bg-[#0C0E14]/75 backdrop-blur-md border border-white/20 shadow-lg"
             >
               {(
                 [
                   { id: "portrait", label: "Photo", icon: PhotoIcon },
-                  { id: "reel", label: "8s Reel", icon: FilmIcon },
+                  { id: "reel", label: "Reel", icon: FilmIcon },
                 ] as const
               ).map(({ id, label, icon: Icon }) => {
                 const active = mode === id;
@@ -269,8 +313,8 @@ export default function HeroMediaStage() {
                     onClick={() => handleModeChange(id)}
                     onMouseEnter={() => playHover()}
                     aria-pressed={active}
-                    className={`relative inline-flex items-center gap-1.5 min-h-[34px] px-2.5 sm:px-3 rounded-full text-[11px] font-semibold transition-colors focus-ring cursor-pointer whitespace-nowrap ${
-                      active ? "text-[#0C0E14]" : "text-[#E5E7EB] hover:text-white"
+                    className={`relative inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-full text-[11px] font-semibold transition-colors focus-ring cursor-pointer whitespace-nowrap ${
+                      active ? "text-[#0C0E14]" : "text-white/85 hover:text-white"
                     }`}
                   >
                     {active && (
@@ -286,45 +330,6 @@ export default function HeroMediaStage() {
                 );
               })}
             </div>
-          </div>
-
-          {/* Floating Play/Pause Control (Only visible in 8s Reel mode) */}
-          <AnimatePresence>
-            {mode === "reel" && (
-              <motion.button
-                type="button"
-                initial={prefersReduced ? false : { opacity: 0, scale: 0.85 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.85 }}
-                transition={{ duration: 0.2, ease: SILK_EASE }}
-                onClick={togglePlayPause}
-                aria-label={isPlaying ? "Pause 8-second Dhaka reel" : "Play 8-second Dhaka reel"}
-                className="absolute right-3 bottom-20 z-30 w-11 h-11 rounded-full bg-[#0C0E14]/85 backdrop-blur-md border border-white/20 text-white hover:bg-[#38BDF8] hover:text-[#0C0E14] inline-flex items-center justify-center shadow-editorial-sm transition-colors focus-ring cursor-pointer"
-              >
-                {isPlaying ? (
-                  <PauseIcon className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <PlayIcon className="w-4 h-4 translate-x-[1px]" aria-hidden="true" />
-                )}
-              </motion.button>
-            )}
-          </AnimatePresence>
-
-          {/* Bottom Clean Editorial Glass Identity Bar */}
-          <div className="absolute bottom-3 inset-x-3 z-30 rounded-2xl bg-[#0C0E14]/85 backdrop-blur-xl border border-white/15 px-3.5 py-3 flex items-center justify-between gap-3 text-white">
-            <div className="min-w-0">
-              <p className="font-display font-bold text-sm text-white truncate">
-                AI Engineer &amp; Full-Stack Dev
-              </p>
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#7DD3FC] mt-0.5 truncate">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] ocean-pulse-beat flex-shrink-0" />
-                <span>Next.js · Python · AI Agents</span>
-              </p>
-            </div>
-
-            <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-mono font-bold uppercase tracking-wider text-[#FAF9F6] whitespace-nowrap flex-shrink-0">
-              {mode === "portrait" ? "Live" : isPlaying ? "8s Loop" : "Paused"}
-            </span>
           </div>
         </div>
       </motion.div>

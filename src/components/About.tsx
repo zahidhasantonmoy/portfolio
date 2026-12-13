@@ -126,11 +126,13 @@ const About = ({ aboutMe }: AboutProps) => {
             </div>
           </div>
 
-          {/* Right 5 Cols: Matte-Framed Portraits & 8s Intro Video Card */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-3xl p-1.5 bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm group">
-                <div className="rounded-[1.25rem] overflow-hidden aspect-[4/5] relative bg-[#111827]">
+          {/* Right 5 Cols: Clean Gallery Video + Staggered Editorial Photo Diptych */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <AboutVideoCard />
+
+            <div className="grid grid-cols-2 gap-4 items-start">
+              <div className="rounded-[1.75rem] p-1.5 bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm hover:shadow-editorial-md transition-all duration-300 hover:-translate-y-1.5 group">
+                <div className="rounded-[1.35rem] overflow-hidden aspect-[4/5] bg-[#111827]">
                   <img
                     src="/images/optimized/portrait-cafe.webp"
                     alt="Zahid Hasan Tonmoy working at a cafe"
@@ -138,18 +140,13 @@ const About = ({ aboutMe }: AboutProps) => {
                     height={700}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#0C0E14]/85 to-transparent">
-                    <span className="font-mono text-[11px] text-[#FAF9F6]">
-                      Deep Work · Dhaka
-                    </span>
-                  </div>
                 </div>
               </div>
 
-              <div className="rounded-3xl p-1.5 bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm group">
-                <div className="rounded-[1.25rem] overflow-hidden aspect-[4/5] relative bg-[#111827]">
+              <div className="sm:mt-6 rounded-[1.75rem] p-1.5 bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-editorial-sm hover:shadow-editorial-md transition-all duration-300 hover:-translate-y-1.5 group">
+                <div className="rounded-[1.35rem] overflow-hidden aspect-[4/5] bg-[#111827]">
                   <img
                     src="/images/optimized/portrait-street.webp"
                     alt="Zahid Hasan Tonmoy outdoors in Dhaka"
@@ -157,18 +154,11 @@ const About = ({ aboutMe }: AboutProps) => {
                     height={700}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#0C0E14]/85 to-transparent">
-                    <span className="font-mono text-[11px] text-[#FAF9F6]">
-                      Builder Mindset
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
-
-            <AboutVideoCard />
           </div>
         </div>
       </div>
