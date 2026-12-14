@@ -66,7 +66,7 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] pt-28 pb-20">
+      <article className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] pt-28 pb-20 overflow-x-hidden">
         {/* Top Bar */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-8 flex items-center justify-between gap-3">
           <Link
@@ -109,7 +109,7 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
               {caseStudy.tech_stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-[#CAF0F8]/70 text-[#03045E] border border-[#90E0EF] dark:bg-[#0077B6]/25 dark:text-[#CAF0F8] dark:border-[#00B4D8]/35"
+                  className="px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-[var(--bg-surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]"
                 >
                   {tech}
                 </span>
@@ -143,7 +143,7 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
           </div>
 
           {caseStudy.thumbnail?.src && (
-            <div className="relative aspect-video w-full rounded-3xl overflow-hidden border border-[var(--border-strong)] shadow-ocean-md bg-[#03045E] mb-10">
+            <div className="relative aspect-video w-full rounded-3xl overflow-hidden border border-[var(--border-strong)] shadow-editorial-md bg-[#111827] mb-10">
               <img
                 src={encodeURI(caseStudy.thumbnail.src)}
                 alt={isBn ? caseStudy.thumbnail.alt_bn : caseStudy.thumbnail.alt_en}
@@ -153,8 +153,8 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
           )}
 
           {/* Executive Summary Callout */}
-          <div className="rounded-3xl border border-[#90E0EF] dark:border-[#00B4D8]/35 bg-[#CAF0F8]/45 dark:bg-[#0077B6]/20 p-6 sm:p-7">
-            <div className="flex items-center gap-2 text-[#0077B6] dark:text-[#90E0EF] font-mono font-bold text-xs uppercase tracking-wider mb-2">
+          <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-tint)] p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-[var(--accent-primary)] font-mono font-bold text-xs uppercase tracking-wider mb-2">
               <FaLightbulb />
               <span>
                 {isBn ? "সংক্ষিপ্ত সারসংক্ষেপ (Executive Summary)" : "Executive Snapshot & Overview"}
@@ -168,7 +168,7 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
 
         {/* Main Markdown Article */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-14">
-          <div className="ocean-card rounded-3xl p-6 sm:p-10">
+          <div className="ocean-card rounded-3xl p-5 sm:p-10 overflow-hidden">
             <ArticleContent content={content.article} />
           </div>
         </div>
@@ -192,8 +192,8 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
 
         {/* Measurable Results */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 mb-14">
-          <div className="rounded-3xl border border-[#00B4D8]/40 bg-[#CAF0F8]/35 dark:bg-[#0077B6]/20 p-7 sm:p-8">
-            <div className="flex items-center gap-2.5 text-[#0077B6] dark:text-[#90E0EF] font-display font-bold text-base mb-3">
+          <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-tint)] p-7 sm:p-8">
+            <div className="flex items-center gap-2.5 text-[var(--accent-primary)] font-display font-bold text-base mb-3">
               <FaCheckCircle />
               <span>{isBn ? "বাস্তব ফলাফল ও অর্জন" : "Measurable Results & Impact"}</span>
             </div>
@@ -205,13 +205,13 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
 
         {/* Conversion CTA */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="rounded-3xl bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7] p-8 sm:p-12 text-white shadow-ocean-lg text-center">
+          <div className="rounded-3xl bg-[#0C0E14] border border-[#232735] p-8 sm:p-12 text-[#FAF9F6] shadow-editorial-lg text-center">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
               {isBn
                 ? "আপনার প্রজেক্টের জন্য একই মানের আর্কিটেকচার চান?"
                 : "Looking for Similar Production-Ready Architecture?"}
             </h2>
-            <p className="text-[#CAF0F8] text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+            <p className="text-[#B4BCC8] text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
               {isBn
                 ? "ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন, এআই এজেন্ট বা কাস্টম ব্যাকএন্ড — আপনার প্রজেক্টের রিকোয়ারমেন্ট নিয়ে বিস্তারিত আলোচনা করা যাক।"
                 : "From high-performance web applications to autonomous AI workflows, I help founders turn ideas into resilient products."}
@@ -219,7 +219,7 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
             <Link
               href={servicesHref}
               id="casestudy-bottom-cta"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-white text-[#03045E] font-bold text-sm sm:text-base shadow-lg hover:bg-[#CAF0F8] transition-all"
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FAF9F6] text-[#0C0E14] font-bold text-sm sm:text-base shadow-lg hover:bg-[#38BDF8] transition-all"
             >
               <FaRocket />
               <span>{isBn ? "হায়ার করুন ও প্রজেক্ট শুরু করুন" : "Hire Me / Start a Project"}</span>

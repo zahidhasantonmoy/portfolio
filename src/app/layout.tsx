@@ -96,11 +96,6 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png" }],
   },
   manifest: "/site.webmanifest",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "black-translucent",
-    title: "Zahid Tonmoy",
-  },
 };
 
 export const viewport = {
@@ -211,6 +206,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <meta name="mobile-web-app-capable" content="yes" />
         <meta name="geo.region" content="BD-13" />
         <meta name="geo.placename" content="Dhaka, Bangladesh" />
         <meta name="geo.position" content="23.8103;90.4125" />

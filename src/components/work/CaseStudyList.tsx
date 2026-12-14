@@ -77,17 +77,17 @@ export default function CaseStudyList({ caseStudies, lang }: CaseStudyListProps)
       </section>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="rounded-3xl bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7] p-8 sm:p-12 text-center text-white shadow-ocean-lg">
+        <div className="rounded-3xl bg-[#0C0E14] border border-[#232735] p-8 sm:p-12 text-center text-[#FAF9F6] shadow-editorial-lg">
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
             {t.ctaH2}
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-7 text-[#CAF0F8]">
+          <p className="text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-7 text-[#B4BCC8]">
             {t.ctaDesc}
           </p>
           <Link
             href={t.servicesHref}
             id="work-bottom-services-cta"
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-white text-[#03045E] hover:bg-[#CAF0F8] font-bold text-sm sm:text-base shadow-lg transition-all group"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FAF9F6] text-[#0C0E14] hover:bg-[#38BDF8] font-bold text-sm sm:text-base shadow-lg transition-all group"
           >
             <FaRocket className="text-sm" />
             <span>{t.ctaBtn}</span>

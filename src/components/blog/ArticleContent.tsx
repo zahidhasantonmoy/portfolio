@@ -174,7 +174,7 @@ function PreBlock({ children, ...props }: any) {
   };
 
   return (
-    <div className="relative group my-6 rounded-xl overflow-hidden border border-gray-800 bg-[#0d1117] shadow-2xl">
+    <div className="relative group my-6 max-w-full rounded-xl overflow-hidden border border-gray-800 bg-[#0d1117] shadow-2xl">
       <div className="flex items-center justify-between px-4 py-2.5 bg-gray-900/90 border-b border-gray-800/80 text-xs text-gray-400 font-mono select-none">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
@@ -211,7 +211,7 @@ function PreBlock({ children, ...props }: any) {
           )}
         </button>
       </div>
-      <pre {...props} className="!mt-0 !mb-0 !rounded-none !border-none !bg-transparent p-4 overflow-x-auto text-sm leading-relaxed text-gray-200">
+      <pre {...props} className="!mt-0 !mb-0 !rounded-none !border-none !bg-transparent p-4 max-w-full overflow-x-auto text-sm leading-relaxed text-gray-200">
         {children}
       </pre>
     </div>
@@ -249,12 +249,12 @@ export default function ArticleContent({ content }: ArticleContentProps) {
   }[fontSize] || "prose-lg";
 
   return (
-    <div className={`prose prose-gray dark:prose-invert max-w-none ${proseSize}
+    <div className={`prose prose-gray dark:prose-invert max-w-none break-words overflow-x-hidden ${proseSize}
       transition-all duration-200
       prose-headings:font-extrabold prose-headings:text-gray-900 dark:prose-headings:text-white prose-headings:tracking-tight
       prose-h1:text-3xl md:prose-h1:text-4xl prose-h2:text-2xl md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl
       prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed
-      prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:font-medium hover:prose-a:underline hover:prose-a:text-indigo-500
+      prose-a:text-[var(--accent-primary)] prose-a:font-medium prose-a:break-words hover:prose-a:underline
       prose-strong:text-gray-900 dark:prose-strong:text-white prose-strong:font-bold
       prose-code:text-indigo-700 dark:prose-code:text-indigo-300
       prose-code:bg-indigo-50 dark:prose-code:bg-indigo-950/60

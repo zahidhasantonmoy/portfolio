@@ -25,7 +25,7 @@ export default function CaseStudyCard({ caseStudy, lang }: CaseStudyCardProps) {
 
   return (
     <article className="ocean-card group relative flex flex-col overflow-hidden rounded-3xl h-full">
-      <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-[#03045E]/10 dark:bg-[#020520]">
+      <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-[#111827]">
         {caseStudy.thumbnail?.src ? (
           <img
             src={encodeURI(caseStudy.thumbnail.src)}
@@ -38,10 +38,10 @@ export default function CaseStudyCard({ caseStudy, lang }: CaseStudyCardProps) {
             {caseStudy.project_name}
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#03045E]/85 via-[#03045E]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0E14]/85 via-[#0C0E14]/20 to-transparent" />
 
         <div className="absolute top-4 left-4">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#03045E]/80 text-[#CAF0F8] border border-[#90E0EF]/35 backdrop-blur-md">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#0C0E14]/80 text-[#FAF9F6] border border-white/15 backdrop-blur-md">
             {categoryName}
           </span>
         </div>
@@ -52,7 +52,7 @@ export default function CaseStudyCard({ caseStudy, lang }: CaseStudyCardProps) {
               href={caseStudy.project_links.live_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-[#03045E]/80 border border-[#90E0EF]/30 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E] transition-colors"
+              className="p-2 rounded-full bg-[#0C0E14]/80 border border-white/15 text-[#FAF9F6] hover:bg-[#38BDF8] hover:text-[#0C0E14] transition-colors"
               title="Live Demo"
               aria-label="Live Demo"
             >
@@ -64,7 +64,7 @@ export default function CaseStudyCard({ caseStudy, lang }: CaseStudyCardProps) {
               href={caseStudy.project_links.github_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-[#03045E]/80 border border-[#90E0EF]/30 text-[#CAF0F8] hover:bg-[#00B4D8] hover:text-[#03045E] transition-colors"
+              className="p-2 rounded-full bg-[#0C0E14]/80 border border-white/15 text-[#FAF9F6] hover:bg-[#38BDF8] hover:text-[#0C0E14] transition-colors"
               title="GitHub Code"
               aria-label="GitHub Repository"
             >
@@ -89,7 +89,7 @@ export default function CaseStudyCard({ caseStudy, lang }: CaseStudyCardProps) {
           {caseStudy.tech_stack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-lg text-xs font-mono bg-[#CAF0F8]/70 text-[#03045E] border border-[#90E0EF]/80 dark:bg-[#0077B6]/25 dark:text-[#CAF0F8] dark:border-[#00B4D8]/30"
+              className="px-2.5 py-1 rounded-full text-xs font-mono bg-[var(--bg-surface-soft)] text-[var(--text-secondary)] border border-[var(--border)]"
             >
               {tech}
             </span>
@@ -104,7 +104,7 @@ export default function CaseStudyCard({ caseStudy, lang }: CaseStudyCardProps) {
         <div className="mt-auto pt-2">
           <Link
             href={detailHref}
-            className="w-full inline-flex items-center justify-between px-5 py-3 rounded-2xl text-sm font-semibold transition-all group/btn border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] text-[var(--text-primary)] hover:bg-[#0077B6] hover:text-white hover:border-[#0077B6] dark:hover:bg-[#00B4D8] dark:hover:text-[#020520] dark:hover:border-[#00B4D8]"
+            className="w-full inline-flex items-center justify-between px-5 py-3 rounded-full text-sm font-semibold transition-all group/btn border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] text-[var(--text-primary)] hover:bg-[#111827] hover:text-[#FAF9F6] hover:border-transparent dark:hover:bg-[#FAF9F6] dark:hover:text-[#0C0E14]"
           >
             <span>{isBn ? "কেস স্টাডি পড়ুন" : "Read Case Study"}</span>
             <FaArrowRight className="text-xs group-hover/btn:translate-x-1 transition-transform" />

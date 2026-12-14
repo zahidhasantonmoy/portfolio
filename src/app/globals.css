@@ -174,14 +174,14 @@ h3,
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--bg-tint);
-  color: var(--ocean-abyss);
-  border: 1px solid var(--border-strong);
+  color: var(--accent-primary);
+  border: 1px solid var(--border);
 }
 
 .dark .ocean-pill {
-  color: #CAF0F8;
-  background: rgba(0, 119, 182, 0.24);
-  border-color: rgba(144, 224, 239, 0.3);
+  color: var(--accent-primary);
+  background: var(--bg-tint);
+  border-color: var(--border-strong);
 }
 
 /* Primary filled button */

@@ -223,7 +223,7 @@ export default function LinksClient() {
         {/* Profile Header */}
         <div className="ocean-card rounded-3xl p-7 text-center mb-8">
           <div className="relative inline-block mb-4">
-            <div className="w-24 h-24 rounded-full overflow-hidden border-[3px] border-[#00B4D8] shadow-ocean-md bg-[#03045E]">
+            <div className="w-24 h-24 rounded-full overflow-hidden border-[3px] border-[var(--accent-primary)] shadow-editorial-md bg-[#111827]">
               <img
                 src="/images/optimized/portrait-suit.webp"
                 alt="Zahid Hasan Tonmoy"
@@ -234,7 +234,7 @@ export default function LinksClient() {
                 className="w-full h-full object-cover object-top"
               />
             </div>
-            <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-[#00B4D8] border-2 border-[var(--bg-surface)]" />
+            <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-surface)]" />
           </div>
 
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-1">
@@ -295,8 +295,8 @@ function LinkCard({ link }: { link: LinkItem }) {
       <div className="flex items-center gap-3.5 min-w-0">
         <div
           className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 ${link.highlight
-              ? "bg-gradient-to-br from-[#03045E] to-[#0077B6] text-white dark:from-[#0077B6] dark:to-[#00B4D8] dark:text-[#020520]"
-              : "bg-[#CAF0F8] dark:bg-[#0077B6]/30 text-[#03045E] dark:text-[#90E0EF]"
+              ? "bg-gradient-to-br from-[#111827] to-[#0077B6] text-[#FAF9F6] dark:from-[#0077B6] dark:to-[#38BDF8] dark:text-[#0C0E14]"
+              : "bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)]"
             }`}
         >
           <Icon className="text-lg" />
@@ -307,7 +307,7 @@ function LinkCard({ link }: { link: LinkItem }) {
               {link.title}
             </span>
             {link.badge && (
-              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#CAF0F8] text-[#03045E] dark:bg-[#0077B6]/35 dark:text-[#CAF0F8] flex-shrink-0">
+              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-tint)] text-[var(--accent-primary)] border border-[var(--border)] flex-shrink-0">
                 {link.badge}
               </span>
             )}

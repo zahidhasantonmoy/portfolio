@@ -66,15 +66,15 @@ export default async function JournalPage() {
         }}
       />
       {/* Header */}
-      <section className="pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7] text-white">
+      <section className="pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-[#0C0E14] border-b border-[#232735] text-[#FAF9F6]">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-[#90E0EF]/40 text-[#CAF0F8] text-xs font-mono uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141824] border border-[#232735] text-[#38BDF8] text-xs font-mono uppercase tracking-wider mb-5">
             <span>Development Journal</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
-            Daily Learning <span className="text-[#90E0EF]">Journal</span>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FAF9F6] mb-4">
+            Daily Learning <span className="font-serif italic font-normal text-[#38BDF8]">Journal</span>
           </h1>
-          <p className="text-[#CAF0F8]/90 text-base sm:text-lg max-w-xl mx-auto">
+          <p className="text-[#B4BCC8] text-base sm:text-lg max-w-xl mx-auto">
             Raw, honest notes from my daily coding journey — what I learned, what broke, and what clicked.
           </p>
         </div>

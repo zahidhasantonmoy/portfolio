@@ -164,11 +164,14 @@ export default function LiveBlogList({
             <FiSearch className="w-5 h-5" />
           </div>
           <input
+            id="blog-search-input"
+            name="search"
             type="text"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="w-full pl-11 pr-10 py-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--glow-primary)] focus:border-[var(--accent-primary)] shadow-ocean-sm transition-all"
+            aria-label={t.searchPlaceholder}
+            className="w-full pl-11 pr-10 py-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--glow-primary)] focus:border-[var(--accent-primary)] shadow-editorial-sm transition-all"
           />
           {searchQuery && (
             <button
@@ -195,19 +198,17 @@ export default function LiveBlogList({
         {/* All Pill */}
         <button
           onClick={() => handleCategoryClick("")}
-          className={`relative px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border ${
-            !selectedCategory
+          className={`relative px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border ${!selectedCategory
               ? "bg-[#0077B6] border-[#0077B6] text-white dark:bg-[#00B4D8] dark:border-[#00B4D8] dark:text-[#020520] shadow-ocean-sm"
               : "bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
-          }`}
+            }`}
         >
           <span>{t.all}</span>
           <span
-            className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-              !selectedCategory
+            className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${!selectedCategory
                 ? "bg-white/20 text-white"
                 : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
-            }`}
+              }`}
           >
             {basePosts.length}
           </span>
@@ -224,11 +225,10 @@ export default function LiveBlogList({
             <button
               key={cat.id}
               onClick={() => handleCategoryClick(cat.slug)}
-              className={`relative px-3.5 py-2 rounded-xl text-xs md:text-sm font-medium transition-all duration-200 flex items-center gap-2 border ${
-                isSelected
+              className={`relative px-3.5 py-2 rounded-xl text-xs md:text-sm font-medium transition-all duration-200 flex items-center gap-2 border ${isSelected
                   ? "bg-[#0077B6] border-[#0077B6] text-white dark:bg-[#00B4D8] dark:border-[#00B4D8] dark:text-[#020520] shadow-ocean-sm"
                   : "bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
-              }`}
+                }`}
             >
               {/* Category Color Dot */}
               <span
@@ -237,11 +237,10 @@ export default function LiveBlogList({
               />
               <span>{catName}</span>
               <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
-                  isSelected
+                className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${isSelected
                     ? "bg-white/20 text-white"
                     : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
-                }`}
+                  }`}
               >
                 {count}
               </span>

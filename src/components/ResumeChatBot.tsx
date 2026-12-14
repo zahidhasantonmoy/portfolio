@@ -489,10 +489,13 @@ export default function ResumeChatBot() {
 
               <input
                 ref={inputRef}
+                id="tonmoy-ai-input"
+                name="chatMessage"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={isListening ? "Listening..." : "Ask about Zahid's work..."}
+                aria-label="Ask Tonmoy AI"
                 disabled={isLoading}
                 className="flex-1 bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-xs px-3 py-2.5 rounded-xl border border-[var(--border-strong)] focus:outline-none focus:border-[var(--accent-primary)]"
               />
@@ -513,7 +516,7 @@ export default function ResumeChatBot() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative px-4 py-3.5 rounded-full bg-gradient-to-r from-[#03045E] via-[#0077B6] to-[#00B4D8] text-white shadow-ocean-lg hover:scale-105 active:scale-95 transition-transform flex items-center gap-2 border border-[#90E0EF]/40 focus-ring"
+        className="relative px-4 py-3.5 rounded-full bg-gradient-to-r from-[#111827] via-[#0B2C4A] to-[#0077B6] dark:from-[#0077B6] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] shadow-editorial-lg hover:scale-105 active:scale-95 transition-transform flex items-center gap-2 border border-white/15 focus-ring cursor-pointer"
         aria-label={isOpen ? "Close AI Chat" : "Chat with Tonmoy AI"}
       >
         {!hasOpened && !isOpen && (

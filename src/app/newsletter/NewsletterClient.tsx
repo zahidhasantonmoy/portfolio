@@ -43,7 +43,7 @@ export default function NewsletterClient() {
       <div className="absolute inset-0 ocean-grid-bg opacity-50 pointer-events-none" aria-hidden="true" />
       <div className="max-w-lg w-full relative z-10">
         <div className="ocean-card rounded-3xl p-8 sm:p-10 text-center">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 text-[#03045E] dark:text-[#90E0EF] mb-5">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] mb-5">
             <EnvelopeIcon className="w-7 h-7" aria-hidden="true" />
           </div>
 
@@ -72,8 +72,8 @@ export default function NewsletterClient() {
           </ul>
 
           {result?.type === "success" ? (
-            <div className="bg-[#CAF0F8]/60 dark:bg-[#0077B6]/25 border border-[#00B4D8]/40 rounded-2xl p-6 space-y-2">
-              <CheckCircleIcon className="w-10 h-10 text-[#0077B6] dark:text-[#00B4D8] mx-auto" />
+            <div className="bg-[var(--bg-tint)] border border-[var(--border-strong)] rounded-2xl p-6 space-y-2">
+              <CheckCircleIcon className="w-10 h-10 text-[var(--accent-primary)] mx-auto" />
               <p className="font-display font-bold text-lg text-[var(--text-primary)]">
                 {result.message}
               </p>
@@ -84,6 +84,8 @@ export default function NewsletterClient() {
           ) : (
             <form onSubmit={handleSubscribe} className="space-y-3.5 text-left">
               <input
+                id="newsletter-page-name"
+                name="name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -93,6 +95,8 @@ export default function NewsletterClient() {
               />
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <input
+                  id="newsletter-page-email"
+                  name="email"
                   type="email"
                   required
                   value={email}

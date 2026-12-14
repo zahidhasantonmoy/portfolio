@@ -49,8 +49,8 @@ export default function MiniContactForm({
   if (sent) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 border border-[#90E0EF] flex items-center justify-center">
-          <FaCheck className="text-[#0077B6] dark:text-[#00B4D8] text-xl" />
+        <div className="w-14 h-14 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border)] flex items-center justify-center">
+          <FaCheck className="text-[var(--accent-primary)] text-xl" />
         </div>
         <p className="font-bold" style={{ color: 'var(--text-primary)' }}>{tx.formSent}</p>
       </div>
@@ -61,10 +61,12 @@ export default function MiniContactForm({
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--text-secondary)' }}>
+          <label htmlFor="services-name" className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--text-secondary)' }}>
             {tx.formName}
           </label>
           <input
+            id="services-name"
+            name="name"
             type="text"
             required
             value={name}
@@ -79,10 +81,12 @@ export default function MiniContactForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--text-secondary)' }}>
+          <label htmlFor="services-email" className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--text-secondary)' }}>
             {tx.formEmail}
           </label>
           <input
+            id="services-email"
+            name="email"
             type="email"
             required
             value={email}
@@ -98,10 +102,12 @@ export default function MiniContactForm({
         </div>
       </div>
       <div>
-        <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--text-secondary)' }}>
+        <label htmlFor="services-message" className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--text-secondary)' }}>
           {tx.formMsg}
         </label>
         <textarea
+          id="services-message"
+          name="message"
           required
           rows={4}
           value={message}

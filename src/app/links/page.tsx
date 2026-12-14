@@ -6,7 +6,7 @@ export const revalidate = 86400; // Cache for 24h
 const BASE_URL = "https://zahidhasantonmoy.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Links & Social Hub | Zahid Hasan Tonmoy",
+  title: "Links & Social Hub",
   description:
     "Official link hub and social directory for Zahid Hasan Tonmoy — MERN Full Stack Developer, AI Agent Developer & Data Analyst. Connect on GitHub, LinkedIn, DEV.to, Telegram, and Medium.",
   keywords: [

@@ -58,21 +58,21 @@ export default async function BnBlogPage() {
   return (
     <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
       {/* Hero Header */}
-      <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7] text-white overflow-hidden">
+      <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-[#0C0E14] border-b border-[#232735] text-[#FAF9F6] overflow-hidden">
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-[#90E0EF]/40 text-[#CAF0F8] text-xs font-mono uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141824] border border-[#232735] text-[#38BDF8] text-xs font-mono uppercase tracking-wider mb-5">
             <span>বাংলা ইঞ্জিনিয়ারিং ব্লগ</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FAF9F6] mb-4">
             প্রযুক্তি ও ইঞ্জিনিয়ারিং{" "}
-            <span className="text-[#90E0EF]">নোটস</span>
+            <span className="text-[#38BDF8]">নোটস</span>
           </h1>
-          <p className="text-[#CAF0F8]/90 text-base sm:text-lg max-w-2xl mx-auto mb-6">
+          <p className="text-[#B4BCC8] text-base sm:text-lg max-w-2xl mx-auto mb-6">
             MERN স্ট্যাক, Next.js, AI এজেন্টস, পাইথন মেশিন লার্নিং ও স্কেলেবল ওয়েব আর্কিটেকচার — বাস্তব প্রজেক্টের অভিজ্ঞতা বাংলায়।
           </p>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold text-white border border-white/25 transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#141824] hover:bg-[#1B2030] text-xs font-semibold text-[#FAF9F6] border border-[#232735] transition"
           >
             Read in English →
           </Link>
