@@ -38,8 +38,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex items-center justify-center px-4 py-12 relative overflow-hidden">
       <div className="absolute inset-0 ocean-grid-bg opacity-60 pointer-events-none" aria-hidden="true" />
       <div
-        className="absolute -top-32 right-1/4 w-[480px] h-[480px] rounded-full blur-3xl opacity-35 dark:opacity-20 pointer-events-none"
-        style={{ background: "radial-gradient(circle, #00B4D8 0%, #CAF0F8 60%, transparent 100%)" }}
+        className="absolute -top-32 right-1/4 w-[480px] h-[480px] rounded-full blur-3xl opacity-20 pointer-events-none"
+        style={{ background: "radial-gradient(circle, #0077B6 0%, #38BDF8 60%, transparent 100%)" }}
         aria-hidden="true"
       />
 
@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
 
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-7">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#00B4D8] text-white shadow-ocean-md mb-4">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#111827] via-[#0077B6] to-[#38BDF8] text-[#FAF9F6] shadow-editorial-md mb-4">
             <LockClosedIcon className="w-7 h-7" aria-hidden="true" />
           </div>
           <h1 className="font-display text-3xl font-extrabold text-[var(--text-primary)]">
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
 
         <div className="ocean-card rounded-3xl p-7 sm:p-8 relative overflow-hidden">
           <div
-            className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#03045E] via-[#0077B6] to-[#00B4D8]"
+            className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#111827] via-[#0077B6] to-[#38BDF8]"
             aria-hidden="true"
           />
           <form onSubmit={handleLogin} className="space-y-5">
@@ -83,6 +83,8 @@ export default function AdminLoginPage() {
               </label>
               <input
                 id="email"
+                name="email"
+                autoComplete="email"
                 type="email"
                 required
                 value={email}
@@ -101,6 +103,8 @@ export default function AdminLoginPage() {
               </label>
               <input
                 id="password"
+                name="password"
+                autoComplete="current-password"
                 type="password"
                 required
                 value={password}

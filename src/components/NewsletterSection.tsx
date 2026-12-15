@@ -43,9 +43,9 @@ const NewsletterSection = () => {
         aria-hidden="true"
       />
       <div
-        className="absolute -top-24 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-30 dark:opacity-20 pointer-events-none"
+        className="absolute -top-24 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-15 pointer-events-none"
         style={{
-          background: "radial-gradient(circle, #00B4D8 0%, #CAF0F8 60%, transparent 100%)",
+          background: "radial-gradient(circle, #0077B6 0%, #38BDF8 55%, transparent 100%)",
         }}
         aria-hidden="true"
       />
@@ -53,7 +53,7 @@ const NewsletterSection = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="ocean-card rounded-3xl p-8 sm:p-12 overflow-hidden relative">
           <div
-            className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#03045E] via-[#0077B6] to-[#00B4D8]"
+            className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#111827] via-[#0077B6] to-[#38BDF8]"
             aria-hidden="true"
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -78,6 +78,8 @@ const NewsletterSection = () => {
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <input
                     id="newsletter-email"
+                    name="email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={email}

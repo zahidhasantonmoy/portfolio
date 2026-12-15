@@ -67,6 +67,7 @@ export default function MiniContactForm({
           <input
             id="services-name"
             name="name"
+            autoComplete="name"
             type="text"
             required
             value={name}
@@ -87,6 +88,7 @@ export default function MiniContactForm({
           <input
             id="services-email"
             name="email"
+            autoComplete="email"
             type="email"
             required
             value={email}

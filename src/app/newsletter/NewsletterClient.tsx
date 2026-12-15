@@ -86,6 +86,7 @@ export default function NewsletterClient() {
               <input
                 id="newsletter-page-name"
                 name="name"
+                autoComplete="name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -97,6 +98,7 @@ export default function NewsletterClient() {
                 <input
                   id="newsletter-page-email"
                   name="email"
+                  autoComplete="email"
                   type="email"
                   required
                   value={email}

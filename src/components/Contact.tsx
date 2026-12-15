@@ -212,6 +212,7 @@ const Contact = () => {
                         type="text"
                         id="user_name"
                         name="user_name"
+                        autoComplete="name"
                         required
                         placeholder="Your name"
                         className="w-full px-4 py-3 rounded-xl text-sm bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] border border-[var(--border-strong)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)] transition"
@@ -228,6 +229,7 @@ const Contact = () => {
                         type="email"
                         id="user_email"
                         name="user_email"
+                        autoComplete="email"
                         required
                         placeholder="you@company.com"
                         className="w-full px-4 py-3 rounded-xl text-sm bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] border border-[var(--border-strong)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)] transition"

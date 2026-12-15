@@ -491,6 +491,7 @@ export default function ResumeChatBot() {
                 ref={inputRef}
                 id="tonmoy-ai-input"
                 name="chatMessage"
+                autoComplete="off"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}

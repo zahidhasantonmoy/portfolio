@@ -121,6 +121,7 @@ const ReviewForm = () => {
                 <input
                   id="review-name"
                   name="review_name"
+                  autoComplete="name"
                   type="text"
                   required
                   value={name}

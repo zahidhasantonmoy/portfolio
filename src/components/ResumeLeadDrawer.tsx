@@ -44,6 +44,18 @@ export default function ResumeLeadDrawer() {
 
   const handleClose = () => setIsOpen(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim()) {
@@ -58,11 +70,9 @@ export default function ResumeLeadDrawer() {
       const payload = {
         name: form.name.trim(),
         email: form.email.trim(),
-        message: `[REQUEST RESUME & QUICK HIRE LEAD]\n• Company / Organization: ${
-          form.company.trim() || "Not specified"
-        }\n• Inquiry Purpose: ${form.purpose}\n• Notes / Job Details: ${
-          form.message.trim() || "Requested full official CV and credentials."
-        }`,
+        message: `[REQUEST RESUME & QUICK HIRE LEAD]\n• Company / Organization: ${form.company.trim() || "Not specified"
+          }\n• Inquiry Purpose: ${form.purpose}\n• Notes / Job Details: ${form.message.trim() || "Requested full official CV and credentials."
+          }`,
       };
 
       const res = await fetch("/api/contact", {
@@ -100,7 +110,7 @@ export default function ResumeLeadDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-[#03045E]/70 backdrop-blur-md"
+            className="fixed inset-0 bg-[#111827]/60 dark:bg-black/75 backdrop-blur-md"
           />
 
           <motion.div
@@ -108,13 +118,13 @@ export default function ResumeLeadDrawer() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.22 }}
-            className="relative w-full max-w-lg bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-3xl shadow-ocean-lg overflow-hidden z-10 my-8"
+            className="relative w-full max-w-lg bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-3xl shadow-editorial-lg overflow-hidden z-10 my-8"
           >
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#03045E] via-[#0077B6] to-[#00B4D8]" />
+            <div className="h-1 w-full bg-gradient-to-r from-[#111827] via-[#0077B6] to-[#38BDF8]" />
 
             <div className="p-6 pb-4 flex items-start justify-between border-b border-[var(--border)]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 border border-[#90E0EF] dark:border-[#00B4D8]/40 flex items-center justify-center text-[#03045E] dark:text-[#90E0EF]">
+                <div className="w-10 h-10 rounded-xl bg-[var(--bg-tint)] border border-[var(--border)] flex items-center justify-center text-[var(--accent-primary)]">
                   <FaFileAlt className="text-base" />
                 </div>
                 <div>
@@ -142,7 +152,7 @@ export default function ResumeLeadDrawer() {
             <div className="p-6">
               {submitted ? (
                 <div className="text-center py-6 space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#CAF0F8] dark:bg-[#0077B6]/35 text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center mx-auto">
+                  <div className="w-14 h-14 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] flex items-center justify-center mx-auto">
                     <FaCheckCircle className="text-2xl" />
                   </div>
                   <div className="space-y-2">
@@ -197,6 +207,8 @@ export default function ResumeLeadDrawer() {
                     </label>
                     <input
                       id="resume-name"
+                      name="name"
+                      autoComplete="name"
                       type="text"
                       required
                       placeholder="e.g. Alex Smith"
@@ -217,6 +229,8 @@ export default function ResumeLeadDrawer() {
                       </label>
                       <input
                         id="resume-email"
+                        name="email"
+                        autoComplete="email"
                         type="email"
                         required
                         placeholder="you@company.com"
@@ -236,6 +250,8 @@ export default function ResumeLeadDrawer() {
                       </label>
                       <input
                         id="resume-company"
+                        name="company"
+                        autoComplete="organization"
                         type="text"
                         placeholder="e.g. TechCorp / Agency"
                         value={form.company}
@@ -255,6 +271,7 @@ export default function ResumeLeadDrawer() {
                     </label>
                     <select
                       id="resume-purpose"
+                      name="purpose"
                       value={form.purpose}
                       onChange={(e) => setForm({ ...form, purpose: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-[var(--bg-base)] border border-[var(--border-strong)] rounded-xl text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--glow-primary)]"
@@ -285,6 +302,7 @@ export default function ResumeLeadDrawer() {
                     </label>
                     <textarea
                       id="resume-notes"
+                      name="notes"
                       rows={3}
                       placeholder="Mention tech stack, role requirements, or project details..."
                       value={form.message}
