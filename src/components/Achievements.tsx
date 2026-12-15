@@ -97,8 +97,14 @@ const Achievements = () => {
       className="py-16 sm:py-20 bg-[var(--bg-base)] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10">
-          <div className="inline-flex items-center gap-3 mb-3">
+        <div className="relative max-w-2xl mb-10">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none font-serif italic text-[6.5rem] sm:text-[8.5rem] leading-none text-[var(--text-primary)] opacity-[0.045] absolute -top-10 -left-3 sm:-top-12 sm:-left-5"
+          >
+            06
+          </span>
+          <div className="relative z-10 inline-flex items-center gap-3 mb-3">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
               06 · Credentials &amp; Honors
             </span>

@@ -96,9 +96,15 @@ const TimelineSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.48, ease: SILK_EASE }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          className="relative flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
-          <div className="max-w-2xl">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none font-serif italic text-[6.5rem] sm:text-[8.5rem] leading-none text-[var(--text-primary)] opacity-[0.045] absolute -top-10 -left-3 sm:-top-12 sm:-left-5"
+          >
+            05
+          </span>
+          <div className="max-w-2xl relative z-10">
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
                 05 · Journey &amp; Education

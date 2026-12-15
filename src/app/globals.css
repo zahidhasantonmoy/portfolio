@@ -86,6 +86,23 @@ body {
   overflow-x: hidden;
 }
 
+/* Tactile 2.5% fine editorial paper grain overlay (zero extra DOM nodes, GPU-safe) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.dark body::after {
+  opacity: 0.036;
+}
+
 h1,
 h2,
 h3,
@@ -345,6 +362,27 @@ h3,
 
 .brand-orbit-spin {
   animation: brand-orbit-spin 8s linear infinite;
+}
+
+/* Whisper-thin editorial tech marquee (GPU translate3d only) */
+@keyframes editorial-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.editorial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.editorial-marquee:hover .editorial-marquee-track {
+  animation-play-state: paused;
 }
 
 .glow-border::after {

@@ -56,15 +56,21 @@ const Projects = ({ projects, publishedCaseStudySlugs }: ProjectsProps) => {
       className="py-20 sm:py-24 bg-[var(--bg-base)] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Editorial Chapter Header Row */}
+        {/* Editorial Chapter Header Row with Ghost Serif Numeral */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.48, ease: SILK_EASE }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
+          className="relative flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
         >
-          <div className="max-w-2xl">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none font-serif italic text-[6.5rem] sm:text-[8.5rem] leading-none text-[var(--text-primary)] opacity-[0.045] absolute -top-10 -left-3 sm:-top-12 sm:-left-5"
+          >
+            02
+          </span>
+          <div className="max-w-2xl relative z-10">
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
                 02 · Selected Work
@@ -152,7 +158,7 @@ const Projects = ({ projects, publishedCaseStudySlugs }: ProjectsProps) => {
           </div>
         )}
 
-        {/* Responsive 3-Column Showcase Grid with Staggered Silk Reveals */}
+        {/* Asymmetric Editorial Bento Showcase Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, idx) => {
             const isDimmed = selectedSkill
@@ -160,6 +166,7 @@ const Projects = ({ projects, publishedCaseStudySlugs }: ProjectsProps) => {
                   (t) => t.toLowerCase() === selectedSkill.toLowerCase()
                 )
               : false;
+            const isFeatured = selectedCategory === "All" && idx === 0 && !selectedSkill;
 
             return (
               <motion.div
@@ -173,6 +180,8 @@ const Projects = ({ projects, publishedCaseStudySlugs }: ProjectsProps) => {
                   ease: SILK_EASE,
                 }}
                 className={`transition-all duration-300 ${
+                  isFeatured ? "sm:col-span-2 lg:col-span-2" : ""
+                } ${
                   isDimmed ? "opacity-35 scale-[0.98] grayscale" : "opacity-100"
                 }`}
               >
@@ -185,6 +194,7 @@ const Projects = ({ projects, publishedCaseStudySlugs }: ProjectsProps) => {
                   githubUrl={project.githubUrl}
                   category={project.category}
                   publishedCaseStudySlugs={publishedCaseStudySlugs}
+                  featured={isFeatured}
                   onClick={() => {
                     playClick();
                     setSelectedProject(project);

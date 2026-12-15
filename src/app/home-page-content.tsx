@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import EditorialMarquee from "@/components/EditorialMarquee";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
 import SkillSection from "@/components/SkillSection";
@@ -87,6 +88,7 @@ export default function HomePageContent({
       <ScrollProgress />
       <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
         <Hero name={data.name} title={data.title} />
+        <EditorialMarquee />
         <About aboutMe={data.aboutMe} />
         <Projects
           projects={mappedProjects}
@@ -98,8 +100,14 @@ export default function HomePageContent({
           className="py-16 sm:py-24 bg-[var(--bg-surface-soft)] border-y border-[var(--border)]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl mb-10">
-              <div className="inline-flex items-center gap-3 mb-3">
+            <div className="relative max-w-2xl mb-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none font-serif italic text-[6.5rem] sm:text-[8.5rem] leading-none text-[var(--text-primary)] opacity-[0.045] absolute -top-10 -left-3 sm:-top-12 sm:-left-5"
+              >
+                03
+              </span>
+              <div className="relative z-10 inline-flex items-center gap-3 mb-3">
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
                   03 · Technical Stack
                 </span>

@@ -724,15 +724,21 @@ export default function AboutInteractive({ paragraphs: _paragraphs }: AboutInter
 
         {/* RIGHT 7 COLS — 3-Second Instant-Clarity Interactive Dossier */}
         <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
-          {/* Chapter Eyebrow + Drawing Hairline */}
+          {/* Chapter Eyebrow + Drawing Hairline + Ghost Serif Numeral */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.48, ease: SILK_EASE }}
-            className="space-y-3"
+            className="relative space-y-3"
           >
-            <div className="inline-flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none font-serif italic text-[6.5rem] sm:text-[8.5rem] leading-none text-[var(--text-primary)] opacity-[0.045] absolute -top-10 -left-3 sm:-top-12 sm:-left-5"
+            >
+              01
+            </span>
+            <div className="relative z-10 inline-flex items-center gap-3">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
                 01 · About Me
               </span>

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { ClockIcon } from "@heroicons/react/24/outline";
 import {
   FaEnvelope,
   FaPhone,
@@ -22,8 +23,28 @@ const SILK_EASE = [0.22, 1, 0.36, 1] as const;
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [dhakaTime, setDhakaTime] = useState<string>("");
   const { playSwoosh, playSuccess } = useAudio();
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Dhaka",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        }).format(new Date());
+        setDhakaTime(formatted);
+      } catch {
+        setDhakaTime("UTC+6");
+      }
+    };
+    updateClock();
+    const timer = window.setInterval(updateClock, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -70,21 +91,27 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.48, ease: SILK_EASE }}
-          className="max-w-2xl mb-12"
+          className="relative max-w-3xl mb-12"
         >
-          <div className="inline-flex items-center gap-3 mb-3">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none font-serif italic text-[6.5rem] sm:text-[8.5rem] leading-none text-[var(--text-primary)] opacity-[0.045] absolute -top-10 -left-3 sm:-top-12 sm:-left-5"
+          >
+            07
+          </span>
+          <div className="relative z-10 inline-flex items-center gap-3 mb-3">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
               07 · Contact
             </span>
             <span className="h-[1px] w-12 bg-[var(--accent-primary)]" aria-hidden="true" />
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)] mb-3">
-            Let&apos;s architect your{" "}
-            <span className="font-serif italic font-normal text-[2.25rem] sm:text-[2.85rem] lg:text-[3.1rem] text-[var(--accent-primary)]">
-              next product.
+          <h2 className="relative z-10 font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.06] text-[var(--text-primary)] mb-3">
+            Have an idea? Let&apos;s build something{" "}
+            <span className="font-serif italic font-normal text-[2.4rem] sm:text-[3.4rem] lg:text-[3.75rem] text-[var(--accent-primary)]">
+              unforgettable.
             </span>
           </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+          <p className="relative z-10 text-sm sm:text-base text-[var(--text-secondary)] max-w-xl">
             Have a full-stack web build, AI workflow, or engineering role in mind? Reach out directly or send a brief below.
           </p>
         </motion.div>
@@ -93,9 +120,18 @@ const Contact = () => {
           {/* Direct Channels — 5 Cols */}
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-editorial-sm p-6 sm:p-7 space-y-4">
-              <h3 className="font-display text-xl font-bold text-[var(--text-primary)] mb-2">
-                Direct Channels
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                  Direct Channels
+                </h3>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-tint)] border border-[var(--border)] font-mono text-[11px] font-medium text-[var(--accent-primary)]">
+                  <ClockIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Dhaka · {dhakaTime || "UTC+6"}</span>
+                </span>
+              </div>
+              <p className="text-xs font-mono text-[var(--text-muted)] -mt-2 pb-1">
+                Usually replies within 4 hours
+              </p>
 
               <a
                 href="mailto:zahidhasantonmoy.dev@gmail.com"
