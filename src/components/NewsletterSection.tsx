@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import { EnvelopeIcon, CheckCircleIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 
-const NewsletterSection = () => {
+const NewsletterSection = ({ lang = "en" }: { lang?: "en" | "bn" }) => {
+  const isBn = lang === "bn";
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -37,36 +38,24 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section className="py-16 sm:py-20 relative overflow-hidden bg-[var(--bg-surface-soft)] border-t border-[var(--border)]">
-      <div
-        className="absolute inset-0 ocean-grid-bg opacity-50 pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -top-24 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-15 pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, #0077B6 0%, #38BDF8 55%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="ocean-card rounded-3xl p-8 sm:p-12 overflow-hidden relative">
-          <div
-            className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#111827] via-[#0077B6] to-[#38BDF8]"
-            aria-hidden="true"
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section className="py-14 sm:py-16 bg-[var(--bg-surface-soft)] border-t border-[var(--border)]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] p-6 sm:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-7 text-left">
-              <span className="ocean-pill mb-4">
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-primary)] font-semibold mb-2.5">
                 <EnvelopeIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                Engineering Dispatches
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
-                Deep dives on full-stack architecture &amp; applied AI.
+                {isBn ? "ইঞ্জিনিয়ারিং নিউজলেটার" : "Engineering Dispatches"}
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)] mb-2">
+                {isBn
+                  ? "ফুল-স্ট্যাক ও এআই নিয়ে নিয়মিত নোটস।"
+                  : "Notes on full-stack engineering & applied AI."}
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                Occasional engineering notes, production case studies, and system design insights—zero fluff, zero spam.
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                {isBn
+                  ? "বাস্তব প্রজেক্টের কেস স্টাডি, টিউটোরিয়াল ও সিস্টেম ডিজাইন — কোনো স্প্যাম নেই।"
+                  : "Occasional deep dives, case studies, and practical lessons — zero fluff, zero spam."}
               </p>
             </div>
 
@@ -92,7 +81,15 @@ const NewsletterSection = () => {
                     disabled={status === "loading"}
                     className="btn-primary px-5 py-3 text-sm whitespace-nowrap disabled:opacity-60"
                   >
-                    <span>{status === "loading" ? "Joining..." : "Subscribe"}</span>
+                    <span>
+                      {status === "loading"
+                        ? isBn
+                          ? "যুক্ত হচ্ছে..."
+                          : "Joining..."
+                        : isBn
+                          ? "সাবস্ক্রাইব"
+                          : "Subscribe"}
+                    </span>
                     <ArrowRightIcon className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

@@ -275,26 +275,18 @@ export default function ResumeChatBot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="w-[calc(100vw-32px)] sm:w-[390px] h-[520px] max-h-[82vh] bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-3xl shadow-ocean-lg flex flex-col overflow-hidden mb-3"
+            className="w-[calc(100vw-32px)] sm:w-[380px] h-[500px] max-h-[80vh] bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-2xl shadow-lg flex flex-col overflow-hidden mb-3"
           >
-            {/* Deep Ocean Header */}
-            <div className="bg-gradient-to-r from-[#03045E] via-[#0077B6] to-[#0096C7] px-4 py-3.5 flex items-center justify-between text-white">
-              <div className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center">
-                    <FaRobot className="text-base text-[#CAF0F8]" />
-                  </div>
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#00B4D8] rounded-full ring-2 ring-[#03045E]" />
+            {/* Adaptive Editorial Header */}
+            <div className="bg-[var(--bg-surface-soft)] border-b border-[var(--border)] px-4 py-3 flex items-center justify-between text-[var(--text-primary)]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[var(--bg-tint)] border border-[var(--border)] flex items-center justify-center">
+                  <FaRobot className="text-sm text-[var(--accent-primary)]" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="font-display text-sm font-bold">Tonmoy AI</h3>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 bg-white/15 text-[#CAF0F8] rounded-md">
-                      Assistant
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[#CAF0F8]/85">
-                    Ask about projects, skills &amp; resume
+                  <h3 className="font-display text-sm font-bold leading-tight">Tonmoy AI</h3>
+                  <p className="text-[11px] text-[var(--text-muted)]">
+                    Projects, skills &amp; resume helper
                   </p>
                 </div>
               </div>
@@ -304,7 +296,7 @@ export default function ResumeChatBot() {
                   type="button"
                   onClick={resetChat}
                   title="Reset conversation"
-                  className="p-2 text-[#CAF0F8] hover:text-white rounded-xl hover:bg-white/10 transition"
+                  className="p-2 text-[var(--text-muted)] hover:text-[var(--accent-primary)] rounded-lg hover:bg-[var(--bg-surface-hover)] transition"
                   aria-label="Reset conversation"
                 >
                   <FaRedo className="text-xs" />
@@ -319,7 +311,7 @@ export default function ResumeChatBot() {
                     setIsOpen(false);
                   }}
                   title="Minimize"
-                  className="p-2 text-[#CAF0F8] hover:text-white rounded-xl hover:bg-white/10 transition"
+                  className="p-2 text-[var(--text-muted)] hover:text-[var(--accent-primary)] rounded-lg hover:bg-[var(--bg-surface-hover)] transition"
                   aria-label="Minimize chat window"
                 >
                   <FaChevronDown className="text-xs" />
@@ -336,7 +328,7 @@ export default function ResumeChatBot() {
                 >
                   <div
                     className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${m.role === "user"
-                        ? "bg-[#0077B6] text-white dark:bg-[#00B4D8] dark:text-[#020520] rounded-tr-sm font-medium"
+                        ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)] rounded-tr-sm font-medium"
                         : "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border)] rounded-tl-sm shadow-sm"
                       }`}
                   >
@@ -441,7 +433,7 @@ export default function ResumeChatBot() {
                         })
                       )
                     }
-                    className="px-2.5 py-1 rounded-full bg-[#CAF0F8] dark:bg-[#0077B6]/35 border border-[#90E0EF] dark:border-[#00B4D8]/40 text-[#03045E] dark:text-[#CAF0F8] font-semibold flex-shrink-0"
+                    className="px-2.5 py-1 rounded-full bg-[var(--bg-tint)] border border-[var(--border-strong)] text-[var(--accent-primary)] font-semibold flex-shrink-0"
                   >
                     Request Resume ↗
                   </button>
@@ -503,7 +495,7 @@ export default function ResumeChatBot() {
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="p-2.5 bg-[#0077B6] hover:bg-[#03045E] dark:bg-[#00B4D8] dark:hover:bg-[#90E0EF] dark:text-[#020520] text-white disabled:opacity-45 rounded-xl transition flex-shrink-0"
+                className="p-2.5 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-contrast)] disabled:opacity-45 rounded-xl transition flex-shrink-0"
                 aria-label="Send message"
               >
                 <FaPaperPlane className="text-xs" />
@@ -513,25 +505,19 @@ export default function ResumeChatBot() {
         )}
       </AnimatePresence>
 
-      {/* Floating Trigger */}
+      {/* Subtle Compact Floating Trigger */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative px-4 py-3.5 rounded-full bg-gradient-to-r from-[#111827] via-[#0B2C4A] to-[#0077B6] dark:from-[#0077B6] dark:to-[#38BDF8] text-[#FAF9F6] dark:text-[#0C0E14] shadow-editorial-lg hover:scale-105 active:scale-95 transition-transform flex items-center gap-2 border border-white/15 focus-ring cursor-pointer"
+        className="px-3.5 py-2.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] shadow-md transition-colors flex items-center gap-2 focus-ring cursor-pointer"
         aria-label={isOpen ? "Close AI Chat" : "Chat with Tonmoy AI"}
       >
-        {!hasOpened && !isOpen && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#90E0EF] opacity-75" />
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#00B4D8]" />
-          </span>
-        )}
         {isOpen ? (
-          <FaTimes className="text-base" />
+          <FaTimes className="text-sm" />
         ) : (
           <>
-            <BsChatDotsFill className="text-base" />
-            <span className="hidden sm:inline text-xs font-semibold pr-0.5">Ask AI</span>
+            <BsChatDotsFill className="text-sm text-[var(--accent-primary)]" />
+            <span className="hidden sm:inline text-xs font-semibold">Ask AI</span>
           </>
         )}
       </button>

@@ -21,7 +21,7 @@ export default function BackToTopButton() {
       whileHover={prefersReduced ? undefined : { y: -2 }}
       whileTap={prefersReduced ? undefined : { scale: 0.95 }}
       aria-label="Back to top"
-      className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141824] border border-[#232735] text-[#E5E7EB] hover:border-[#38BDF8] hover:text-[#38BDF8] font-mono text-[11px] uppercase tracking-[0.14em] transition-colors"
+      className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] font-mono text-[11px] uppercase tracking-[0.12em] transition-colors focus-ring cursor-pointer"
     >
       <span>Back to top</span>
       <ArrowUpIcon
