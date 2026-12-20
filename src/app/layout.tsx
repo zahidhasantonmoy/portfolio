@@ -8,6 +8,8 @@ import {
   ClientFooter,
   ClientChatBot,
   ClientResumeLeadDrawer,
+  ClientCursor,
+  ClientAmbientBlobs,
 } from "@/components/GlobalLayoutElements";
 
 const outfit = Outfit({
@@ -256,9 +258,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         <Providers>
+          <ClientAmbientBlobs />
+          <ClientCursor />
           <ClientNavbar />
-          {children}
-          <ClientFooter />
+          <div className="relative z-10">{children}</div>
+          <div className="relative z-10">
+            <ClientFooter />
+          </div>
           <ClientChatBot />
           <ClientResumeLeadDrawer />
         </Providers>

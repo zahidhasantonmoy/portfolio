@@ -11,8 +11,9 @@ import {
 import BackToTopButton from "./BackToTopButton";
 
 const NAV_LINKS = [
-  { name: "Work", href: "/work" },
+  { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
+  { name: "Work", href: "/work" },
   { name: "Blog", href: "/blog" },
   { name: "Journal", href: "/journal" },
   { name: "Links", href: "/links" },

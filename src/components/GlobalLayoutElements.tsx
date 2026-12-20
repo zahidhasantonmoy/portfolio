@@ -13,6 +13,14 @@ const ResumeLeadDrawer = dynamic(() => import('@/components/ResumeLeadDrawer'), 
   ssr: false,
 });
 
+const DevPortCursor = dynamic(() => import('@/components/DevPortCursor'), {
+  ssr: false,
+});
+
+const AmbientBlobs = dynamic(() => import('@/components/AmbientBlobs'), {
+  ssr: false,
+});
+
 export function ClientNavbar() {
   const pathname = usePathname();
   if (pathname?.startsWith('/admin')) return null;
@@ -35,4 +43,16 @@ export function ClientResumeLeadDrawer() {
   const pathname = usePathname();
   if (pathname?.startsWith('/admin')) return null;
   return <ResumeLeadDrawer />;
+}
+
+export function ClientCursor() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/admin')) return null;
+  return <DevPortCursor />;
+}
+
+export function ClientAmbientBlobs() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/admin')) return null;
+  return <AmbientBlobs />;
 }

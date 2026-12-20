@@ -22,6 +22,7 @@ import {
   ArrowUpRightIcon,
   HashtagIcon,
   XMarkIcon,
+  UserIcon,
 } from "@heroicons/react/24/outline";
 
 interface CommandItem {
@@ -87,6 +88,15 @@ export default function EditorialCommandPalette({
         keywords: "home index portfolio overview",
         icon: HomeIcon,
         onSelect: () => navigate("/"),
+      },
+      {
+        id: "page-about",
+        group: "Pages",
+        label: "About",
+        hint: "Story, GitHub activity & toolbox",
+        keywords: "about bio github timeline skills education",
+        icon: UserIcon,
+        onSelect: () => navigate("/about"),
       },
       {
         id: "page-work",

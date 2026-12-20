@@ -29,6 +29,7 @@ import {
   LanguageIcon,
   LinkIcon,
   EnvelopeIcon,
+  UserIcon,
 } from "@heroicons/react/24/outline";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { useAudio } from "@/hooks/useAudio";
@@ -42,21 +43,22 @@ interface NavLinkItem {
 
 const DESKTOP_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/", icon: HomeIcon },
-  { label: "Work", href: "/work", icon: BriefcaseIcon },
+  { label: "About", href: "/about", icon: UserIcon },
   { label: "Services", href: "/services", icon: WrenchScrewdriverIcon },
+  { label: "Work", href: "/work", icon: BriefcaseIcon },
   { label: "Blog", href: "/blog", icon: BookOpenIcon },
-  { label: "Journal", href: "/journal", icon: CalendarDaysIcon },
 ];
 
 const MOBILE_ROUTES = [
   { index: "01", label: "Home", subtitle: "Overview & builds", href: "/", icon: HomeIcon },
-  { index: "02", label: "Work & Case Studies", subtitle: "Shipped architecture", href: "/work", icon: BriefcaseIcon },
+  { index: "02", label: "About", subtitle: "Story, toolbox & timeline", href: "/about", icon: UserIcon },
   { index: "03", label: "Services", subtitle: "Full-Stack & AI Agents", href: "/services", icon: WrenchScrewdriverIcon },
-  { index: "04", label: "Tech Blog", subtitle: "Engineering guides", href: "/blog", icon: BookOpenIcon },
-  { index: "05", label: "বাংলা ব্লগ", subtitle: "বাংলায় টেক নোটস", href: "/bn/blog", icon: LanguageIcon },
-  { index: "06", label: "Dev Journal", subtitle: "Daily build logs", href: "/journal", icon: CalendarDaysIcon },
-  { index: "07", label: "Social Hub", subtitle: "All verified links", href: "/links", icon: LinkIcon },
-  { index: "08", label: "Newsletter", subtitle: "Curated dispatches", href: "/newsletter", icon: EnvelopeIcon },
+  { index: "04", label: "Work & Case Studies", subtitle: "Shipped architecture", href: "/work", icon: BriefcaseIcon },
+  { index: "05", label: "Tech Blog", subtitle: "Engineering guides", href: "/blog", icon: BookOpenIcon },
+  { index: "06", label: "বাংলা ব্লগ", subtitle: "বাংলায় টেক নোটস", href: "/bn/blog", icon: LanguageIcon },
+  { index: "07", label: "Dev Journal", subtitle: "Daily build logs", href: "/journal", icon: CalendarDaysIcon },
+  { index: "08", label: "Social Hub", subtitle: "All verified links", href: "/links", icon: LinkIcon },
+  { index: "09", label: "Newsletter", subtitle: "Curated dispatches", href: "/newsletter", icon: EnvelopeIcon },
 ] as const;
 
 const SILK_EASE = [0.22, 1, 0.36, 1] as const;
