@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getAllCaseStudies } from "@/lib/case-studies";
+import { sql } from "@/lib/db";
+import { mapProjectsWithFallback } from "@/lib/projects";
 import CaseStudyList from "@/components/work/CaseStudyList";
 
 export const revalidate = 60; // ISR — 60 seconds
@@ -40,6 +42,10 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const caseStudies = await getAllCaseStudies({ status: "published" });
-  return <CaseStudyList caseStudies={caseStudies} lang="en" />;
+  const [caseStudies, dbProjects] = await Promise.all([
+    getAllCaseStudies({ status: "published" }).catch(() => []),
+    sql`SELECT * FROM projects ORDER BY display_order ASC, created_at DESC`.catch(() => undefined),
+  ]);
+  const projects = mapProjectsWithFallback(dbProjects);
+  return <CaseStudyList caseStudies={caseStudies} projects={projects} lang="en" />;
 }

@@ -168,7 +168,7 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
 
         {/* Main Markdown Article */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-14">
-          <div className="ocean-card rounded-3xl p-5 sm:p-10 overflow-hidden">
+          <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] p-5 sm:p-10 overflow-hidden">
             <ArticleContent content={content.article} />
           </div>
         </div>
@@ -203,26 +203,28 @@ export default function CaseStudyView({ caseStudy, lang }: CaseStudyViewProps) {
           </div>
         </section>
 
-        {/* Conversion CTA */}
+        {/* Adaptive Conversion CTA */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="rounded-3xl bg-[#0C0E14] border border-[#232735] p-8 sm:p-12 text-[#FAF9F6] shadow-editorial-lg text-center">
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
-              {isBn
-                ? "আপনার প্রজেক্টের জন্য একই মানের আর্কিটেকচার চান?"
-                : "Looking for Similar Production-Ready Architecture?"}
-            </h2>
-            <p className="text-[#B4BCC8] text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-              {isBn
-                ? "ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন, এআই এজেন্ট বা কাস্টম ব্যাকএন্ড — আপনার প্রজেক্টের রিকোয়ারমেন্ট নিয়ে বিস্তারিত আলোচনা করা যাক।"
-                : "From high-performance web applications to autonomous AI workflows, I help founders turn ideas into resilient products."}
-            </p>
+          <div className="rounded-2xl bg-[var(--bg-surface-soft)] border border-[var(--border)] p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                {isBn
+                  ? "আপনার প্রজেক্টের জন্য একই মানের আর্কিটেকচার চান?"
+                  : "Looking for Similar Architecture?"}
+              </h2>
+              <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed">
+                {isBn
+                  ? "ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন, এআই এজেন্ট বা কাস্টম ব্যাকএন্ড — বিস্তারিত আলোচনা করা যাক।"
+                  : "From full-stack web apps to AI workflows, let's turn your idea into a reliable product."}
+              </p>
+            </div>
             <Link
               href={servicesHref}
               id="casestudy-bottom-cta"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FAF9F6] text-[#0C0E14] font-bold text-sm sm:text-base shadow-lg hover:bg-[#38BDF8] transition-all"
+              className="btn-primary rounded-full text-sm px-6 py-3 w-fit flex-shrink-0"
             >
-              <FaRocket />
-              <span>{isBn ? "হায়ার করুন ও প্রজেক্ট শুরু করুন" : "Hire Me / Start a Project"}</span>
+              <FaRocket className="text-xs" />
+              <span>{isBn ? "প্রজেক্ট শুরু করুন" : "Start a Project"}</span>
             </Link>
           </div>
         </section>
