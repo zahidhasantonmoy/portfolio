@@ -3,6 +3,7 @@ import HomePageContent from "./home-page-content";
 import { sql } from "@/lib/db";
 import { getGitHubStats } from "@/lib/github-stats";
 import { getAllCaseStudies } from "@/lib/case-studies";
+import { getPublishedPosts } from "@/lib/blog";
 
 export const revalidate = 60;
 
@@ -121,11 +122,12 @@ const professionalServiceSchema = {
 };
 
 export default async function Home() {
-  const [projects, skills, githubStats, publishedCaseStudies] = await Promise.all([
+  const [projects, skills, githubStats, publishedCaseStudies, latestPosts] = await Promise.all([
     sql`SELECT * FROM projects ORDER BY display_order ASC, created_at DESC`.catch(() => undefined),
     sql`SELECT * FROM skills ORDER BY display_order ASC, created_at DESC`.catch(() => undefined),
     getGitHubStats("zahidhasantonmoy").catch(() => null),
     getAllCaseStudies({ status: "published" }).catch(() => []),
+    getPublishedPosts({ limit: 3 }).catch(() => []),
   ]);
 
   const publishedCaseStudySlugs = publishedCaseStudies.map((cs) => cs.slug);
@@ -145,6 +147,7 @@ export default async function Home() {
         dbSkills={skills}
         githubStats={githubStats}
         publishedCaseStudySlugs={publishedCaseStudySlugs}
+        latestPosts={latestPosts}
       />
     </>
   );
