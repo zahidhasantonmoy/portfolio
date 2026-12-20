@@ -16,6 +16,7 @@ import {
   type Lang,
 } from "./servicesData";
 import MiniContactForm from "./MiniContactForm";
+import ServicesFaq from "./ServicesFaq";
 
 interface ServicesViewProps {
   lang: Lang;
@@ -237,6 +238,9 @@ export default function ServicesView({ lang }: ServicesViewProps) {
             </div>
           </div>
         </section>
+
+        {/* Common Questions FAQ Accordion */}
+        <ServicesFaq lang={lang} />
 
         {/* Engagement Models + Inquiry Form */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
