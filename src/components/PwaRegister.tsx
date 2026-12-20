@@ -19,12 +19,12 @@ export default function PwaRegister() {
         .then((registrations) => {
           registrations.forEach((registration) => registration.unregister());
         })
-        .catch(() => {});
+        .catch(() => { });
       return;
     }
 
     const handleLoad = () => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register("/sw.js").catch(() => { });
     };
 
     window.addEventListener("load", handleLoad);

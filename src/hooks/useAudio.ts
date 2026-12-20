@@ -32,7 +32,7 @@ export const useAudio = () => {
       const ctx = getContext();
       if (!ctx) return;
       if (ctx.state === "suspended") {
-        ctx.resume().catch(() => {});
+        ctx.resume().catch(() => { });
       }
 
       const osc = ctx.createOscillator();
@@ -73,7 +73,7 @@ export const useAudio = () => {
     try {
       const ctx = getContext();
       if (!ctx) return;
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (ctx.state === "suspended") ctx.resume().catch(() => { });
 
       const bufferSize = Math.floor(ctx.sampleRate * 0.4);
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);

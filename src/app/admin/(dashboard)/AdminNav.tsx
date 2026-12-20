@@ -141,9 +141,8 @@ export default function AdminNav({
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full w-64 bg-[var(--bg-surface)] border-r border-[var(--border)] flex flex-col z-50 transition-transform duration-300 ease-in-out ${
-          isMobileOpen ? "translate-x-0 shadow-ocean-lg" : "-translate-x-full lg:translate-x-0"
-        }`}
+        className={`fixed left-0 top-0 h-full w-64 bg-[var(--bg-surface)] border-r border-[var(--border)] flex flex-col z-50 transition-transform duration-300 ease-in-out ${isMobileOpen ? "translate-x-0 shadow-ocean-lg" : "-translate-x-full lg:translate-x-0"
+          }`}
       >
         <div className="px-5 py-5 border-b border-[var(--border)] flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
@@ -194,21 +193,19 @@ export default function AdminNav({
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileOpen(false)}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition relative ${
-                  isActive
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition relative ${isActive
                     ? "bg-[#0077B6] text-white dark:bg-[#00B4D8] dark:text-[#020520] font-semibold shadow-ocean-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-soft)] font-medium"
-                }`}
+                  }`}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
                 <span className="truncate">{item.label}</span>
                 {isMessages && unreadCount > 0 && (
                   <span
-                    className={`ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                      isActive
+                    className={`ml-auto inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${isActive
                         ? "bg-white/25 text-white dark:bg-[#03045E]/25 dark:text-[#020520]"
                         : "bg-[#00B4D8] text-[#03045E]"
-                    }`}
+                      }`}
                   >
                     {unreadCount}
                   </span>

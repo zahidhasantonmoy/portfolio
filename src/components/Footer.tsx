@@ -10,6 +10,7 @@ import {
   FaCoffee,
 } from "react-icons/fa";
 import NewsletterSection from "./NewsletterSection";
+import BackToTopButton from "./BackToTopButton";
 
 const socialLinks = [
   { name: "GitHub", href: "https://github.com/zahidhasantonmoy", icon: FaGithub },
@@ -140,11 +141,14 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#848E9F]">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#848E9F]">
             <p>&copy; {new Date().getFullYear()} Zahid Hasan Tonmoy. All rights reserved.</p>
-            <p className="font-mono text-[11px] text-[#848E9F]">
-              Warm Editorial Studio · Dhaka, BD
-            </p>
+            <div className="flex items-center gap-4">
+              <p className="font-mono text-[11px] text-[#848E9F]">
+                Warm Editorial Studio · Dhaka, BD
+              </p>
+              <BackToTopButton />
+            </div>
           </div>
         </div>
       </footer>

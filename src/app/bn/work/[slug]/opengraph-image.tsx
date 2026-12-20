@@ -203,13 +203,13 @@ export default async function Image({
       ...size,
       fonts: fontData
         ? [
-            {
-              name: "Noto Sans Bengali",
-              data: fontData,
-              style: "normal",
-              weight: 700,
-            },
-          ]
+          {
+            name: "Noto Sans Bengali",
+            data: fontData,
+            style: "normal",
+            weight: 700,
+          },
+        ]
         : undefined,
     }
   );

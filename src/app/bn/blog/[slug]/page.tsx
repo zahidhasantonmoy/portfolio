@@ -80,10 +80,10 @@ export default async function BnBlogPostPage({
 
   const publishDate = post.published_at
     ? new Date(post.published_at).toLocaleDateString("bn-BD", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
     : null;
 
   const wordCount = post.content_bn ? post.content_bn.trim().split(/\s+/).length : 0;
@@ -124,20 +124,20 @@ export default async function BnBlogPostPage({
     description: post.meta_desc_bn || post.excerpt_bn || "",
     image: post.cover_image_url
       ? {
-          "@type": "ImageObject",
-          url: post.cover_image_url,
-          width: 1280,
-          height: 720,
-          caption: post.title_bn,
-          representativeOfPage: true,
-        }
+        "@type": "ImageObject",
+        url: post.cover_image_url,
+        width: 1280,
+        height: 720,
+        caption: post.title_bn,
+        representativeOfPage: true,
+      }
       : {
-          "@type": "ImageObject",
-          url: `https://zahidhasantonmoy.vercel.app/bn/blog/${slug}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          caption: post.title_bn,
-        },
+        "@type": "ImageObject",
+        url: `https://zahidhasantonmoy.vercel.app/bn/blog/${slug}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        caption: post.title_bn,
+      },
     datePublished: post.published_at || new Date().toISOString(),
     dateModified: post.updated_at || post.published_at || new Date().toISOString(),
     wordCount: wordCount,
@@ -217,7 +217,7 @@ export default async function BnBlogPostPage({
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-[#03045E] via-[#0077B6] to-[#0096C7]"></div>
           )}
-          
+
           <div className="relative z-10 max-w-4xl w-full px-6 pb-16 mx-auto text-center">
             {/* Category */}
             {post.categories && (
@@ -243,14 +243,14 @@ export default async function BnBlogPostPage({
                 </div>
                 <span>জাহিদ হাসান তন্ময়</span>
               </div>
-              
+
               {publishDate && (
                 <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
                   <FaRegCalendarAlt className="opacity-80" />
                   <span>{publishDate}</span>
                 </div>
               )}
-              
+
               <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
                 <FaRegClock className="opacity-80" />
                 <span>{post.read_time_min} মিনিটের পড়া</span>
@@ -269,7 +269,7 @@ export default async function BnBlogPostPage({
         {/* Content Section with 3-Column Layout */}
         <BlogReaderProvider>
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row gap-6 xl:gap-10 relative justify-center items-start">
-            
+
             {/* Left Interactive Floating Bar */}
             <ArticleFloatingBar slug={slug} title={post.title_bn} lang="bn" />
 
@@ -330,12 +330,12 @@ export default async function BnBlogPostPage({
 
               {/* Next / Previous Article Navigation */}
               <PostNavigation prev={adjacent.prev} next={adjacent.next} lang="bn" />
-              
+
               {/* Premium Author Card */}
               <div className="mt-12 p-8 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 rounded-2xl border border-indigo-100 dark:border-indigo-900/50 shadow-sm relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl"></div>
-                
+
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
                   <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-3xl shadow-lg ring-4 ring-white dark:ring-gray-900 flex-shrink-0">
                     Z
@@ -352,7 +352,7 @@ export default async function BnBlogPostPage({
                         href="/bn"
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-indigo-300 transition-all shadow-sm group"
                       >
-                        পোর্টফোলিও দেখুন 
+                        পোর্টফোলিও দেখুন
                         <span className="group-hover:translate-x-1 transition-transform">→</span>
                       </Link>
                       <a
@@ -400,7 +400,7 @@ export default async function BnBlogPostPage({
                   </div>
                 </div>
               </div>
-              
+
               <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-center">
                 <Link href="/bn/blog" className="text-sm font-medium text-indigo-500 hover:text-indigo-400 transition flex items-center gap-2">
                   ← সকল পোস্টে ফিরে যান

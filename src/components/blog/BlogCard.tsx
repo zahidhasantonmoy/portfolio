@@ -13,10 +13,10 @@ export default function BlogCard({ post, lang = "en" }: BlogCardProps) {
 
   const publishDate = post.published_at
     ? new Date(post.published_at).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-BD", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
     : null;
 
   return (

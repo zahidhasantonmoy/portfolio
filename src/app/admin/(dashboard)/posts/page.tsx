@@ -54,11 +54,10 @@ export default async function AdminPostsPage({
             <Link
               key={s}
               href={s === "all" ? "/admin/posts" : `/admin/posts?status=${s}`}
-              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold capitalize whitespace-nowrap transition border ${
-                active
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold capitalize whitespace-nowrap transition border ${active
                   ? "bg-[#0077B6] border-[#0077B6] text-white dark:bg-[#00B4D8] dark:border-[#00B4D8] dark:text-[#020520]"
                   : "bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)]"
-              }`}
+                }`}
             >
               {s}
             </Link>

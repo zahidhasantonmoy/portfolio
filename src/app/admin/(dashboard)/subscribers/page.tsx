@@ -58,11 +58,10 @@ export default async function SubscribersPage() {
                     </td>
                     <td className="px-4 py-3.5">
                       <span
-                        className={`text-xs font-mono px-2.5 py-0.5 rounded-full ${
-                          sub.status === "active"
+                        className={`text-xs font-mono px-2.5 py-0.5 rounded-full ${sub.status === "active"
                             ? "bg-[#CAF0F8] text-[#03045E] dark:bg-[#0077B6]/35 dark:text-[#CAF0F8]"
                             : "bg-[var(--bg-surface-soft)] text-[var(--text-muted)]"
-                        }`}
+                          }`}
                       >
                         {sub.status}
                       </span>
