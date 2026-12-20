@@ -9,7 +9,9 @@ import {
   SparklesIcon,
   BoltIcon,
   ShieldCheckIcon,
+  AcademicCapIcon,
 } from "@heroicons/react/24/outline";
+import { education } from "@/data/education";
 import { getGitHubStats } from "@/lib/github-stats";
 import GitHubSection from "@/components/GitHubSection";
 import Reveal from "@/components/Reveal";
@@ -72,12 +74,6 @@ const TOOLBOX = [
 ] as const;
 
 const MILESTONES = [
-  {
-    year: "Ongoing",
-    title: "B.Sc in Computer Science & Engineering",
-    org: "Bangladesh University of Business and Technology (BUBT)",
-    desc: "Studying software engineering, AI, machine learning, and systems architecture while shipping real-world products.",
-  },
   {
     year: "2025",
     title: "Digital Marketing — Top Performer",
@@ -253,15 +249,60 @@ export default async function AboutPage() {
         </div>
       </Reveal>
 
+      {/* Education Timeline */}
+      <Reveal>
+        <section id="education" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div className="space-y-1.5 mb-10">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)] font-semibold">
+              Education
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+              Academic background
+            </h2>
+          </div>
+
+          <div className="relative pl-6 sm:pl-8 border-l-2 border-[var(--border-strong)] space-y-6">
+            {education.map((item) => (
+              <div key={item.degree} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-[var(--accent-primary)] ring-4 ring-[var(--bg-base)]"
+                />
+                <div className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
+                      {item.period}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)]">
+                      <AcademicCapIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                      {item.grade}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                    {item.degree}
+                  </h3>
+                  <p className="text-sm font-medium text-[var(--text-secondary)]">
+                    {item.institution}
+                  </p>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
       {/* Milestones Vertical Timeline */}
       <Reveal>
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
           <div className="space-y-1.5 mb-10">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)] font-semibold">
               Milestones
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-              Education, certifications &amp; honors
+              Certifications &amp; honors
             </h2>
           </div>
 

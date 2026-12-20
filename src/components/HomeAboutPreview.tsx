@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRightIcon, MapPinIcon, LanguageIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, MapPinIcon, LanguageIcon, AcademicCapIcon } from "@heroicons/react/24/outline";
+import { education } from "@/data/education";
 import ResumeTriggerButton from "./ResumeTriggerButton";
 
 const SKILL_BARS = [
@@ -116,6 +117,43 @@ export default function HomeAboutPreview() {
                 />
               </Link>
             </div>
+          </div>
+        </div>
+
+        {/* Education Strip */}
+        <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-lg bg-[var(--bg-tint)] text-[var(--accent-primary)] flex items-center justify-center">
+                <AcademicCapIcon className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <h3 className="font-display text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                Education
+              </h3>
+            </div>
+            <Link
+              href="/about#education"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:underline group"
+            >
+              <span>Full details</span>
+              <ArrowRightIcon className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {education.map((item) => (
+              <div
+                key={item.degree}
+                className="p-4 rounded-xl bg-[var(--bg-surface-soft)] border border-[var(--border)] space-y-1"
+              >
+                <p className="font-mono text-[11px] font-semibold text-[var(--accent-primary)]">
+                  {item.period} · {item.grade}
+                </p>
+                <p className="font-display text-sm font-bold text-[var(--text-primary)] leading-snug">
+                  {item.degree}
+                </p>
+                <p className="text-xs text-[var(--text-muted)]">{item.institution}</p>
+              </div>
+            ))}
           </div>
         </div>
 
