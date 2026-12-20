@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedPosts, getCategories } from "@/lib/blog";
 import LiveBlogList from "@/components/blog/LiveBlogList";
+import NewsletterSection from "@/components/NewsletterSection";
 
 export const revalidate = 60; // ISR — 60 seconds for fast scheduled post publication
 
@@ -81,27 +82,33 @@ export default async function BlogPage({
           })
         }}
       />
-      {/* Hero Header */}
-      <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-[#0C0E14] border-b border-[#232735] text-[#FAF9F6] overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141824] border border-[#232735] text-[#38BDF8] text-xs font-mono uppercase tracking-wider mb-5">
-            <span>Engineering &amp; AI Blog</span>
+      {/* Unified Minimal Editorial Header */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-12 border-b border-[var(--border)]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2.5 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)] font-semibold">
+              Engineering &amp; AI Blog
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)]">
+              Thoughts, tutorials &amp;{" "}
+              <span className="font-serif italic font-normal text-[var(--accent-primary)]">
+                dev notes.
+              </span>
+            </h1>
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+              Practical articles on MERN, Next.js, AI Agents, Python ML, and growth engineering.
+            </p>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FAF9F6] mb-4 tracking-tight">
-            Thoughts, Tutorials &amp;{" "}
-            <span className="font-serif italic font-normal text-[#38BDF8]">Dev Notes</span>
-          </h1>
-          <p className="text-[#B4BCC8] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Practical insights on MERN Stack, Next.js, AI Agents, Python ML, and scalable web architecture — everything I&apos;m building and learning as an engineer. Also available in{" "}
-            <Link href="/bn/blog" className="text-[#FAF9F6] font-semibold underline underline-offset-4 hover:text-[#38BDF8]">
-              বাংলা
-            </Link>
-            .
-          </p>
+          <Link
+            href="/bn/blog"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors w-fit flex-shrink-0"
+          >
+            বাংলায় পড়ুন →
+          </Link>
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Real-time Search, Category Pills & Filtered Posts Grid */}
         <LiveBlogList
           initialPosts={posts}
@@ -112,15 +119,17 @@ export default async function BlogPage({
         />
 
         {/* Journal CTA */}
-        <div className="mt-16 p-7 ocean-card rounded-3xl text-center">
-          <p className="text-[var(--text-secondary)] mb-4 text-sm sm:text-base">
-            Looking for daily learning notes? Explore my Development Journal.
+        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[var(--bg-surface-soft)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-[var(--text-secondary)] text-sm sm:text-base">
+            Looking for daily build notes? Check out my Development Journal.
           </p>
-          <Link href="/journal" className="btn-ghost text-sm">
+          <Link href="/journal" className="btn-ghost rounded-full text-sm px-5 py-2.5 w-fit flex-shrink-0">
             View Dev Journal →
           </Link>
         </div>
       </div>
+
+      <NewsletterSection />
     </main>
   );
 }

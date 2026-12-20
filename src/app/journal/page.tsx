@@ -65,29 +65,31 @@ export default async function JournalPage() {
           })
         }}
       />
-      {/* Header */}
-      <section className="pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-[#0C0E14] border-b border-[#232735] text-[#FAF9F6]">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141824] border border-[#232735] text-[#38BDF8] text-xs font-mono uppercase tracking-wider mb-5">
-            <span>Development Journal</span>
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FAF9F6] mb-4">
-            Daily Learning <span className="font-serif italic font-normal text-[#38BDF8]">Journal</span>
+      {/* Unified Minimal Editorial Header */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-12 border-b border-[var(--border)]">
+        <div className="space-y-2.5 max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)] font-semibold">
+            Development Journal
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)]">
+            Daily learning{" "}
+            <span className="font-serif italic font-normal text-[var(--accent-primary)]">
+              journal.
+            </span>
           </h1>
-          <p className="text-[#B4BCC8] text-base sm:text-lg max-w-xl mx-auto">
-            Raw, honest notes from my daily coding journey — what I learned, what broke, and what clicked.
+          <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+            Honest notes from daily building — what I learned, what broke, and what clicked.
           </p>
         </div>
       </section>
 
-      <div className="max-w-3xl mx-auto px-4 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {entries.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-5xl mb-4">📓</p>
-            <p className="text-gray-500">No journal entries yet.</p>
+          <div className="text-center py-20 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)]">
+            <p className="text-sm text-[var(--text-muted)]">No journal entries yet.</p>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] divide-y divide-[var(--border)]">
             {entries.map((entry) => {
               const mood = MOOD_CONFIG[entry.mood] ?? MOOD_CONFIG.learning;
               const date = new Date(entry.log_date).toLocaleDateString("en-BD", {
@@ -101,25 +103,22 @@ export default async function JournalPage() {
                 <Link
                   key={entry.id}
                   href={`/journal/${entry.log_date}`}
-                  className="ocean-card group block p-6 rounded-3xl"
+                  className="group block p-5 sm:p-6 hover:bg-[var(--bg-surface-soft)] transition-colors"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
-                      {/* Date */}
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{date}</p>
+                      <p className="font-mono text-xs text-[var(--text-muted)] mb-1.5">{date}</p>
 
-                      {/* Title */}
-                      <h2 className="font-semibold text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition mb-3 text-lg">
+                      <h2 className="font-display font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors mb-2.5 text-lg">
                         {entry.title}
                       </h2>
 
-                      {/* Tech Stack */}
                       {entry.tech_stack && entry.tech_stack.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
                           {entry.tech_stack.slice(0, 5).map((tech) => (
                             <span
                               key={tech}
-                              className="text-xs px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
+                              className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                             >
                               {tech}
                             </span>
@@ -128,8 +127,7 @@ export default async function JournalPage() {
                       )}
                     </div>
 
-                    {/* Mood Badge */}
-                    <div className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium ${mood.color}`}>
+                    <div className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${mood.color}`}>
                       <span>{mood.emoji}</span>
                       <span className="hidden sm:inline">{mood.label}</span>
                     </div>
@@ -141,15 +139,15 @@ export default async function JournalPage() {
         )}
 
         {/* CTA to Blog */}
-        <div className="mt-12 text-center">
-          <p className="text-gray-500 text-sm mb-3">
-            Want longer articles? Check the main blog.
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[var(--bg-surface-soft)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-[var(--text-secondary)] text-sm sm:text-base">
+            Want longer technical articles? Explore the main blog.
           </p>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+            className="btn-ghost rounded-full text-sm px-5 py-2.5 w-fit flex-shrink-0"
           >
-            📝 Read Blog →
+            Read Blog →
           </Link>
         </div>
       </div>

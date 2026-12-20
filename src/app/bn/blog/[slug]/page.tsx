@@ -16,6 +16,7 @@ import AuthorMiniCard from "@/components/blog/AuthorMiniCard";
 import SidebarRelatedPosts from "@/components/blog/SidebarRelatedPosts";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import { BlogReaderProvider } from "@/components/blog/BlogReaderContext";
+import NewsletterSection from "@/components/NewsletterSection";
 
 export const revalidate = 60; // ISR — 60 seconds
 
@@ -331,29 +332,33 @@ export default async function BnBlogPostPage({
               {/* Next / Previous Article Navigation */}
               <PostNavigation prev={adjacent.prev} next={adjacent.next} lang="bn" />
 
-              {/* Premium Author Card */}
-              <div className="mt-12 p-8 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 rounded-2xl border border-indigo-100 dark:border-indigo-900/50 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl"></div>
-
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-3xl shadow-lg ring-4 ring-white dark:ring-gray-900 flex-shrink-0">
-                    Z
+              {/* Clean Warm Editorial Author Card */}
+              <div className="mt-12 p-6 sm:p-8 bg-[var(--bg-surface-soft)] rounded-2xl border border-[var(--border)]">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                  <div className="w-16 h-16 rounded-full overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] flex-shrink-0">
+                    <img
+                      src="/images/optimized/portrait-suit.webp"
+                      alt="জাহিদ হাসান তন্ময়"
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
                   <div className="text-center sm:text-left">
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">জাহিদ হাসান তন্ময়</p>
-                    <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-1 mb-3 uppercase tracking-wide">সফটওয়্যার ডেভেলপার</p>
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                      MERN ফুল-স্ট্যাক ডেভেলপার এবং AI এজেন্ট ডেভেলপার, ঢাকা, বাংলাদেশ।
-                      ওয়েব ডেভেলপমেন্ট, রিঅ্যাক্ট, লারাভেল এবং আমার লার্নিং জার্নি নিয়ে লিখছি।
+                    <p className="font-display text-lg font-bold text-[var(--text-primary)]">জাহিদ হাসান তন্ময়</p>
+                    <p className="font-mono text-xs text-[var(--accent-primary)] mt-0.5 mb-2.5">
+                      Full-Stack · AI Agents · Data Analytics · Digital Growth
                     </p>
-                    <div className="flex flex-wrap items-center gap-3 mt-4">
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      ঢাকা থেকে ওয়েব প্ল্যাটফর্ম, এআই এজেন্ট ও ডেটা-চালিত প্রোডাক্ট তৈরি করছি এবং আমার শেখার অভিজ্ঞতা শেয়ার করছি।
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mt-4">
                       <Link
-                        href="/bn"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-indigo-300 transition-all shadow-sm group"
+                        href="/"
+                        className="btn-ghost rounded-full text-xs px-4 py-2"
                       >
-                        পোর্টফোলিও দেখুন
-                        <span className="group-hover:translate-x-1 transition-transform">→</span>
+                        পোর্টফোলিও দেখুন →
                       </Link>
                       <a
                         href="https://medium.com/@zahidhasantonmoy"
@@ -361,9 +366,9 @@ export default async function BnBlogPostPage({
                         rel="noopener noreferrer"
                         aria-label="মিডিয়াম প্রোফাইল"
                         title="মিডিয়ামে আর্টিকেল পড়ুন"
-                        className="p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-green-500 hover:border-green-400 transition-all shadow-sm"
+                        className="p-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
                       >
-                        <FaMedium size={16} />
+                        <FaMedium size={15} />
                       </a>
                       <a
                         href="https://dev.to/zahidhasantonmoy"
@@ -371,9 +376,9 @@ export default async function BnBlogPostPage({
                         rel="noopener noreferrer"
                         aria-label="DEV.to প্রোফাইল"
                         title="DEV.to প্রোফাইল"
-                        className="p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-indigo-400 hover:border-indigo-400 transition-all shadow-sm"
+                        className="p-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
                       >
-                        <FaDev size={16} />
+                        <FaDev size={15} />
                       </a>
                       <a
                         href="https://github.com/zahidhasantonmoy"
@@ -381,9 +386,9 @@ export default async function BnBlogPostPage({
                         rel="noopener noreferrer"
                         aria-label="গিটহাব প্রোফাইল"
                         title="গিটহাব প্রোফাইল"
-                        className="p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white hover:border-gray-400 transition-all shadow-sm"
+                        className="p-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
                       >
-                        <FaGithub size={16} />
+                        <FaGithub size={15} />
                       </a>
                       <a
                         href="https://buymeacoffee.com/zahidhasantonmoy"
@@ -391,9 +396,9 @@ export default async function BnBlogPostPage({
                         rel="noopener noreferrer"
                         aria-label="Buy Me a Coffee"
                         title="Buy Me a Coffee-তে সাপোর্ট করুন"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-700/40 text-xs font-semibold hover:shadow-md hover:scale-105 transition-all shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] text-xs font-medium transition-colors"
                       >
-                        <FaCoffee size={14} />
+                        <FaCoffee size={13} />
                         <span>সাপোর্ট করুন</span>
                       </a>
                     </div>
@@ -401,8 +406,8 @@ export default async function BnBlogPostPage({
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-center">
-                <Link href="/bn/blog" className="text-sm font-medium text-indigo-500 hover:text-indigo-400 transition flex items-center gap-2">
+              <div className="mt-8 pt-6 border-t border-[var(--border)] flex justify-center">
+                <Link href="/bn/blog" className="text-sm font-medium text-[var(--accent-primary)] hover:underline transition flex items-center gap-2">
                   ← সকল পোস্টে ফিরে যান
                 </Link>
               </div>
@@ -419,10 +424,12 @@ export default async function BnBlogPostPage({
 
         {/* Related Posts Bottom Section */}
         {related.length > 0 && (
-          <section className="max-w-6xl mx-auto px-4 pb-20">
+          <section className="max-w-6xl mx-auto px-4 pb-16">
             <RelatedPosts posts={related} lang="bn" />
           </section>
         )}
+
+        <NewsletterSection lang="bn" />
       </main>
     </>
   );

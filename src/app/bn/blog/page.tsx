@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedPosts, getCategories } from "@/lib/blog";
 import LiveBlogList from "@/components/blog/LiveBlogList";
+import NewsletterSection from "@/components/NewsletterSection";
 
 export const revalidate = 60; // ISR — 60 seconds
 
@@ -57,35 +58,41 @@ export default async function BnBlogPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
-      {/* Hero Header */}
-      <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 bg-[#0C0E14] border-b border-[#232735] text-[#FAF9F6] overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141824] border border-[#232735] text-[#38BDF8] text-xs font-mono uppercase tracking-wider mb-5">
-            <span>বাংলা ইঞ্জিনিয়ারিং ব্লগ</span>
+      {/* Unified Minimal Editorial Header */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-12 border-b border-[var(--border)]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2.5 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)] font-semibold">
+              বাংলা ইঞ্জিনিয়ারিং ব্লগ
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)]">
+              প্রযুক্তি ও ইঞ্জিনিয়ারিং{" "}
+              <span className="font-serif italic font-normal text-[var(--accent-primary)]">
+                নোটস।
+              </span>
+            </h1>
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+              MERN স্ট্যাক, Next.js, AI এজেন্টস, পাইথন মেশিন লার্নিং ও বাস্তব প্রজেক্টের অভিজ্ঞতা বাংলায়।
+            </p>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FAF9F6] mb-4">
-            প্রযুক্তি ও ইঞ্জিনিয়ারিং{" "}
-            <span className="text-[#38BDF8]">নোটস</span>
-          </h1>
-          <p className="text-[#B4BCC8] text-base sm:text-lg max-w-2xl mx-auto mb-6">
-            MERN স্ট্যাক, Next.js, AI এজেন্টস, পাইথন মেশিন লার্নিং ও স্কেলেবল ওয়েব আর্কিটেকচার — বাস্তব প্রজেক্টের অভিজ্ঞতা বাংলায়।
-          </p>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#141824] hover:bg-[#1B2030] text-xs font-semibold text-[#FAF9F6] border border-[#232735] transition"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors w-fit flex-shrink-0"
           >
             Read in English →
           </Link>
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4 py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <LiveBlogList
           initialPosts={posts}
           categories={categories}
           lang="bn"
         />
       </div>
+
+      <NewsletterSection lang="bn" />
     </main>
   );
 }

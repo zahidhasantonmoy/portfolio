@@ -39,10 +39,9 @@ export default function NewsletterClient() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex items-center justify-center px-4 pt-28 pb-20 relative overflow-hidden">
-      <div className="absolute inset-0 ocean-grid-bg opacity-50 pointer-events-none" aria-hidden="true" />
-      <div className="max-w-lg w-full relative z-10">
-        <div className="ocean-card rounded-3xl p-8 sm:p-10 text-center">
+    <main className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex items-center justify-center px-4 pt-28 pb-20">
+      <div className="max-w-lg w-full">
+        <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] p-8 sm:p-10 text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border)] text-[var(--accent-primary)] mb-5">
             <EnvelopeIcon className="w-7 h-7" aria-hidden="true" />
           </div>

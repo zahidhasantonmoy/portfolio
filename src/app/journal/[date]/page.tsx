@@ -108,24 +108,24 @@ export default async function JournalEntryPage({
       />
       <article className="max-w-3xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-          <Link href="/" className="hover:text-gray-700 dark:hover:text-gray-300">Home</Link>
+        <nav className="flex items-center gap-2 text-sm text-[var(--text-muted)] mb-8">
+          <Link href="/" className="hover:text-[var(--accent-primary)] transition-colors">Home</Link>
           <span>/</span>
-          <Link href="/journal" className="hover:text-gray-700 dark:hover:text-gray-300">Journal</Link>
+          <Link href="/journal" className="hover:text-[var(--accent-primary)] transition-colors">Journal</Link>
           <span>/</span>
-          <span className="text-gray-800 dark:text-gray-200">{date}</span>
+          <span className="text-[var(--text-primary)]">{date}</span>
         </nav>
 
         {/* Header */}
-        <div className="mb-8 pb-8 border-b border-gray-200 dark:border-gray-700">
+        <div className="mb-8 pb-8 border-b border-[var(--border)]">
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-3xl">{mood.emoji}</span>
-            <span className="text-sm text-gray-500">{mood.label}</span>
-            <span className="text-gray-300 dark:text-gray-600">·</span>
-            <span className="text-sm text-gray-500">{displayDate}</span>
+            <span className="text-2xl">{mood.emoji}</span>
+            <span className="text-sm text-[var(--text-secondary)]">{mood.label}</span>
+            <span className="text-[var(--border-strong)]">·</span>
+            <span className="text-sm font-mono text-[var(--text-muted)]">{displayDate}</span>
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mb-4">
             {entry.title}
           </h1>
 
@@ -135,7 +135,7 @@ export default async function JournalEntryPage({
               {entry.tech_stack.map((tech) => (
                 <span
                   key={tech}
-                  className="text-sm px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium"
+                  className="text-xs font-mono px-3 py-1 rounded-full bg-[var(--bg-surface-soft)] border border-[var(--border)] text-[var(--text-secondary)]"
                 >
                   {tech}
                 </span>
